@@ -427,9 +427,17 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
   /* ---------------- eventos ---------------- */
   function ligarControles() {
     const input = $("#catalog-search");
+    const limpar = $(".catalog-clear");
     let timer = null;
+    const atualizarLimpar = () => {
+      if (!input) return;
+      const caixa = input.closest(".catalog-search");
+      if (caixa) caixa.toggleAttribute("data-preenchida", Boolean(input.value));
+      if (limpar) limpar.hidden = !input.value;
+    };
     if (input) {
       input.addEventListener("input", () => {
+        atualizarLimpar();
         clearTimeout(timer);
         timer = setTimeout(() => {
           estado.q = input.value;
@@ -445,7 +453,20 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
           estado.visiveis = PAGINA;
           render();
           escreverURL();
+          atualizarLimpar();
         }
+      });
+    }
+    if (limpar && input) {
+      limpar.addEventListener("click", () => {
+        clearTimeout(timer);
+        input.value = "";
+        estado.q = "";
+        estado.visiveis = PAGINA;
+        render();
+        escreverURL();
+        atualizarLimpar();
+        input.focus();
       });
     }
 
@@ -470,8 +491,14 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     const more = $("#catalog-more");
     if (more) {
       more.addEventListener("click", () => {
+        clearTimeout(timer);
+        if (input && input.value !== estado.q) {
+          estado.q = input.value;
+          estado.visiveis = PAGINA;
+        }
         estado.visiveis += PAGINA;
         render();
+        escreverURL();
       });
     }
 
@@ -579,6 +606,11 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
       estado.carregando = false;
       estado.erro = null;
       estado.itens = normalizar(catalogo);
+      const hashInicial = String(window.location.hash || "");
+      if (!hashInicial.startsWith("#catalogo") && grid) {
+        const preRenderizados = grid.querySelectorAll(".catalog-card").length;
+        if (preRenderizados === estado.itens.length) estado.visiveis = estado.itens.length;
+      }
       render();
     } catch (erro) {
       estado.carregando = false;

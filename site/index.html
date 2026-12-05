@@ -33,6 +33,7 @@
 <link rel="preload" href="assets/fonts/inter-latin-BsVPJDxa.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/openmono-regular-latin-Dt1DA-0c.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/openmono-bold-latin-BHV4giTj.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/catalog.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="assets/opencode/shell.css">
 <link rel="stylesheet" href="assets/opencode/home.css">
 <link rel="stylesheet" href="assets/catalog.css">
@@ -308,8 +309,9 @@
     <div class="catalog-controls">
       <div class="catalog-search">
         <svg class="catalog-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.2 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
-        <input type="search" id="catalog-search" placeholder="Buscar skill, agente, comando, MCP, plugin ou tag…" aria-label="Buscar no catálogo" autocomplete="off" spellcheck="false">
+        <input type="search" id="catalog-search" placeholder="Buscar skill, agente, comando, MCP, plugin ou tag…" aria-label="Buscar no catálogo" autocomplete="off" spellcheck="false" aria-keyshortcuts="/ Control+K Meta+K">
         <kbd class="catalog-kbd" aria-hidden="true">/</kbd>
+        <button type="button" class="catalog-clear" aria-label="Limpar busca" hidden><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3L9 9M9 3L3 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
       </div>
       <fieldset class="catalog-filters" id="filtro-tipo">
         <legend class="catalog-legend">Filtrar por tipo</legend>
