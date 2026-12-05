@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G31",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -47,7 +47,7 @@
                       "categoria":  "frontend",
                       "tags":  [
                                    "react",
-                                   "nextjs",
+                                   "next.js",
                                    "performance",
                                    "otimização",
                                    "bundle"

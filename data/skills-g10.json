@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G10",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -13,7 +13,7 @@
                                    "qualidade",
                                    "hook",
                                    "aprendizado",
-                                   "verificacao",
+                                   "verificação",
                                    "disco"
                                ],
                       "quando_usar":  "Use quando quiser impedir mecanicamente que a sessão termine antes das checagens de qualidade e captura de aprendizado.",

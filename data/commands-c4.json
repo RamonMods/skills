@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "C4",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -9,7 +9,7 @@
                       "descricao":  "Detecta código morto com knip, depcheck, ts-prune, vulture, deadcode e cargo-udeps conforme a stack. Classifica os achados em tiers SAFE, CAUTION e DANGER e apaga um item por vez, rodando a suíte de testes antes e depois de cada exclusão. Ao final consolida duplicatas e reverte automaticamente qualquer remoção que quebre testes.",
                       "categoria":  "meta",
                       "tags":  [
-                                   "código morto",
+                                   "código-morto",
                                    "refatoração",
                                    "testes",
                                    "dependências",
@@ -25,11 +25,11 @@
                       "slug":  "review-pr",
                       "nome":  "/review-pr",
                       "descricao_curta":  "Revisão de PR multiagente com análise de código, testes, erros e tipos.",
-                      "descricao":  "Executa revisão completa de pull request com seis agentes especializados: code-reviewer, comment-analyzer, pr-test-analyzer, silent-failure-hunter, type-design-analyzer e code-simplifier. Deduplica achados, ordena por severidade e só reporta questões com confiança maior ou igual a 80. Sem PR informado, revisa o PR da branch atual.",
+                      "descricao":  "Executa revisão completa de pull request com seis agentes especializados: code-reviewer, comment-analyzer, pr-test-analyzer, silent-failure-hunter, type-design-analyzer e code-simplifier. Deduplica achados, ordena por severidade e só reporta questões com confiança maior ou igual a 80%. Sem PR informado, revisa o PR da branch atual.",
                       "categoria":  "qualidade",
                       "tags":  [
-                                   "pull request",
-                                   "code review",
+                                   "pull-request",
+                                   "code-review",
                                    "multiagente",
                                    "qualidade",
                                    "testes",

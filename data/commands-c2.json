@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "C2",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -12,12 +12,12 @@
                                    "kotlin",
                                    "gradle",
                                    "build",
-                                   "correção de erros",
+                                   "correção-de-erros",
                                    "detekt"
                                ],
                       "quando_usar":  "Quando ./gradlew build, detekt ou ktlintCheck falham ou dependências Gradle não resolvem.",
                       "argumentos":  null,
-                      "origem":  "desconhecido",
+                      "origem":  "ECC",
                       "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  174
                   },
@@ -29,14 +29,14 @@
                       "categoria":  "mobile",
                       "tags":  [
                                    "kotlin",
-                                   "revisão de código",
-                                   "null safety",
+                                   "revisão-de-código",
+                                   "null-safety",
                                    "corrotinas",
                                    "segurança"
                                ],
                       "quando_usar":  "Antes de commitar ou revisar PR com código Kotlin que precisa de checagem de segurança e idiomas.",
                       "argumentos":  null,
-                      "origem":  "desconhecido",
+                      "origem":  "ECC",
                       "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  140
                   },
@@ -55,7 +55,7 @@
                                ],
                       "quando_usar":  "Ao implementar função ou classe Kotlin nova, adicionar cobertura ou corrigir bug com teste primeiro.",
                       "argumentos":  null,
-                      "origem":  "desconhecido",
+                      "origem":  "ECC",
                       "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  312
                   },
@@ -74,7 +74,7 @@
                                ],
                       "quando_usar":  "Ao iniciar feature, refatoração complexa ou mudança arquitetural que exige plano aprovado antes do código.",
                       "argumentos":  "[feature description | path/to/*.prd.md]",
-                      "origem":  "desconhecido",
+                      "origem":  "ECC",
                       "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  206
                   },
@@ -82,18 +82,18 @@
                       "slug":  "pr",
                       "nome":  "/pr",
                       "descricao_curta":  "Cria pull request no GitHub a partir da branch atual, com template e análise das mudanças.",
-                      "descricao":  "Valida branch, working tree limpo, commits à frente da base e ausência de PR existente. Descobre templates, analisa commits e arquivos, faz push e cria o PR com gh. Depois verifica número, URL e checks de CI.",
+                      "descricao":  "Valida branch, árvore de trabalho limpa, commits à frente da base e ausência de PR existente. Descobre templates, analisa commits e arquivos, faz push e cria o PR com gh. Depois verifica número, URL e checks de CI.",
                       "categoria":  "meta",
                       "tags":  [
                                    "github",
-                                   "pull request",
+                                   "pull-request",
                                    "git",
                                    "template",
                                    "ci"
                                ],
                       "quando_usar":  "Quando a branch tem commits não enviados e é preciso abrir um pull request no GitHub.",
                       "argumentos":  "[base-branch] (default: main)",
-                      "origem":  "desconhecido",
+                      "origem":  "ECC",
                       "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  184
                   }

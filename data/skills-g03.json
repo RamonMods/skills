@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G03",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -34,7 +34,7 @@
                       "descricao":  "Foca testes em bugs que já aconteceram, especialmente paridade entre caminho sandbox e produção em rotas de API. Usa Vitest sem banco, contrato de campos obrigatórios e testes de rollback para estado otimista. Parte do princípio de que o mesmo modelo que escreve também revisa e carrega os mesmos pontos cegos.",
                       "categoria":  "qualidade",
                       "tags":  [
-                                   "regressao",
+                                   "regressão",
                                    "testes",
                                    "vitest",
                                    "sandbox",
@@ -62,7 +62,7 @@
                                    "kotlin",
                                    "kmp",
                                    "arquitetura",
-                                   "modulos"
+                                   "módulos"
                                ],
                       "quando_usar":  "Use ao estruturar módulos, camadas ou fluxo de dados em projeto Android ou KMP.",
                       "origem":  "ECC",

@@ -7,7 +7,7 @@ description: Grafo de conhecimento do código (símbolos, chamadas, impacto, rot
 
 Ferramenta instalada nesta máquina: CLI global `gitnexus` + servidor MCP já registrado em
 `~/.config/opencode/opencode.json` (entrada `mcp.servers.gitnexus`).
-Binário: `C:\Users\ramon\Downloads\node-v24.22.3-win-x64\node_modules\gitnexus\dist\cli\index.js`.
+Binário: `$env:USERPROFILE\Downloads\node-v24.22.3-win-x64\node_modules\gitnexus\dist\cli\index.js`.
 
 ## Quando usar
 
@@ -25,7 +25,7 @@ projeto sem índice.
 O MCP só responde sobre repositórios indexados. Antes da primeira pergunta, no repositório alvo:
 
 ```powershell
-$env:Path = "C:\Users\ramon\Downloads\node-v24.22.3-win-x64;" + $env:Path
+$env:Path = "$env:USERPROFILE\Downloads\node-v24.22.3-win-x64;" + $env:Path
 gitnexus analyze .          # cria .gitnexus/ e registra o repo
 gitnexus list               # confirma o que está indexado
 gitnexus status             # estado do índice atual

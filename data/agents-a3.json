@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "A3",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -19,8 +19,8 @@
                       "quando_usar":  "Use ao revisar diffs ou pull requests de código Kotlin/Android/KMP antes do merge.",
                       "modelo":  null,
                       "ferramentas":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  170
                   },
                   {
@@ -40,8 +40,8 @@
                       "quando_usar":  "Use quando houver lentidão, queda de Lighthouse, bundle inflado ou suspeita de vazamento de memória.",
                       "modelo":  null,
                       "ferramentas":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  457
                   },
                   {
@@ -61,8 +61,8 @@
                       "quando_usar":  "Use antes de implementar feature grande, mudança arquitetural ou refatoração complexa.",
                       "modelo":  null,
                       "ferramentas":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  223
                   },
                   {
@@ -75,15 +75,15 @@
                                    "react",
                                    "build",
                                    "vite",
-                                   "nextjs",
+                                   "next.js",
                                    "webpack",
                                    "hidratação"
                                ],
                       "quando_usar":  "Use quando o build de um projeto React falhar e for preciso corrigir a causa com mudança mínima.",
                       "modelo":  null,
                       "ferramentas":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  213
                   }
               ]

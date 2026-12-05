@@ -1,36 +1,41 @@
-﻿{
+{
     "grupo":  "M3",
     "gerado_em":  "2026-12-05",
     "itens":  [
                   {
-                      "slug":  "chrome-devtools",
-                      "nome":  "Chrome DevTools",
-                      "tipo":  "local (stdio)",
-                      "descricao_curta":  "Controla e inspeciona navegador Chromium: rede, console, screenshots e performance.",
-                      "descricao":  "Servidor MCP oficial do time Chrome DevTools que dá ao agente controle de um navegador real via Puppeteer e DevTools Protocol. Permite navegar, clicar, preencher formulários, capturar screenshots, ler console e rede, gravar traces e extrair insights de performance. Neste setup usa o Brave como executável, em modo headless e isolado, sem envio de estatísticas de uso.",
+                      "slug":  "github",
+                      "nome":  "GitHub (MCP remoto)",
+                      "tipo":  "remote",
+                      "descricao_curta":  "MCP remoto oficial do GitHub para repositórios, issues, PRs, código e revisões.",
+                      "descricao":  "Servidor MCP remoto mantido pelo GitHub que expõe repositórios, arquivos, commits, branches, issues, pull requests e releases. Permite buscar código, criar e atualizar arquivos, abrir PRs, comentar e acionar varredura de segredos. Autentica com token pessoal definido no config local.",
                       "categoria":  "meta",
                       "tags":  [
-                                   "navegador",
-                                   "devtools",
-                                   "automação",
-                                   "debug",
-                                   "performance",
-                                   "brave"
+                                   "github",
+                                   "pull-request",
+                                   "código",
+                                   "issues",
+                                   "repositório",
+                                   "revisão"
                                ],
-                      "quando_usar":  "Use para testar e depurar páginas web, automatizar fluxos no navegador, tirar screenshots, inspecionar requisições e console, ou medir performance de uma página.",
-                      "comando":  "node \u003cnode_modules\u003e\\chrome-devtools-mcp\\out\\Default\\gen\\src\\bin\\chrome-devtools-mcp.js --executablePath \"C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe\" --headless --isolated --no-usage-statistics",
-                      "flags":  [
-                                    "--executablePath",
-                                    "--headless",
-                                    "--isolated",
-                                    "--no-usage-statistics"
-                                ],
-                      "upstream_url":  "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-                      "status":  "quebrado",
-                      "evidencia":  "Test-Path em 2026-12-05: MISSING para C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe e para ...\\node_modules\\chrome-devtools-mcp\\out\\Default\\gen\\src\\bin\\chrome-devtools-mcp.js; a pasta node-v24.22.3-win-x64 não existe mais em Downloads e `where.exe node` não retorna nada. Brave existe em C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe, versão 158.1.100.62. Upstream npm confirma versão atual 1.15.0 e o mesmo caminho de binário.",
-                      "requisitos":  "Node.js LTS (^20.19.0 || ^22.12.0 || \u003e=23) instalado no caminho configurado; pacote chrome-devtools-mcp instalado em node_modules; navegador Chromium — Brave funciona como --executablePath, mas só Chrome e Chrome for Testing são oficialmente suportados.",
-                      "linhas_config":  12,
-                      "origem":  "desconhecido"
+                      "quando_usar":  "Use para consultar repositórios, buscar código, gerenciar issues e PRs, revisar mudanças e automatizar operações no GitHub.",
+                      "url":  "https://api.githubcopilot.com/mcp/",
+                      "ferramentas_principais":  [
+                                                     "search_repositories",
+                                                     "search_code",
+                                                     "get_file_contents",
+                                                     "create_or_update_file",
+                                                     "create_pull_request",
+                                                     "pull_request_read",
+                                                     "list_issues",
+                                                     "add_issue_comment"
+                                                 ],
+                      "auth":  "token",
+                      "status":  "funcional",
+                      "status_evidencia":  "Chamada real tools.github.get_me na sessão retornou login, id e profile_url sem erro; 46 tools expostas no namespace github.",
+                      "observacao":  "token presente no config — não versionar",
+                      "upstream_url":  "https://github.com/github/github-mcp-server",
+                      "linhas_config":  "21-28",
+                      "origem":  "GitHub"
                   }
               ]
 }

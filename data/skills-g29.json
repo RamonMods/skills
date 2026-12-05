@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G29",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -30,7 +30,7 @@
                       "slug":  "to-questionnaire",
                       "nome":  "Gerar Questionário",
                       "nome_original":  "to-questionnaire",
-                      "descricao_curta":  "Transforma uma decisão que você não consegue responder sozinho em questionário para outra pessoa preencher.",
+                      "descricao_curta":  "Transforma uma decisão que o usuário não consegue responder sozinho em um questionário para outra pessoa preencher.",
                       "descricao":  "Entrevista o usuário apenas sobre o envio: destinatário, relação e o que precisa voltar. Depois escreve um questionário em Markdown com contexto, perguntas ordenadas por importância e espaço para resposta. Serve para destravar decisões cujo conhecimento está com outra pessoa, de forma assíncrona ou em reunião.",
                       "categoria":  "produto",
                       "tags":  [

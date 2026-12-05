@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G24",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -35,10 +35,10 @@
                       "categoria":  "frontend",
                       "tags":  [
                                    "react",
-                                   "nextjs",
+                                   "next.js",
                                    "performance",
                                    "otimização",
-                                   "web vitals"
+                                   "web-vitals"
                                ],
                       "quando_usar":  "Ao escrever, revisar ou refatorar código React/Next.js com foco em performance, bundle ou Core Web Vitals.",
                       "origem":  "ECC",

@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "A2",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -69,7 +69,7 @@
                       "nome":  "Resolvedor de Build Kotlin",
                       "descricao_curta":  "Diagnostica e corrige erros de compilação Kotlin, configuração Gradle e conflitos de dependência.",
                       "descricao":  "Resolve erros do compilador Kotlin, falhas de configuração Gradle e conflitos de versão com mudanças mínimas. Cobre também violações de detekt e ktlint e verifica cada correção com ./gradlew build e test. Interrompe após três tentativas sem sucesso para não acumular dano.",
-                      "categoria":  "frontend",
+                      "categoria":  "mobile",
                       "tags":  [
                                    "kotlin",
                                    "gradle",

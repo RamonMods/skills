@@ -1,4 +1,4 @@
-# Mapa de origens — skills em `C:\Users\ramon\.config\opencode\skills`
+# Mapa de origens — skills em `%USERPROFILE%\.config\opencode\skills`
 
 Levantamento: 2026-12-05. 133 diretórios, 133 `SKILL.md`.
 Método: frontmatter (`name`, `description`, `metadata.origin`, `author`, `license`), URLs e créditos dentro do `SKILL.md`/`README.md`, comparação de nome e descrição com as árvores públicas dos repositórios candidatos.
@@ -110,7 +110,7 @@ explicar-em-catalogo, gitnexus, loop-noturno.
 | ultracave | JuliusBrussee/caveman | idem | alta |
 | explicar-em-catalogo | local (Ramon) | português, regras pessoais do Ramon, sem equivalente público | alta |
 | loop-noturno | local (Ramon) | português, fluxo pessoal de fila/subagentes do Ramon | alta |
-| gitnexus | local (Ramon) | documenta instalação local (`C:\Users\ramon\...`); ferramenta é `abhigyanpatwari/GitNexus` | alta |
+| gitnexus | local (Ramon) | documenta instalação local (`%USERPROFILE%\...`); ferramenta é `abhigyanpatwari/GitNexus` | alta |
 
 ## Skills sem origem identificada
 

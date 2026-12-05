@@ -2,7 +2,7 @@
 
 Catálogo em português de **skills**, **agentes**, **comandos**, **MCPs** e **plugins** para agentes de código.
 
-Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto original de cada item. O link leva ao projeto original de cada item.
+Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto original de cada item.
 
 **175 itens · 18 origens · 10 categorias**
 
@@ -42,7 +42,7 @@ Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto orig
 | Superpowers | 3 | https://github.com/obra/superpowers |
 | Anthropic | 3 | https://github.com/anthropics/skills |
 | Caveman | 3 | https://github.com/JuliusBrussee/caveman |
-| local (Ramon) | 3 | `skills-local/` neste repositório |
+| local (Ramon) | 3 | `skills-local/` neste repositório (privado; o link exige acesso) |
 | REA | 2 | https://github.com/morluto/rea |
 | thedotmack | 2 | https://github.com/thedotmack/claude-mem |
 | Addy Osmani | 1 | https://github.com/addyosmani/agent-skills |
@@ -51,13 +51,15 @@ Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto orig
 | GitNexus | 1 | https://github.com/abhigyanpatwari/GitNexus |
 | GitHub | 1 | https://github.com/github/github-mcp-server |
 | Mythos | 1 | https://github.com/thewaltero/mythos-router |
-| PRPs | 1 | https://github.com/Wirasm/PRPs-agentic-eng |
+| PRPs | 1 | https://github.com/Wirasm/prp |
 | UI UX Pro Max | 1 | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill |
 | Wshobson | 1 | https://github.com/wshobson/agents |
 
 ## Site
 
 O catálogo navegável é uma página estática em [`site/index.html`](site/index.html), com busca, filtros por tipo e categoria, tema claro/escuro e links diretos.
+
+O repositório é privado. Os links para `github.com/RamonMods/skills` (skills locais e CTAs) só abrem para quem tem acesso. Para o público, use a URL publicada `https://skills-3zs.pages.dev/` ou torne o repositório público.
 
 Para rodar localmente:
 
@@ -67,18 +69,30 @@ powershell -ExecutionPolicy Bypass -File serve.ps1
 
 Abrir `http://127.0.0.1:8765/`. O site precisa de um servidor HTTP porque carrega `site/data/catalog.json`; abrir por `file://` não funciona.
 
-### Antes de publicar
+### Domínio
 
-O `site/index.html` tem o domínio como `https://SEU-DOMINIO/` no `canonical`, no `og:url`, nas duas tags de imagem e no JSON-LD. Troque pelo domínio real em `site/index.html`, `site/robots.txt` e `site/sitemap.xml`. Sem isso, o canonical e o preview de compartilhamento apontam para um domínio inexistente.
+O site está publicado em `https://skills-3zs.pages.dev/`. Esse domínio aparece no `canonical`, no `og:url`, nas tags de imagem, no JSON-LD, no `robots.txt` e no `sitemap.xml`. Se trocar de domínio, atualize esses arquivos e rode o deploy de novo.
 
 ### Publicar
 
-- **Cloudflare Pages** ou **Netlify** — conectar o repositório e publicar a pasta `site` (sem build).
+O projeto **skills** já existe no Cloudflare Pages. O deploy atual foi feito por Direct Upload:
+
+```powershell
+npx wrangler pages deploy site --project-name=skills --branch=main
+```
+
+Para deploy automático a cada push, conecte `RamonMods/skills` no dashboard: branch `main`, framework `None`, build command vazio, output `site`.
+
+Alternativas:
+
+- **Netlify** — conectar o repositório e publicar a pasta `site` (sem build).
 - **Vercel** — importar o repositório e definir `site` como output directory.
 - **Qualquer host estático** — subir o conteúdo de `site/` mantendo a estrutura de pastas.
-- **GitHub Pages** — funciona em repositório público; em repositório privado, o Pages exige um plano que o inclua.
+- **GitHub Pages** — não use neste repositório: ele é privado e o plano atual não publica Pages em repositório privado.
 
-Headers de segurança recomendados em produção (Cloudflare Pages: `_headers`; Netlify: `_headers`; Vercel: `vercel.json`):
+A coluna **Itens** da tabela de origens conta todos os tipos (skills, agentes, comandos, MCPs e plugins). O `data/origens.md` mapeia apenas as 133 skills.
+
+Headers de segurança (Cloudflare Pages e Netlify leem `_headers`; no Vercel, use a mesma CSP em `vercel.json`):
 
 ```http
 Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-BswM+Jo8sy8SCCrHam2bRU+4cZiPfCodZEIvceGzK3s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
@@ -89,13 +103,14 @@ X-Frame-Options: DENY
 Cross-Origin-Opener-Policy: same-origin
 ```
 
-O hash da CSP é do único `<script>` inline (bootstrap de tema). Se esse script mudar, o hash muda.
+O hash da CSP é do único `<script>` executável inline (bootstrap de tema). O JSON-LD não conta. Se o bootstrap mudar, o hash muda.
 
 ## Estrutura
 
 ```
 site/                 página estática
   index.html
+  _headers            headers e cache do Cloudflare Pages
   robots.txt
   sitemap.xml
   assets/             CSS, JS, fontes e imagens de compartilhamento
@@ -118,6 +133,7 @@ build-catalog.ps1     consolida os JSONs em data/catalog.json
 normalize.ps1         normaliza categorias e origens; limita descrições curtas a 140 caracteres
 apply-origens.ps1     aplica origem e upstream_url
 serve.ps1             servidor HTTP local
+# publish.ps1, cdp.ps1, shot.ps1 e debug-origens.ps1 sao ferramentas locais, fora do publish
 ```
 
 ## Como usar
@@ -150,7 +166,8 @@ Abra uma issue ou pull request com:
 
 - **Catálogo e site:** MIT — ver [`LICENSE`](LICENSE).
 - **CSS e estrutura visual:** derivados do site do [opencode](https://github.com/anomalyco/opencode), MIT. A marca e o logo são próprios; o catálogo não usa a marca do opencode.
-- **Fontes:** Inter e OpenMono, SIL Open Font License 1.1.
+- **Fontes:** Inter e OpenMono, SIL Open Font License 1.1 — texto em [`site/assets/fonts/OFL.txt`](site/assets/fonts/OFL.txt).
+- **Licenças de terceiros:** [`THIRD-PARTY-LICENSES.md`](THIRD-PARTY-LICENSES.md).
 - **Skills, agentes, comandos, MCPs e plugins:** cada item pertence ao projeto de origem e segue a licença dele.
 
 O material bruto usado no estudo visual (HTML, CSS, capturas e perfis de navegador) fica em `data/replica/`, fora do publish e do git.

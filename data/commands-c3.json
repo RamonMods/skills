@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "C3",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -17,8 +17,8 @@
                                ],
                       "quando_usar":  "Use para instalar ou preparar o ECC em um projeto existente sem sobrescrever configurações atuais.",
                       "argumentos":  "--dry-run | --target \u003cclaude|cursor|codex|gemini|opencode|codebuddy|joycode|qwen\u003e | --skills \u003cids\u003e | --config \u003cecc-install.json\u003e",
-                      "origem":  "desconhecido",
-                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/project-init.md",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  86
                   },
                   {
@@ -36,8 +36,8 @@
                                ],
                       "quando_usar":  "Use para validar ou corrigir a formatação de um arquivo específico antes de commitar.",
                       "argumentos":  "[path] opcional; o script recebe o caminho via JSON no stdin",
-                      "origem":  "desconhecido",
-                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/quality-gate.md",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  52
                   },
                   {
@@ -50,13 +50,13 @@
                                    "react",
                                    "build",
                                    "vite",
-                                   "nextjs",
-                                   "hidratacao"
+                                   "next.js",
+                                   "hidratação"
                                ],
                       "quando_usar":  "Use quando o build React quebra por erro de JSX, tipos, fronteira server/client ou hidratação.",
                       "argumentos":  null,
-                      "origem":  "desconhecido",
-                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/react-build.md",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  187
                   },
                   {
@@ -67,15 +67,15 @@
                       "categoria":  "frontend",
                       "tags":  [
                                    "react",
-                                   "revisao-de-codigo",
+                                   "revisão-de-código",
                                    "hooks",
                                    "acessibilidade",
                                    "rsc"
                                ],
                       "quando_usar":  "Use antes de mergear qualquer mudança em componentes, hooks ou páginas React.",
                       "argumentos":  null,
-                      "origem":  "desconhecido",
-                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/react-review.md",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  170
                   },
                   {
@@ -93,8 +93,8 @@
                                ],
                       "quando_usar":  "Use ao criar componente ou hook React, adicionar cobertura ou reproduzir um bug com teste.",
                       "argumentos":  null,
-                      "origem":  "desconhecido",
-                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/react-test.md",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  265
                   }
               ]

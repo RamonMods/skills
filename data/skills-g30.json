@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G30",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -7,12 +7,12 @@
                       "nome":  "Triage",
                       "nome_original":  "triage",
                       "descricao_curta":  "Move issues e PRs externos por estados de triagem e escreve briefs para agentes.",
-                      "descricao":  "Máquina de estados de triagem para issues e pull requests externos, com papéis de categoria (bug, enhancement) e de estado (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix). Verifica a procedência do pedido no código antes de recomendar, grelha quando falta contexto e publica briefs duráveis para agentes. Também mantém a base de pedidos rejeitados em .out-of-scope/.",
+                      "descricao":  "Máquina de estados de triagem para issues e pull requests externos, com papéis de categoria (bug, enhancement) e de estado (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix). Verifica a procedência do pedido no código antes de recomendar, examina quando falta contexto e publica briefs duráveis para agentes. Também mantém a base de pedidos rejeitados em .out-of-scope/.",
                       "categoria":  "meta",
                       "tags":  [
                                    "triagem",
                                    "issues",
-                                   "pull-requests",
+                                   "pull-request",
                                    "brief-de-agente",
                                    "manutencao"
                                ],
@@ -35,7 +35,7 @@
                       "nome_original":  "typescript-patterns",
                       "descricao_curta":  "Padrões TypeScript estrito: tipos, narrowing, unions, async e testes de tipo.",
                       "descricao":  "Guia de padrões para TypeScript moderno com modo estrito como base, uso de unknown no lugar de any e validação nas fronteiras de I/O. Cobre design de tipos, uniões discriminadas, generics, tratamento de erros, concorrência limitada, limites de módulo e testes de tipo com expectTypeOf. Inclui anti-padrões e baseline de ferramentas como tsc, Vitest e typescript-eslint.",
-                      "categoria":  "meta",
+                      "categoria":  "qualidade",
                       "tags":  [
                                    "typescript",
                                    "tipagem-estrita",
@@ -166,10 +166,10 @@
                       "categoria":  "meta",
                       "tags":  [
                                    "caveman",
-                                   "concisao",
+                                   "concisão",
                                    "estilo-de-resposta",
                                    "tokens",
-                                   "portugues"
+                                   "português"
                                ],
                       "quando_usar":  "Quando quiser respostas no nível máximo de compressão, sem perder substância técnica.",
                       "origem":  "Caveman",

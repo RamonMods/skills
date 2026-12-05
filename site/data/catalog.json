@@ -3945,7 +3945,7 @@
                          "quando_usar":  "Use para revisar mudanças locais antes do commit ou avaliar um PR do GitHub antes do merge.",
                          "argumentos":  "[pr-number | pr-url | blank for local review]",
                          "origem":  "PRPs",
-                         "upstream_url":  "https://github.com/Wirasm/PRPs-agentic-eng",
+                         "upstream_url":  "https://github.com/Wirasm/prp",
                          "linhas":  289
                      },
                      {
@@ -4282,7 +4282,7 @@
                                ],
                      "upstream_url":  "https://github.com/ChromeDevTools/chrome-devtools-mcp",
                      "status":  "quebrado",
-                     "evidencia":  "Test-Path em 2026-12-05: MISSING para C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe e para ...\\node_modules\\chrome-devtools-mcp\\out\\Default\\gen\\src\\bin\\chrome-devtools-mcp.js; a pasta node-v24.22.3-win-x64 não existe mais em Downloads e `where.exe node` não retorna nada. Brave existe em C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe, versão 158.1.100.62. Upstream npm confirma versão atual 1.15.0 e o mesmo caminho de binário.",
+                     "evidencia":  "Test-Path em 2026-12-05: MISSING para %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe e para ...\\node_modules\\chrome-devtools-mcp\\out\\Default\\gen\\src\\bin\\chrome-devtools-mcp.js; a pasta node-v24.22.3-win-x64 não existe mais em Downloads e `where.exe node` não retorna nada. Brave existe em C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe, versão 158.1.100.62. Upstream npm confirma versão atual 1.15.0 e o mesmo caminho de binário.",
                      "requisitos":  "Node.js LTS (^20.19.0 || ^22.12.0 || \u003e=23) instalado no caminho configurado; pacote chrome-devtools-mcp instalado em node_modules; navegador Chromium — Brave funciona como --executablePath, mas só Chrome e Chrome for Testing são oficialmente suportados.",
                      "linhas_config":  12,
                      "origem":  "Chrome DevTools"
@@ -4302,7 +4302,7 @@
                                   "OpenCode"
                               ],
                      "quando_usar":  "Use para recuperar decisões, correções e bugs de sessões anteriores, buscar no histórico do projeto em três passos ou salvar uma nota deliberada com a ferramenta de memória.",
-                     "comando":  "node C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\.claude\\plugins\\marketplaces\\thedotmack\\plugin\\scripts\\mcp-server.cjs",
+                     "comando":  "node %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe %USERPROFILE%\\.claude\\plugins\\marketplaces\\thedotmack\\plugin\\scripts\\mcp-server.cjs",
                      "ferramentas_principais":  [
                                                     "search",
                                                     "timeline",
@@ -4316,7 +4316,7 @@
                                                 ],
                      "upstream_url":  "https://github.com/thedotmack/claude-mem",
                      "status":  "quebrado",
-                     "evidencia":  "O script existe (Test-Path True, 961.922 bytes) e o log mostra que o MCP conectou em 2026-12-05T14:57:48Z com 21 tools; às 2026-12-05T16:09:02Z saiu com \"MCP server process exited with code 255\". Hoje, Test-Path em C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe retorna False (pasta removida) e `where.exe node` não encontra Node, então o comando stdio não inicia. Fora do MCP, a memória segue operante: worker Bun pid 11064 na porta 37728 respondendo HTTP 200, banco ~/.claude-mem/claude-mem.db com 2.936.832 bytes e tools claude_mem_* injetadas pelo plugin C:\\Users\\ramon\\.config\\opencode\\plugins\\claude-mem.js (SHA-256 idêntico ao dist/opencode-plugin/index.js).",
+                     "evidencia":  "O script existe (Test-Path True, 961.922 bytes) e o log mostra que o MCP conectou em 2026-12-05T14:57:48Z com 21 tools; às 2026-12-05T16:09:02Z saiu com \"MCP server process exited with code 255\". Hoje, Test-Path em %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe retorna False (pasta removida) e `where.exe node` não encontra Node, então o comando stdio não inicia. Fora do MCP, a memória segue operante: worker Bun pid 11064 na porta 37728 respondendo HTTP 200, banco ~/.claude-mem/claude-mem.db com 2.936.832 bytes e tools claude_mem_* injetadas pelo plugin %USERPROFILE%\\.config\\opencode\\plugins\\claude-mem.js (SHA-256 idêntico ao dist/opencode-plugin/index.js).",
                      "requisitos":  "Node.js \u003e=20.12 para o mcp-server.cjs e Bun \u003e=1.2.16 para o worker; banco SQLite em %USERPROFILE%\\.claude-mem; worker HTTP ativo (aqui porta 37728); uv para busca vetorial; instalação via marketplace do Claude Code (thedotmack/claude-mem), versão 17.2.2 local (upstream 17.2.4).",
                      "observacao":  "O MCP declarado está sem runtime, mas o OpenCode continua com as mesmas funções pelo plugin nativo e pelo worker — o uso diário de memória não depende deste comando subir. Arquivo não contém tokens.",
                      "linhas_config":  "58-64",
@@ -4372,7 +4372,7 @@
                                   "MCP"
                               ],
                      "quando_usar":  "Use para saber quem chama um símbolo, medir o raio de impacto de uma mudança, rastrear fluxo entre funções, revisar o diff de um commit ou consultar o grafo em Cypher — depois de rodar gitnexus analyze no repositório.",
-                     "comando":  "node C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node_modules\\gitnexus\\dist\\cli\\index.js mcp",
+                     "comando":  "node %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node_modules\\gitnexus\\dist\\cli\\index.js mcp",
                      "ferramentas_principais":  [
                                                     "list_repos",
                                                     "query",
@@ -4389,7 +4389,7 @@
                                                 ],
                      "upstream_url":  "https://github.com/abhigyanpatwari/GitNexus",
                      "status":  "quebrado",
-                     "evidencia":  "Test-Path em 2026-12-05 retornou False para C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe e para ...\\node_modules\\gitnexus\\dist\\cli\\index.js; a pasta node-v24.22.3-win-x64 não existe mais e `where.exe node` não retorna nada. O log do OpenCode mostra que funcionou mais cedo na mesma máquina: 2026-12-05T14:57:49Z \"mcp connected server=gitnexus tools=17\" (GitNexus MCP 1.6.12) e às 2026-12-05T16:09:02Z saiu com code 255: \"GitNexus: No indexed repos yet. Run `gitnexus analyze` in a git repo\". C:\\Users\\ramon\\.gitnexus contém apenas update-check.json (latestVersion 1.6.12), sem nenhum repositório indexado.",
+                     "evidencia":  "Test-Path em 2026-12-05 retornou False para %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe e para ...\\node_modules\\gitnexus\\dist\\cli\\index.js; a pasta node-v24.22.3-win-x64 não existe mais e `where.exe node` não retorna nada. O log do OpenCode mostra que funcionou mais cedo na mesma máquina: 2026-12-05T14:57:49Z \"mcp connected server=gitnexus tools=17\" (GitNexus MCP 1.6.12) e às 2026-12-05T16:09:02Z saiu com code 255: \"GitNexus: No indexed repos yet. Run `gitnexus analyze` in a git repo\". %USERPROFILE%\\.gitnexus contém apenas update-check.json (latestVersion 1.6.12), sem nenhum repositório indexado.",
                      "requisitos":  "Node.js 22.18+ na linha 22.x ou 24.11+; pacote gitnexus instalado (npm i -g gitnexus) no caminho configurado; repositório indexado com `gitnexus analyze` antes de subir o MCP; banco de grafo embarcado (LadybugDB/KuzuDB) e módulos nativos tree-sitter/onnxruntime compilados para Windows.",
                      "observacao":  "Mesmo com o Node de volta, o MCP não sobe sem índice: a v1.6.12 encerra com code 255 quando não há repositório analisado. Upstream npm atual 1.6.12, licença PolyForm-Noncommercial-1.0.0.",
                      "linhas_config":  "49-56",
@@ -4422,7 +4422,7 @@
                                                 ],
                      "upstream_url":  "https://github.com/thewaltero/mythos-router",
                      "status":  "quebrado",
-                     "evidencia":  "Test-Path em 2026-12-05 retornou False para C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe e para C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node_modules\\mythos-router\\dist\\cli.js; a pasta node-v24.22.3-win-x64 não existe mais em Downloads (só skills-repo) e `where.exe node` não encontra Node. Upstream npm confirma mythos-router 1.19.0 com subcomando mcp e dist/mcp.js expondo 7 ferramentas.",
+                     "evidencia":  "Test-Path em 2026-12-05 retornou False para %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe e para %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node_modules\\mythos-router\\dist\\cli.js; a pasta node-v24.22.3-win-x64 não existe mais em Downloads (só skills-repo) e `where.exe node` não encontra Node. Upstream npm confirma mythos-router 1.19.0 com subcomando mcp e dist/mcp.js expondo 7 ferramentas.",
                      "requisitos":  "Node.js \u003e=22 instalado no caminho configurado; pacote mythos-router instalado (npm i -g mythos-router ou em node_modules). Nenhuma chave de API é necessária para o modo MCP; chat/run exigem ANTHROPIC_API_KEY, OPENAI_API_KEY, DEEPSEEK_API_KEY ou SURPLUS_API_KEY.",
                      "linhas_config":  "41-48",
                      "origem":  "Mythos"
@@ -4443,7 +4443,7 @@
                                   "mcp"
                               ],
                      "quando_usar":  "Use quando precisar entender um artefato fechado (exe, dll, apk, app Electron) e não houver código-fonte para ler.",
-                     "comando":  "C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node_modules\\rea-agents\\scripts\\rea.mjs mcp",
+                     "comando":  "%USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node_modules\\rea-agents\\scripts\\rea.mjs mcp",
                      "variaveis_ambiente":  [
                                                 "JAVA_HOME",
                                                 "GHIDRA_INSTALL_DIR",
@@ -4454,7 +4454,7 @@
                                             ],
                      "upstream_url":  "https://github.com/morluto/rea",
                      "status":  "quebrado",
-                     "evidencia":  "Em 2026-12-05, Test-Path retornou False para o node.exe e para o rea.mjs do comando, e também para os 6 caminhos das variáveis de ambiente (JDK, Ghidra, adb, apktool, jadx, wabt). C:\\Users\\ramon\\Downloads contém apenas skills-repo. Get-Command node não encontra Node.js no PATH. O pacote rea-agents existe no npm (versão 7.0.0), mas nada dele está instalado nesta máquina.",
+                     "evidencia":  "Em 2026-12-05, Test-Path retornou False para o node.exe e para o rea.mjs do comando, e também para os 6 caminhos das variáveis de ambiente (JDK, Ghidra, adb, apktool, jadx, wabt). %USERPROFILE%\\Downloads contém apenas skills-repo. Get-Command node não encontra Node.js no PATH. O pacote rea-agents existe no npm (versão 7.0.0), mas nada dele está instalado nesta máquina.",
                      "requisitos":  "Node.js ^22.23.4 || ^24.22.1 || \u003e=26.12.1; Ghidra, Hopper, IDA ou Kuna para binários nativos (Ghidra exige JDK); JADX para APK Android; adb, apktool e wabt eram exigidos pela configuração antiga",
                      "linhas_config":  16,
                      "origem":  "REA"

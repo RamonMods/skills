@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G17",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -84,7 +84,7 @@
                       "nome":  "Recuperação iterativa",
                       "nome_original":  "Iterative Retrieval",
                       "descricao_curta":  "Refina buscas de contexto em até 3 ciclos até achar os arquivos certos para o subagente.",
-                      "descricao":  "Padrão de quatro fases (dispatch, evaluate, refine, loop) para montar contexto sob demanda em fluxos multiagente. Pontua a relevância dos arquivos, identifica lacunas e ajusta termos e exclusões a cada ciclo. Para no máximo de três ciclos ou quando houver contexto suficiente.",
+                      "descricao":  "Padrão de quatro fases (dispatch, evaluate, refine, loop) para montar contexto sob demanda em fluxos multiagente. Pontua a relevância dos arquivos, identifica lacunas e ajusta termos e exclusões a cada ciclo. Para em no máximo três ciclos ou quando houver contexto suficiente.",
                       "categoria":  "ia",
                       "tags":  [
                                    "contexto",

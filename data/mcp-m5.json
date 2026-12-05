@@ -1,79 +1,70 @@
-﻿{
+{
     "grupo":  "M5",
     "gerado_em":  "2026-12-05",
     "itens":  [
                   {
-                      "slug":  "gitnexus",
-                      "nome":  "GitNexus",
+                      "slug":  "mythos-router",
+                      "nome":  "Mythos Router",
                       "tipo":  "local (stdio)",
-                      "descricao_curta":  "Indexa o repositório em grafo de símbolos, chamadas e dependências e responde consultas de impacto.",
-                      "descricao":  "Servidor MCP do GitNexus, CLI que indexa um repositório em grafo de conhecimento de símbolos, chamadas, dependências e fluxos de execução. Expõe 17 ferramentas (query, context, impact, trace, detect_changes, rename, cypher) mais recursos e prompts MCP. O índice fica local e é criado por `gitnexus analyze`; sem índice o servidor encerra com código 255.",
+                      "descricao_curta":  "Aplica escrita verificada por hash e audita arquivos via SWD em agentes de código.",
+                      "descricao":  "CLI local que envolve agentes de código com o protocolo Strict Write Discipline (SWD): cada operação de arquivo é conferida contra snapshots SHA-256 do disco real. O subcomando mcp expõe apenas as ferramentas de SWD, receipts e skills por stdio, sem chamar modelo nem abrir porta. Serve para um agente externo gravar arquivos com validação, rollback e recibo auditável.",
                       "categoria":  "meta",
                       "tags":  [
-                                   "grafo de código",
-                                   "análise de impacto",
-                                   "indexação",
-                                   "chamadas",
-                                   "MCP"
+                                   "verificação de escrita",
+                                   "auditoria de arquivos",
+                                   "skills",
+                                   "stdio",
+                                   "agente de código"
                                ],
-                      "quando_usar":  "Use para saber quem chama um símbolo, medir o raio de impacto de uma mudança, rastrear fluxo entre funções, revisar o diff de um commit ou consultar o grafo em Cypher — depois de rodar `gitnexus analyze` no repositório.",
-                      "comando":  "node C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node_modules\\gitnexus\\dist\\cli\\index.js mcp",
+                      "quando_usar":  "Use quando outro agente precisa escrever arquivos com verificação de integridade, rollback em falha e recibo auditável, ou quando quer listar e validar skill packs do projeto.",
+                      "comando":  "node \u003cnode-v24.22.3-win-x64\u003e\\node.exe \u003cnode-v24.22.3-win-x64\u003e\\node_modules\\mythos-router\\dist\\cli.js mcp",
                       "ferramentas_principais":  [
-                                                     "list_repos",
-                                                     "query",
-                                                     "context",
-                                                     "impact",
-                                                     "trace",
-                                                     "detect_changes",
-                                                     "rename",
-                                                     "cypher",
-                                                     "route_map",
-                                                     "tool_map",
-                                                     "read_file",
-                                                     "grep"
+                                                     "swd_dry_run",
+                                                     "swd_apply",
+                                                     "receipts_list",
+                                                     "receipts_show",
+                                                     "receipts_verify",
+                                                     "skills_list",
+                                                     "skills_check"
                                                  ],
-                      "upstream_url":  "https://github.com/abhigyanpatwari/GitNexus",
+                      "upstream_url":  "https://github.com/thewaltero/mythos-router",
                       "status":  "quebrado",
-                      "evidencia":  "Test-Path em 2026-12-05 retornou False para C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe e para ...\\node_modules\\gitnexus\\dist\\cli\\index.js; a pasta node-v24.22.3-win-x64 não existe mais e `where.exe node` não retorna nada. O log do OpenCode mostra que funcionou mais cedo na mesma máquina: 2026-12-05T14:57:49Z \"mcp connected server=gitnexus tools=17\" (GitNexus MCP 1.6.12) e às 2026-12-05T16:09:02Z saiu com code 255: \"GitNexus: No indexed repos yet. Run `gitnexus analyze` in a git repo\". C:\\Users\\ramon\\.gitnexus contém apenas update-check.json (latestVersion 1.6.12), sem nenhum repositório indexado.",
-                      "requisitos":  "Node.js 22.18+ na linha 22.x ou 24.11+; pacote gitnexus instalado (npm i -g gitnexus) no caminho configurado; repositório indexado com `gitnexus analyze` antes de subir o MCP; banco de grafo embarcado (LadybugDB/KuzuDB) e módulos nativos tree-sitter/onnxruntime compilados para Windows.",
-                      "observacao":  "Mesmo com o Node de volta, o MCP não sobe sem índice: a v1.6.12 encerra com code 255 quando não há repositório analisado. Upstream npm atual 1.6.12, licença PolyForm-Noncommercial-1.0.0.",
-                      "linhas_config":  "49-56",
-                      "origem":  "GitNexus"
+                      "evidencia":  "Test-Path em 2026-12-05 retornou False para %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe e para %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node_modules\\mythos-router\\dist\\cli.js; a pasta node-v24.22.3-win-x64 não existe mais em Downloads (só skills-repo) e `where.exe node` não encontra Node. Upstream npm confirma mythos-router 1.19.0 com subcomando mcp e dist/mcp.js expondo 7 ferramentas.",
+                      "requisitos":  "Node.js \u003e=22 instalado no caminho configurado; pacote mythos-router instalado (npm i -g mythos-router ou em node_modules). Nenhuma chave de API é necessária para o modo MCP; chat/run exigem ANTHROPIC_API_KEY, OPENAI_API_KEY, DEEPSEEK_API_KEY ou SURPLUS_API_KEY.",
+                      "linhas_config":  "41-48",
+                      "origem":  "Mythos"
                   },
                   {
-                      "slug":  "claude-mem",
-                      "nome":  "claude-mem",
-                      "tipo":  "local (stdio)",
-                      "descricao_curta":  "Memória persistente entre sessões do agente, com busca em três passos no histórico do projeto.",
-                      "descricao":  "Servidor MCP do claude-mem, plugin que grava observações das sessões de codificação e injeta um índice resumido na sessão seguinte. Expõe busca em três passos (search, timeline, get_observations), smart_search, save_memory e ferramentas de estado de trabalho. A memória fica em SQLite em ~/.claude-mem e é servida por um worker local em Bun.",
-                      "categoria":  "ia",
+                      "slug":  "rea",
+                      "nome":  "REA — Reverse Engineer Anything",
+                      "tipo":  "local",
+                      "descricao_curta":  "Servidor MCP de engenharia reversa de binários, apps e sites com evidência.",
+                      "descricao":  "Expõe ao agente ferramentas para inspecionar binários nativos, apps JavaScript/Electron, assemblies .NET, APKs Android e WebAssembly sem código-fonte. Usa motores como Ghidra, Hopper, IDA, Kuna e JADX para abrir o artefato, decompilar e devolver a evidência de cada conclusão. A análise roda na máquina local e serve para entender uma funcionalidade e reconstruí-la em outro projeto.",
+                      "categoria":  "seguranca",
                       "tags":  [
-                                   "memória de agente",
-                                   "histórico de sessão",
-                                   "busca",
-                                   "SQLite",
-                                   "OpenCode"
+                                   "engenharia-reversa",
+                                   "binário",
+                                   "apk",
+                                   "electron",
+                                   "ghidra",
+                                   "mcp"
                                ],
-                      "quando_usar":  "Use para recuperar decisões, correções e bugs de sessões anteriores, buscar no histórico do projeto em três passos ou salvar uma nota deliberada com save_memory.",
-                      "comando":  "node C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\.claude\\plugins\\marketplaces\\thedotmack\\plugin\\scripts\\mcp-server.cjs",
-                      "ferramentas_principais":  [
-                                                     "search",
-                                                     "timeline",
-                                                     "get_observations",
-                                                     "smart_search",
-                                                     "smart_outline",
-                                                     "smart_unfold",
-                                                     "save_memory",
-                                                     "work_state_read",
-                                                     "session_start_context"
-                                                 ],
-                      "upstream_url":  "https://github.com/thedotmack/claude-mem",
+                      "quando_usar":  "Use quando precisar entender um artefato fechado (exe, dll, apk, app Electron) e não houver código-fonte para ler.",
+                      "comando":  "%USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node_modules\\rea-agents\\scripts\\rea.mjs mcp",
+                      "variaveis_ambiente":  [
+                                                 "JAVA_HOME",
+                                                 "GHIDRA_INSTALL_DIR",
+                                                 "REA_ADB_PATH",
+                                                 "REA_APKTOOL_COMMAND",
+                                                 "REA_JADX_MCP_JAR",
+                                                 "REA_WABT_BIN_DIRECTORY"
+                                             ],
+                      "upstream_url":  "https://github.com/morluto/rea",
                       "status":  "quebrado",
-                      "evidencia":  "O script existe (Test-Path True, 961.922 bytes) e o log mostra que o MCP conectou em 2026-12-05T14:57:48Z com 21 tools; às 2026-12-05T16:09:02Z saiu com \"MCP server process exited with code 255\". Hoje, Test-Path em C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe retorna False (pasta removida) e `where.exe node` não encontra Node, então o comando stdio não inicia. Fora do MCP, a memória segue operante: worker Bun pid 11064 na porta 37728 respondendo HTTP 200, banco ~/.claude-mem/claude-mem.db com 2.936.832 bytes e tools claude_mem_* injetadas pelo plugin C:\\Users\\ramon\\.config\\opencode\\plugins\\claude-mem.js (SHA-256 idêntico ao dist/opencode-plugin/index.js).",
-                      "requisitos":  "Node.js \u003e=20.12 para o mcp-server.cjs e Bun \u003e=1.2.16 para o worker; banco SQLite em %USERPROFILE%\\.claude-mem; worker HTTP ativo (aqui porta 37728); uv para busca vetorial; instalação via marketplace do Claude Code (thedotmack/claude-mem), versão 17.2.2 local (upstream 17.2.4).",
-                      "observacao":  "O MCP declarado está sem runtime, mas o OpenCode continua com as mesmas funções pelo plugin nativo e pelo worker — o uso diário de memória não depende deste comando subir. Arquivo não contém tokens.",
-                      "linhas_config":  "58-64",
-                      "origem":  "thedotmack"
+                      "evidencia":  "Em 2026-12-05, Test-Path retornou False para o node.exe e para o rea.mjs do comando, e também para os 6 caminhos das variáveis de ambiente (JDK, Ghidra, adb, apktool, jadx, wabt). %USERPROFILE%\\Downloads contém apenas skills-repo. Get-Command node não encontra Node.js no PATH. O pacote rea-agents existe no npm (versão 7.0.0), mas nada dele está instalado nesta máquina.",
+                      "requisitos":  "Node.js ^22.23.4 || ^24.22.1 || \u003e=26.12.1; Ghidra, Hopper, IDA ou Kuna para binários nativos (Ghidra exige JDK); JADX para APK Android; adb, apktool e wabt eram exigidos pela configuração antiga",
+                      "linhas_config":  16,
+                      "origem":  "REA"
                   }
               ]
 }

@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G13",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -14,7 +14,7 @@
                                    "catalogo",
                                    "comparacao",
                                    "precos",
-                                   "comunicacao"
+                                   "comunicação"
                                ],
                       "quando_usar":  "Quando for explicar algo, comparar serviços, ferramentas ou preços, ou quando o texto precisar ser resumido e estruturado.",
                       "origem":  "local",
@@ -85,7 +85,7 @@
                       "tags":  [
                                    "acessibilidade",
                                    "react",
-                                   "nextjs",
+                                   "next.js",
                                    "aria",
                                    "teclado",
                                    "leitor-de-tela"

@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G12",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -8,13 +8,13 @@
                       "nome_original":  "domain-modeling",
                       "descricao_curta":  "Constrói e afina o modelo de domínio com glossário e ADRs.",
                       "descricao":  "Disciplina ativa para construir e afinar o modelo de domínio de um projeto. Desafia termos vagos, testa cenários de borda e registra o que cristaliza em GLOSSARY.md e docs/adr/. Mantém o glossário livre de detalhes de implementação e só propõe ADR quando a decisão é difícil de reverter, surpreendente e fruto de um trade-off real.",
-                      "categoria":  "frontend",
+                      "categoria":  "meta",
                       "tags":  [
-                                   "dominio",
-                                   "glossario",
+                                   "domínio",
+                                   "glossário",
                                    "adr",
                                    "arquitetura",
-                                   "documentacao"
+                                   "documentação"
                                ],
                       "quando_usar":  "Ao discutir terminologia do código, escrever ou editar GLOSSARY.md ou registrar um ADR.",
                       "origem":  "Matt Pocock",
@@ -59,7 +59,7 @@
                       "nome_original":  "error-handling",
                       "descricao_curta":  "Padrões de erro robustos em TypeScript, Python e Go, com retries.",
                       "descricao":  "Padrões consistentes de tratamento de erros para aplicações em produção em TypeScript, Python e Go. Cobre hierarquias de erro tipadas, Result pattern, error boundaries no React, retries com backoff exponencial e mensagens amigáveis ao usuário. Termina com um checklist de revisão para evitar erros engolidos e vazamento de detalhes internos.",
-                      "categoria":  "meta",
+                      "categoria":  "qualidade",
                       "tags":  [
                                    "tratamento-de-erros",
                                    "retry",
@@ -89,7 +89,7 @@
                                    "agentes",
                                    "llm",
                                    "pass-at-k",
-                                   "regressao"
+                                   "regressão"
                                ],
                       "quando_usar":  "Ao definir critérios de sucesso para tarefas de agente, medir confiabilidade ou criar suítes de regressão para prompts.",
                       "origem":  "ECC",

@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G04",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -36,9 +36,9 @@
                       "tags":  [
                                    "adr",
                                    "arquitetura",
-                                   "documentacao",
-                                   "decisoes",
-                                   "tradeoffs"
+                                   "documentação",
+                                   "decisões",
+                                   "trade-offs"
                                ],
                       "quando_usar":  "Quando uma decisão arquitetural precisa ser registrada, explicada ou consultada depois.",
                       "origem":  "ECC",
@@ -86,7 +86,7 @@
                       "tags":  [
                                    "backend",
                                    "nodejs",
-                                   "nextjs",
+                                   "next.js",
                                    "banco-de-dados",
                                    "cache",
                                    "middleware"

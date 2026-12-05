@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "A4",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -7,7 +7,7 @@
                       "nome":  "React Reviewer",
                       "descricao_curta":  "Revisor sênior de React/JSX focado em hooks, performance, RSC, acessibilidade e segurança.",
                       "descricao":  "Revisa código React em .tsx/.jsx cobrindo regras de hooks, performance de render, fronteira server/client (Next.js App Router/RSC) e padrões de segurança específicos de React. Audita acessibilidade, uso de dangerouslySetInnerHTML, validação de Server Actions e vazamento de secrets no bundle. Reporta achados por severidade, sem refatorar código.",
-                      "categoria":  "meta",
+                      "categoria":  "frontend",
                       "tags":  [
                                    "react",
                                    "hooks",
@@ -18,8 +18,8 @@
                       "quando_usar":  "Use em qualquer alteração que toque arquivos .tsx/.jsx ou lógica de componentes React.",
                       "modelo":  null,
                       "ferramentas":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  169
                   },
                   {
@@ -37,8 +37,8 @@
                       "quando_usar":  "Use para limpar código morto e consolidar duplicatas fora de desenvolvimento ativo ou pré-deploy.",
                       "modelo":  null,
                       "ferramentas":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  92
                   },
                   {
@@ -57,8 +57,8 @@
                       "quando_usar":  "Use após escrever código que manipula input, autenticação, endpoints, uploads ou dados sensíveis.",
                       "modelo":  null,
                       "ferramentas":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  119
                   },
                   {
@@ -76,8 +76,8 @@
                       "quando_usar":  "Use ao escrever novas features, corrigir bugs ou refatorar código com abordagem test-first.",
                       "modelo":  null,
                       "ferramentas":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  98
                   }
               ]

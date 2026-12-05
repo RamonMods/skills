@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G18",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -15,7 +15,7 @@
                                    "flow",
                                    "android",
                                    "kmp",
-                                   "concorrencia"
+                                   "concorrência"
                                ],
                       "quando_usar":  "Use ao escrever código de corrotinas ou Flow em Android/KMP ou ao depurar cancelamento e concorrência.",
                       "origem":  "ECC",
@@ -39,7 +39,7 @@
                                    "exposed",
                                    "orm",
                                    "postgresql",
-                                   "migracoes",
+                                   "migrações",
                                    "transacoes"
                                ],
                       "quando_usar":  "Use ao configurar acesso a banco com Exposed ou ao escrever consultas, transações e migrações.",
@@ -63,7 +63,7 @@
                                    "kotlin",
                                    "ktor",
                                    "api-rest",
-                                   "autenticacao",
+                                   "autenticação",
                                    "websockets",
                                    "koin"
                                ],
@@ -83,7 +83,7 @@
                       "nome_original":  "Kotlin Development Patterns",
                       "descricao_curta":  "Kotlin idiomático: null safety, imutabilidade, sealed types, DSL e Gradle Kotlin DSL.",
                       "descricao":  "Reúne convenções de Kotlin idiomático em sete áreas: null safety, imutabilidade, data e value classes, sealed types e scope functions. Cobre extensions, delegação, DSL builders com @DslMarker, sequences e configuração de build com Gradle Kotlin DSL. Inclui coleção de anti-padrões e referência rápida de idiomas.",
-                      "categoria":  "meta",
+                      "categoria":  "mobile",
                       "tags":  [
                                    "kotlin",
                                    "idiomatico",

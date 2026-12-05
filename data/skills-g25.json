@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G25",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -6,13 +6,13 @@
                       "slug":  "repo-scan",
                       "nome":  "Repo Scan",
                       "nome_original":  "repo-scan",
-                      "descricao_curta":  "Ponteiro que instala a skill externa de auditoria de código por todo o repositório.",
-                      "descricao":  "Skill-ponteiro que clona e instala, num commit fixado e revisável, a skill externa repo-scan. Depois da instalação, ela audita repositórios grandes classificando código próprio, código de terceiros embutido e artefatos de build, com veredito por módulo. Não executa a varredura por conta própria: só faz o bootstrap da instalação.",
+                      "descricao_curta":  "Atalho que instala a skill externa de auditoria de código por todo o repositório.",
+                      "descricao":  "Skill de instalação que clona e instala, num commit fixado e revisável, a skill externa repo-scan. Depois da instalação, ela audita repositórios grandes classificando código próprio, código de terceiros embutido e artefatos de build, com veredito por módulo. Não executa a varredura por conta própria: só faz o bootstrap da instalação.",
                       "categoria":  "qualidade",
                       "tags":  [
                                    "auditoria",
                                    "legado",
-                                   "dependencias",
+                                   "dependências",
                                    "monorepo",
                                    "terceiros"
                                ],
@@ -36,7 +36,7 @@
                       "tags":  [
                                    "pesquisa",
                                    "fontes-primarias",
-                                   "documentacao",
+                                   "documentação",
                                    "markdown",
                                    "subagente"
                                ],
@@ -55,15 +55,15 @@
                       "slug":  "retro",
                       "nome":  "Retro",
                       "nome_original":  "retro",
-                      "descricao_curta":  "Faz retrospectiva da sessão e propõe melhorias no ambiente do agente para as próximas.",
+                      "descricao_curta":  "Faz retrospectiva da sessão e propõe melhorias no ambiente do agente para as próximas sessões.",
                       "descricao":  "Conduz uma retrospectiva de sessão de código focada em melhorar o ambiente do agente, não o código entregue. Lê as fontes primárias da sessão e levanta candidatos de melhoria em navegação, checagens automatizadas, padrões de código, AGENTS.md global, economia de ferramentas, no-ops e acesso à informação. Os candidatos são apresentados ao usuário em ordem de severidade.",
                       "categoria":  "meta",
                       "tags":  [
                                    "retrospectiva",
                                    "agentes",
                                    "melhoria-continua",
-                                   "automacao",
-                                   "padroes"
+                                   "automação",
+                                   "padrões"
                                ],
                       "quando_usar":  "Quando o usuário pedir uma retrospectiva de uma sessão ou quiser melhorias no ambiente e nas instruções do agente.",
                       "origem":  "Matt Pocock",

@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G02",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -59,7 +59,7 @@
                       "categoria":  "seguranca",
                       "tags":  [
                                    "agentes",
-                                   "seguranca",
+                                   "segurança",
                                    "credenciais",
                                    "sandbox",
                                    "multi-tenant"
@@ -83,10 +83,10 @@
                       "categoria":  "qualidade",
                       "tags":  [
                                    "agentes",
-                                   "avaliacao",
+                                   "avaliação",
                                    "qualidade",
                                    "rubrica",
-                                   "evidencia"
+                                   "evidência"
                                ],
                       "quando_usar":  "Use ao concluir tarefa não trivial para revisar a própria saída antes de o usuário apontar falhas.",
                       "origem":  "ECC",

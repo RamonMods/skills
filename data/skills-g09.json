@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G09",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -15,7 +15,7 @@
                                    "openapi",
                                    "frontend",
                                    "backend",
-                                   "integracao"
+                                   "integração"
                                ],
                       "quando_usar":  "Quando frontend e backend ou serviços evoluem a mesma API em paralelo e não podem divergir de forma.",
                       "origem":  "ECC",
@@ -38,7 +38,7 @@
                                    "git",
                                    "commit",
                                    "conventional-commits",
-                                   "revisao",
+                                   "revisão",
                                    "mensagem"
                                ],
                       "quando_usar":  "Antes de commitar ou quando for preciso escrever, corrigir ou revisar uma mensagem de commit.",
@@ -55,15 +55,15 @@
                       "slug":  "council",
                       "nome":  "Conselho de quatro vozes",
                       "nome_original":  "council",
-                      "descricao_curta":  "Quatro perspectivas independentes para decisões ambíguas e tradeoffs.",
-                      "descricao":  "Convoca Arquiteto, Cético, Pragmático e Crítico para expor tradeoffs antes de decidir. O Arquiteto registra a posição inicial e três subagentes independentes recebem só a pergunta e o contexto essencial, evitando ancoragem. A síntese mantém visível a dissidência mais forte e termina em veredito compacto.",
-                      "categoria":  "devops",
+                      "descricao_curta":  "Quatro perspectivas independentes para decisões ambíguas e trade-offs.",
+                      "descricao":  "Convoca Arquiteto, Cético, Pragmático e Crítico para expor trade-offs antes de decidir. O Arquiteto registra a posição inicial e três subagentes independentes recebem só a pergunta e o contexto essencial, evitando ancoragem. A síntese mantém visível a dissidência mais forte e termina em veredito compacto.",
+                      "categoria":  "meta",
                       "tags":  [
-                                   "decisao",
+                                   "decisão",
                                    "tradeoff",
                                    "subagentes",
                                    "conselho",
-                                   "estrategia",
+                                   "estratégia",
                                    "dissenso"
                                ],
                       "quando_usar":  "Quando há vários caminhos plausíveis, nenhum óbvio, e a decisão ganha com discordância estruturada.",
@@ -85,7 +85,7 @@
                       "categoria":  "dados",
                       "tags":  [
                                    "banco-de-dados",
-                                   "migracao",
+                                   "migração",
                                    "postgresql",
                                    "prisma",
                                    "drizzle",

@@ -5,5 +5,10 @@ node_modules/
 .env.*
 data/replica/
 data/qa/
+publish.ps1
+cdp.ps1
+shot.ps1
+debug-origens.ps1
+style.css
 Thumbs.db
 .DS_Store

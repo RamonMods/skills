@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G22",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -10,8 +10,8 @@
                       "descricao":  "Define o formato fixo do corpo de pull request com três seções: Summary, Evidence e Merge Danger. Ensina a escolher o menor diagrama que explica a mudança, com exemplos de diff, árvore de chamadas e Mermaid. Exige prova concreta de funcionamento e classificação de porta de mão única ou dupla.",
                       "categoria":  "meta",
                       "tags":  [
-                                   "pull request",
-                                   "code review",
+                                   "pull-request",
+                                   "code-review",
                                    "documentação",
                                    "git"
                                ],
@@ -40,7 +40,7 @@
                                    "typescript",
                                    "migração",
                                    "serverless",
-                                   "banco de dados"
+                                   "banco-de-dados"
                                ],
                       "quando_usar":  "Use ao escrever schema, query, transação ou migração Prisma, ou ao depurar conexão em serverless.",
                       "origem":  "ECC",
@@ -82,7 +82,7 @@
                       "nome_original":  "product-lens",
                       "descricao_curta":  "Diagnóstico de produto em quatro modos: brief, founder review, jornada e ICE.",
                       "descricao":  "Valida o porquê antes de construir usando quatro modos de diagnóstico. O primeiro gera um PRODUCT-BRIEF.md com recomendação de seguir ou parar; os outros avaliam sinais de product-market fit, medem tempo até o primeiro valor e priorizam features por ICE. Todas as saídas são documentos acionáveis com próximo passo concreto.",
-                      "categoria":  "ia",
+                      "categoria":  "produto",
                       "tags":  [
                                    "produto",
                                    "estratégia",

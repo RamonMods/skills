@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G26",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -7,12 +7,12 @@
                       "nome":  "Santa Method",
                       "nome_original":  "santa-method",
                       "descricao_curta":  "Verificação adversarial com dois revisores independentes: só publica se ambos passarem.",
-                      "descricao":  "Framework de verificação pós-geração que roda dois revisores independentes com o mesmo rubrica, sem contexto compartilhado. O gate exige PASS dos dois; qualquer falha vira ciclo de correção e nova revisão com agentes frescos, até um teto de iterações e escalada humana. Serve para barrar alucinação, erro factual e violação de compliance antes de publicar ou fazer deploy.",
+                      "descricao":  "Framework de verificação pós-geração que roda dois revisores independentes com a mesma rubrica, sem contexto compartilhado. O gate exige PASS dos dois; qualquer falha vira ciclo de correção e nova revisão com agentes frescos, até um teto de iterações e escalada humana. Serve para barrar alucinação, erro factual e violação de compliance antes de publicar ou fazer deploy.",
                       "categoria":  "qualidade",
                       "tags":  [
-                                   "verificacao",
-                                   "revisao",
-                                   "multi-agente",
+                                   "verificação",
+                                   "revisão",
+                                   "multiagente",
                                    "alucinacao",
                                    "qualidade",
                                    "publicacao"
@@ -35,9 +35,9 @@
                       "descricao":  "Checklist de segurança aplicável a código com autenticação, entrada de usuário, segredos, uploads, pagamentos e endpoints. Cobre secrets management, validação de input, SQL injection, JWT e autorização, XSS, CSRF, rate limiting, exposição de dados, Solana e dependências. Inclui testes automatizados de segurança e checklist pré-deploy.",
                       "categoria":  "seguranca",
                       "tags":  [
-                                   "seguranca",
+                                   "segurança",
                                    "owasp",
-                                   "autenticacao",
+                                   "autenticação",
                                    "xss",
                                    "sql-injection",
                                    "secrets"
@@ -61,10 +61,10 @@
                       "descricao":  "Auditoria da configuração do Claude Code na pasta .claude/ usando o AgentShield. Verifica CLAUDE.md, settings.json, MCP servers, hooks e agentes contra secrets hardcoded, permissões amplas demais, injeção de comando e padrões de prompt injection. Gera relatório terminal, JSON, Markdown ou HTML, com auto-fix seguro e nota de A a F.",
                       "categoria":  "seguranca",
                       "tags":  [
-                                   "seguranca",
+                                   "segurança",
                                    "agentshield",
                                    "auditoria",
-                                   "configuracao",
+                                   "configuração",
                                    "prompt-injection",
                                    "hooks"
                                ],
@@ -91,7 +91,7 @@
                                    "dados-estruturados",
                                    "palavras-chave",
                                    "sitemap",
-                                   "indexacao"
+                                   "indexação"
                                ],
                       "quando_usar":  "Quando precisar de mais visibilidade no Google, corrigir indexação, schema ou mapear keywords.",
                       "origem":  "ECC",

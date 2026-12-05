@@ -975,7 +975,7 @@ Em cada um: sem scroll horizontal, h1 sem corte, grid sem card esmagado, busca a
 
 - opencode.ai — home e CSS: `https://opencode.ai/`, `/_build/assets/shell-BViupvPd.css`, `/_build/assets/home-C2pC7g17.css`.
 - awesome-claude-skills — `https://github.com/karanb192/awesome-claude-skills`.
-- Dataset local — `C:\Users\ramon\Downloads\skills-repo\data\skills-g*.json`.
+- Dataset local — `%USERPROFILE%\Downloads\skills-repo\data\skills-g*.json`.
 - WCAG 2.2 — critérios 1.4.3 (contraste), 1.4.11 (non-text), 2.4.7 (foco), 2.4.11 (foco não obscurecido), 2.5.8 (target size), 2.3.3 (motion).
 - `prefers-reduced-motion`, `prefers-color-scheme`, `light-dark()` — MDN.
 

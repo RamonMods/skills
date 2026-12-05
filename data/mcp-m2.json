@@ -1,41 +1,41 @@
-﻿{
+{
     "grupo":  "M2",
     "gerado_em":  "2026-12-05",
     "itens":  [
                   {
-                      "slug":  "github",
-                      "nome":  "GitHub (MCP remoto)",
-                      "tipo":  "remote",
-                      "descricao_curta":  "MCP remoto oficial do GitHub para repositórios, issues, PRs, código e revisões.",
-                      "descricao":  "Servidor MCP remoto mantido pelo GitHub que expõe repositórios, arquivos, commits, branches, issues, pull requests e releases. Permite buscar código, criar e atualizar arquivos, abrir PRs, comentar e acionar varredura de segredos. Autentica com token pessoal definido no config local.",
-                      "categoria":  "meta",
+                      "slug":  "claude-mem",
+                      "nome":  "claude-mem",
+                      "tipo":  "local (stdio)",
+                      "descricao_curta":  "Memória persistente entre sessões do agente, com busca em três passos no histórico do projeto.",
+                      "descricao":  "Servidor MCP do claude-mem, plugin que grava observações das sessões de codificação e injeta um índice resumido na sessão seguinte. Expõe busca em três passos (claude_mem_search, claude_mem_timeline, claude_mem_get_observations) e ferramentas de estado de trabalho. A memória fica em SQLite em ~/.claude-mem e é servida por um worker HTTP local em Bun.",
+                      "categoria":  "ia",
                       "tags":  [
-                                   "github",
-                                   "pull request",
-                                   "código",
-                                   "issues",
-                                   "repositório",
-                                   "revisão"
+                                   "memória de agente",
+                                   "histórico de sessão",
+                                   "busca",
+                                   "SQLite",
+                                   "OpenCode"
                                ],
-                      "quando_usar":  "Use para consultar repositórios, buscar código, gerenciar issues e PRs, revisar mudanças e automatizar operações no GitHub.",
-                      "url":  "https://api.githubcopilot.com/mcp/",
+                      "quando_usar":  "Use para recuperar decisões, correções e bugs de sessões anteriores, buscar no histórico do projeto em três passos ou salvar uma nota deliberada com a ferramenta de memória.",
+                      "comando":  "node %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe %USERPROFILE%\\.claude\\plugins\\marketplaces\\thedotmack\\plugin\\scripts\\mcp-server.cjs",
                       "ferramentas_principais":  [
-                                                     "search_repositories",
-                                                     "search_code",
-                                                     "get_file_contents",
-                                                     "create_or_update_file",
-                                                     "create_pull_request",
-                                                     "pull_request_read",
-                                                     "list_issues",
-                                                     "add_issue_comment"
+                                                     "search",
+                                                     "timeline",
+                                                     "get_observations",
+                                                     "smart_search",
+                                                     "smart_outline",
+                                                     "smart_unfold",
+                                                     "save_memory",
+                                                     "work_state_read",
+                                                     "session_start_context"
                                                  ],
-                      "auth":  "token",
-                      "status":  "funcional",
-                      "status_evidencia":  "Chamada real tools.github.get_me na sessão retornou login, id e profile_url sem erro; 46 tools expostas no namespace github.",
-                      "observacao":  "token presente no config — não versionar",
-                      "upstream_url":  "https://github.com/github/github-mcp-server",
-                      "linhas_config":  "21-28",
-                      "origem":  "desconhecido"
+                      "upstream_url":  "https://github.com/thedotmack/claude-mem",
+                      "status":  "quebrado",
+                      "evidencia":  "O script existe (Test-Path True, 961.922 bytes) e o log mostra que o MCP conectou em 2026-12-05T14:57:48Z com 21 tools; às 2026-12-05T16:09:02Z saiu com \"MCP server process exited with code 255\". Hoje, Test-Path em %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe retorna False (pasta removida) e `where.exe node` não encontra Node, então o comando stdio não inicia. Fora do MCP, a memória segue operante: worker Bun pid 11064 na porta 37728 respondendo HTTP 200, banco ~/.claude-mem/claude-mem.db com 2.936.832 bytes e tools claude_mem_* injetadas pelo plugin %USERPROFILE%\\.config\\opencode\\plugins\\claude-mem.js (SHA-256 idêntico ao dist/opencode-plugin/index.js).",
+                      "requisitos":  "Node.js \u003e=20.12 para o mcp-server.cjs e Bun \u003e=1.2.16 para o worker; banco SQLite em %USERPROFILE%\\.claude-mem; worker HTTP ativo (aqui porta 37728); uv para busca vetorial; instalação via marketplace do Claude Code (thedotmack/claude-mem), versão 17.2.2 local (upstream 17.2.4).",
+                      "observacao":  "O MCP declarado está sem runtime, mas o OpenCode continua com as mesmas funções pelo plugin nativo e pelo worker — o uso diário de memória não depende deste comando subir. Arquivo não contém tokens.",
+                      "linhas_config":  "58-64",
+                      "origem":  "thedotmack"
                   }
               ]
 }

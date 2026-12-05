@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G05",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -11,7 +11,7 @@
                       "categoria":  "qualidade",
                       "tags":  [
                                    "performance",
-                                   "web vitals",
+                                   "web-vitals",
                                    "regressão",
                                    "latência",
                                    "build"
@@ -78,7 +78,7 @@
                       "slug":  "bun-runtime",
                       "nome":  "Runtime Bun",
                       "nome_original":  "bun-runtime",
-                      "descricao_curta":  "Guia adoção do Bun como runtime, gerenciador de pacotes, bundler e runner de testes.",
+                      "descricao_curta":  "Guia de adoção do Bun como runtime, gerenciador de pacotes, bundler e runner de testes.",
                       "descricao":  "Explica quando escolher Bun em vez de Node e como migrar comandos, lockfile e workspaces. Cobre APIs nativas, testes com bun test e configuração do runtime na Vercel.",
                       "categoria":  "devops",
                       "tags":  [

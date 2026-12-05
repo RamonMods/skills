@@ -1,4 +1,4 @@
-# Consolida os JSONs parciais em data/catalog.json
+﻿# Consolida os JSONs parciais em data/catalog.json
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $data = Join-Path $root "data"

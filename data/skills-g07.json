@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G07",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -13,7 +13,7 @@
                                    "qualidade-de-codigo",
                                    "codescene",
                                    "mcp",
-                                   "refatoracao",
+                                   "refatoração",
                                    "manutenibilidade"
                                ],
                       "quando_usar":  "Use ao revisar qualidade, refatorar hotspot ou garantir que mudanças de IA não degradaram a manutenibilidade antes de commit ou PR.",
@@ -34,9 +34,9 @@
                       "descricao":  "Revisa o diff desde um ponto fixo com dois subagentes paralelos: um valida os padrões documentados do repositório e smells de Fowler; outro confere a aderência à issue ou spec. Agrega os relatórios lado a lado, sem mesclar ou reranquear achados, porque um eixo pode passar enquanto o outro falha.",
                       "categoria":  "qualidade",
                       "tags":  [
-                                   "revisao-de-codigo",
+                                   "revisão-de-código",
                                    "diff",
-                                   "padroes",
+                                   "padrões",
                                    "spec",
                                    "subagentes"
                                ],
@@ -62,7 +62,7 @@
                                    "code-tour",
                                    "onboarding",
                                    "arquitetura",
-                                   "documentacao",
+                                   "documentação",
                                    "walkthrough"
                                ],
                       "quando_usar":  "Use quando o pedido for tour de código, walkthrough de onboarding, tour de PR ou explicação guiada de um subsistema.",
@@ -88,7 +88,7 @@
                                    "imutabilidade",
                                    "code-smells",
                                    "typescript",
-                                   "revisao"
+                                   "revisão"
                                ],
                       "quando_usar":  "Use ao revisar qualidade e nomenclatura sem skill de framework específica, iniciar projeto ou padronizar convenções.",
                       "origem":  "ECC",

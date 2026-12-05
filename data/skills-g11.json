@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G11",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -7,7 +7,7 @@
                       "nome":  "Equipe de Desenvolvimento",
                       "nome_original":  "dev-team",
                       "descricao_curta":  "Quatro personas (PM, arquiteto, dev, QA) analisam o mesmo tópico em paralelo.",
-                      "descricao":  "Simula uma sessão de equipe com quatro papéis fixos que respondem ao mesmo problema, cada um pela sua lente. Roda as personas em paralelo como subagentes somente-leitura e fecha com uma síntese que nomeia tensões e consensos. Serve para amadurecer uma proposta antes de escrever código.",
+                      "descricao":  "Simula uma sessão de equipe com quatro papéis fixos que respondem ao mesmo problema, cada um pela sua lente. Roda as personas em paralelo como subagentes somente leitura e fecha com uma síntese que nomeia tensões e consensos. Serve para amadurecer uma proposta antes de escrever código.",
                       "categoria":  "qualidade",
                       "tags":  [
                                    "personas",
@@ -31,7 +31,7 @@
                       "nome":  "Diagnóstico de Bugs",
                       "nome_original":  "diagnosing-bugs",
                       "descricao_curta":  "Loop disciplinado para diagnosticar bugs difíceis e regressões de performance.",
-                      "descricao":  "Impõe uma sequência de fases: construir um loop de feedback que falhe no bug, reproduzir e minimizar, levantar hipóteses falsificáveis, instrumentar, corrigir com teste de regressão e limpar. Proíbe formular teoria antes de existir um comando vermelho-capaz e determinístico. Inclui template de loop com humano no circuito como último recurso.",
+                      "descricao":  "Impõe uma sequência de fases: construir um loop de feedback que falhe no bug, reproduzir e minimizar, levantar hipóteses falsificáveis, instrumentar, corrigir com teste de regressão e limpar. Proíbe formular teoria antes de existir um comando que falhe de forma determinística. Inclui template de loop com humano no circuito como último recurso.",
                       "categoria":  "qualidade",
                       "tags":  [
                                    "debug",

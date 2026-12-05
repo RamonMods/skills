@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "C1",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -10,61 +10,61 @@
                       "categoria":  "qualidade",
                       "tags":  [
                                    "build",
-                                   "erros-de-compilacao",
+                                   "erros-de-compilação",
                                    "correcao-incremental",
-                                   "diagnostico",
+                                   "diagnóstico",
                                    "typescript"
                                ],
                       "quando_usar":  "Use quando o build ou a checagem de tipos falha e é preciso corrigir os erros de forma incremental.",
                       "argumentos":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  66
                   },
                   {
                       "slug":  "checkpoint",
                       "nome":  "/checkpoint",
                       "descricao_curta":  "Cria, verifica e lista checkpoints de workflow com log em git e comparação de estado.",
-                      "descricao":  "Registra checkpoints nomeados em commit ou stash e grava um histórico em `.claude/checkpoints.log`. Na verificação, compara arquivos alterados, testes e cobertura contra o ponto salvo. Também lista checkpoints com timestamp, SHA e status.",
+                      "descricao":  "Registra checkpoints nomeados em commit ou stash e grava um histórico em .claude/checkpoints.log. Na verificação, compara arquivos alterados, testes e cobertura contra o ponto salvo. Também lista checkpoints com timestamp, SHA e status.",
                       "categoria":  "meta",
                       "tags":  [
                                    "checkpoint",
                                    "git",
-                                   "verificacao",
+                                   "verificação",
                                    "workflow",
-                                   "regressao"
+                                   "regressão"
                                ],
                       "quando_usar":  "Use para salvar um ponto seguro do trabalho, comparar o estado atual com ele ou listar checkpoints do fluxo.",
                       "argumentos":  "[create|verify|list|clear] [name]",
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  78
                   },
                   {
                       "slug":  "code-review",
                       "nome":  "/code-review",
                       "descricao_curta":  "Revisão de código local ou de pull request no GitHub com achados classificados por severidade.",
-                      "descricao":  "Revisa mudanças não commitadas ou um PR do GitHub, lendo os arquivos completos e aplicando checklist de segurança, tipos, performance e padrões. Classifica achados em CRITICAL, HIGH, MEDIUM e LOW e roda as validações do projeto. No modo PR, publica a revisão com `gh pr review` e gera artefato em `.claude/reviews/`.",
+                      "descricao":  "Revisa mudanças não commitadas ou um PR do GitHub, lendo os arquivos completos e aplicando checklist de segurança, tipos, performance e padrões. Classifica achados em CRITICAL, HIGH, MEDIUM e LOW e roda as validações do projeto. No modo PR, publica a revisão com gh pr review e gera artefato em .claude/reviews/.",
                       "categoria":  "qualidade",
                       "tags":  [
-                                   "revisao-de-codigo",
+                                   "revisão-de-código",
                                    "pull-request",
-                                   "seguranca",
+                                   "segurança",
                                    "severidade",
                                    "github",
                                    "qualidade"
                                ],
                       "quando_usar":  "Use para revisar mudanças locais antes do commit ou avaliar um PR do GitHub antes do merge.",
                       "argumentos":  "[pr-number | pr-url | blank for local review]",
-                      "origem":  "desconhecido",
-                      "upstream_url":  "https://github.com/Wirasm/PRPs-agentic-eng",
+                      "origem":  "PRPs",
+                      "upstream_url":  "https://github.com/Wirasm/prp",
                       "linhas":  289
                   },
                   {
                       "slug":  "feature-dev",
                       "nome":  "/feature-dev",
                       "descricao_curta":  "Fluxo guiado de desenvolvimento de feature com exploração do código e foco em arquitetura.",
-                      "descricao":  "Conduz a feature por descoberta, exploração do codebase, perguntas de clarificação e desenho de arquitetura antes de implementar. Usa os agentes `code-explorer`, `code-architect` e `code-reviewer` em cada etapa. Fecha com revisão de qualidade e resumo com instruções de teste.",
+                      "descricao":  "Conduz a feature por descoberta, exploração do codebase, perguntas de clarificação e desenho de arquitetura antes de implementar. Usa os agentes code-explorer e code-reviewer em cada etapa; o desenho de arquitetura é feito pelo próprio comando. Fecha com revisão de qualidade e resumo com instruções de teste.",
                       "categoria":  "meta",
                       "tags":  [
                                    "desenvolvimento-de-features",
@@ -75,8 +75,8 @@
                                ],
                       "quando_usar":  "Use para implementar uma feature nova com entendimento prévio do código e desenho aprovado.",
                       "argumentos":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  49
                   },
                   {
@@ -89,13 +89,13 @@
                                    "gradle",
                                    "android",
                                    "kotlin-multiplatform",
-                                   "compilacao",
-                                   "correcao-de-erros"
+                                   "compilação",
+                                   "correção-de-erros"
                                ],
                       "quando_usar":  "Use quando o build Gradle de um projeto Android ou KMP falha e precisa de correção incremental.",
                       "argumentos":  null,
-                      "origem":  "local",
-                      "upstream_url":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
                       "linhas":  70
                   }
               ]

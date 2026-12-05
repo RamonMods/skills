@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G06",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -10,7 +10,7 @@
                       "descricao":  "Define um estilo de resposta terso inspirado em fala de caverna, mantendo todo o conteúdo técnico e cortando apenas cerimônia. Persiste durante a sessão até o usuário pedir \u0027normal mode\u0027 ou \u0027stop caveman\u0027. Também cobre status do modo e regras de clareza para avisos de segurança e ações irreversíveis.",
                       "categoria":  "meta",
                       "tags":  [
-                                   "estilo de resposta",
+                                   "estilo-de-resposta",
                                    "economia de tokens",
                                    "concisão",
                                    "comunicação",
@@ -57,7 +57,7 @@
                       "nome_original":  "codebase-design",
                       "descricao_curta":  "Vocabulário para projetar módulos profundos com interface pequena e seam limpo.",
                       "descricao":  "Estabelece a linguagem compartilhada de módulo, interface, profundidade, seam, adapter, leverage e locality. Defende módulos profundos: muita capacidade atrás de uma interface pequena, testável pelo mesmo seam que o chamador usa. Inclui guias complementares para aprofundar clusters e desenhar interfaces alternativas em paralelo.",
-                      "categoria":  "frontend",
+                      "categoria":  "meta",
                       "tags":  [
                                    "arquitetura",
                                    "módulos profundos",

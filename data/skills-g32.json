@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G32",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -30,7 +30,7 @@
                       "slug":  "wait-what",
                       "nome":  "Wait What",
                       "nome_original":  "wait-what",
-                      "descricao_curta":  "Reexplica a última mensagem com contexto e inglês técnico simplificado.",
+                      "descricao_curta":  "Reexplica a última mensagem com contexto e inglês técnico simplificado (ASD-STE100).",
                       "descricao":  "Skill de correção de comunicação: quando a última resposta não fez sentido, o agente re-apresenta a ideia com mais contexto. Usa ASD-STE100 Simplified Technical English e o vocabulário ubíquo do GLOSSARY.md do repositório, seguindo GLOSSARY-MAP.md quando há mais de um glossário.",
                       "categoria":  "meta",
                       "tags":  [
@@ -79,7 +79,7 @@
                       "slug":  "webapp-testing",
                       "nome":  "Web App Testing",
                       "nome_original":  "webapp-testing",
-                      "descricao_curta":  "Testa web apps locais com Playwright, screenshots, logs e gestão de servidor.",
+                      "descricao_curta":  "Testa aplicações web locais com Playwright, screenshots, logs e gestão de servidor.",
                       "descricao":  "Kit para interagir e testar aplicações web locais com scripts Python de Playwright. Inclui o helper with_server.py para subir e derrubar servidores, árvore de decisão para HTML estático ou app dinâmico, padrão de reconhecimento antes da ação, captura de screenshots e logs do console.",
                       "categoria":  "qualidade",
                       "tags":  [
@@ -89,7 +89,7 @@
                                    "screenshots",
                                    "automação"
                                ],
-                      "quando_usar":  "Ao verificar funcionalidades, depurar comportamento de UI ou automatizar um web app local com Playwright.",
+                      "quando_usar":  "Ao verificar funcionalidades, depurar comportamento de UI ou automatizar uma aplicação web local com Playwright.",
                       "origem":  "Anthropic",
                       "upstream_url":  "https://github.com/anthropics/skills",
                       "destaque":  true,

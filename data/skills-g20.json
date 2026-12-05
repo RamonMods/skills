@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G20",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -55,8 +55,8 @@
                       "slug":  "motion-foundations",
                       "nome":  "Motion Foundations",
                       "nome_original":  "motion-foundations",
-                      "descricao_curta":  "Tokens de movimento, presets de mola, acessibilidade e SSR seguro para React/Next.js com motion/react.",
-                      "descricao":  "Camada base do sistema de animação: define motionTokens (durações, easings, distâncias, escalas) e cinco presets de mola reutilizáveis. Impõe regras não negociáveis como usar somente motion/react, initial igual à saída do servidor, transform/opacity apenas e nada de propriedades de layout. Inclui gate de shouldAnimate com prefers-reduced-motion, detecção de hardware fraco e hook useSafeMotion.",
+                      "descricao_curta":  "Tokens de movimento, presets de mola (spring), acessibilidade e SSR seguro para React/Next.js com motion/react.",
+                      "descricao":  "Camada base do sistema de animação: define motionTokens (durações, easings, distâncias, escalas) e cinco presets de mola (spring) reutilizáveis. Impõe regras não negociáveis como usar somente motion/react, initial igual à saída do servidor, transform/opacity apenas e nada de propriedades de layout. Inclui gate de shouldAnimate com prefers-reduced-motion, detecção de hardware fraco e hook useSafeMotion.",
                       "categoria":  "frontend",
                       "tags":  [
                                    "animação",

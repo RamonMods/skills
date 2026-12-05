@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G15",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -13,7 +13,7 @@
                                    "github",
                                    "gh-cli",
                                    "triagem",
-                                   "pull-requests",
+                                   "pull-request",
                                    "ci-cd",
                                    "releases"
                                ],
@@ -33,13 +33,13 @@
                       "nome":  "GitNexus",
                       "nome_original":  "gitnexus",
                       "descricao_curta":  "Grafo de código via MCP para achar chamadas, impacto e fluxos.",
-                      "descricao":  "Documenta o uso do GitNexus indexado localmente para consultar símbolos, chamadas, impacto de mudanças e rotas de API por MCP. Explica como indexar com gitnexus analyze e lista as ferramentas query, context, impact, api_impact e check. Avisa sobre índice desatualizado, embeddings opcionais e licença PolyForm Noncommercial.",
+                      "descricao":  "Documenta o uso do GitNexus indexado localmente para consultar símbolos, chamadas, impacto de mudanças e rotas de API por MCP. Explica como indexar com gitnexus analyze e lista as ferramentas principais, como query, context, impact, trace, detect_changes, rename e cypher. Avisa sobre índice desatualizado, embeddings opcionais e licença PolyForm Noncommercial.",
                       "categoria":  "meta",
                       "tags":  [
-                                   "grafo-de-codigo",
+                                   "grafo-de-código",
                                    "mcp",
                                    "impacto",
-                                   "refatoracao",
+                                   "refatoração",
                                    "gitnexus"
                                ],
                       "quando_usar":  "Ao precisar saber quem chama um símbolo, o que quebra ao mudá-lo ou mapear fluxos e rotas de API em um repositório indexado.",
@@ -87,7 +87,7 @@
                       "tags":  [
                                    "planejamento",
                                    "stress-test",
-                                   "decisoes",
+                                   "decisões",
                                    "entrevista",
                                    "design-tree"
                                ],

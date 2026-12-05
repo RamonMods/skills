@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G33",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -13,7 +13,7 @@
                                    "frontend",
                                    "ui",
                                    "acessibilidade",
-                                   "revisao",
+                                   "revisão",
                                    "guidelines"
                                ],
                       "quando_usar":  "Use ao revisar uma UI, checar acessibilidade ou auditar uma página contra boas práticas web.",
@@ -39,7 +39,7 @@
                                    "windows",
                                    "desktop",
                                    "pywinauto",
-                                   "automacao"
+                                   "automação"
                                ],
                       "quando_usar":  "Use ao escrever ou diagnosticar testes E2E de um app desktop nativo do Windows.",
                       "origem":  "ECC",
@@ -63,7 +63,7 @@
                                    "credenciais",
                                    "ci",
                                    "bash",
-                                   "automacao"
+                                   "automação"
                                ],
                       "quando_usar":  "Use ao preparar provisionamento, secrets de CI, painel de terceiros ou migração que exige ação humana.",
                       "origem":  "Matt Pocock",
@@ -87,7 +87,7 @@
                       "tags":  [
                                    "skills",
                                    "agentes",
-                                   "documentacao",
+                                   "documentação",
                                    "contexto",
                                    "prompt"
                                ],

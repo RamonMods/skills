@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "G21",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -10,7 +10,7 @@
                       "descricao":  "Referência para desenvolvimento e diagnóstico de apps Next.js 16+, cobrindo o bundler Turbopack, cache em disco e HMR. Explica quando recorrer ao webpack, análise de bundle e a mudança de middleware.ts para proxy.ts. Evita erros de configuração e lentidão no dev server.",
                       "categoria":  "frontend",
                       "tags":  [
-                                   "nextjs",
+                                   "next.js",
                                    "turbopack",
                                    "bundler",
                                    "performance",
@@ -60,7 +60,7 @@
                       "tags":  [
                                    "playwright",
                                    "testes-e2e",
-                                   "automacao",
+                                   "automação",
                                    "ci-cd",
                                    "flaky-tests"
                                ],
@@ -142,7 +142,7 @@
                       "tags":  [
                                    "postgresql",
                                    "sql",
-                                   "indices",
+                                   "índices",
                                    "rls",
                                    "performance"
                                ],

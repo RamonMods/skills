@@ -1,38 +1,36 @@
-﻿{
+{
     "grupo":  "M1",
     "gerado_em":  "2026-12-05",
     "itens":  [
                   {
-                      "slug":  "rea",
-                      "nome":  "REA — Reverse Engineer Anything",
-                      "tipo":  "local",
-                      "descricao_curta":  "Servidor MCP de engenharia reversa de binários, apps e sites com evidência.",
-                      "descricao":  "Expõe ao agente ferramentas para inspecionar binários nativos, apps JavaScript/Electron, assemblies .NET, APKs Android e WebAssembly sem código-fonte. Usa motores como Ghidra, Hopper, IDA, Kuna e JADX para abrir o artefato, decompilar e devolver a evidência de cada conclusão. A análise roda na máquina local e serve para entender uma funcionalidade e reconstruí-la em outro projeto.",
-                      "categoria":  "seguranca",
+                      "slug":  "chrome-devtools",
+                      "nome":  "Chrome DevTools",
+                      "tipo":  "local (stdio)",
+                      "descricao_curta":  "Controla e inspeciona navegador Chromium: rede, console, screenshots e performance.",
+                      "descricao":  "Servidor MCP oficial do time Chrome DevTools que dá ao agente controle de um navegador real via Puppeteer e DevTools Protocol. Permite navegar, clicar, preencher formulários, capturar screenshots, ler console e rede, gravar traces e extrair insights de performance. Neste setup usa o Brave como executável, em modo headless e isolado, sem envio de estatísticas de uso.",
+                      "categoria":  "meta",
                       "tags":  [
-                                   "engenharia reversa",
-                                   "binário",
-                                   "apk",
-                                   "electron",
-                                   "ghidra",
-                                   "mcp"
+                                   "navegador",
+                                   "devtools",
+                                   "automação",
+                                   "debug",
+                                   "performance",
+                                   "brave"
                                ],
-                      "quando_usar":  "Use quando precisar entender um artefato fechado (exe, dll, apk, app Electron) e não houver código-fonte para ler.",
-                      "comando":  "C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node_modules\\rea-agents\\scripts\\rea.mjs mcp",
-                      "variaveis_ambiente":  [
-                                                 "JAVA_HOME",
-                                                 "GHIDRA_INSTALL_DIR",
-                                                 "REA_ADB_PATH",
-                                                 "REA_APKTOOL_COMMAND",
-                                                 "REA_JADX_MCP_JAR",
-                                                 "REA_WABT_BIN_DIRECTORY"
-                                             ],
-                      "upstream_url":  "https://github.com/morluto/rea",
+                      "quando_usar":  "Use para testar e depurar páginas web, automatizar fluxos no navegador, tirar screenshots, inspecionar requisições e console, ou medir performance de uma página.",
+                      "comando":  "node \u003cnode_modules\u003e\\chrome-devtools-mcp\\out\\Default\\gen\\src\\bin\\chrome-devtools-mcp.js --executablePath \"C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe\" --headless --isolated --no-usage-statistics",
+                      "flags":  [
+                                    "--executablePath",
+                                    "--headless",
+                                    "--isolated",
+                                    "--no-usage-statistics"
+                                ],
+                      "upstream_url":  "https://github.com/ChromeDevTools/chrome-devtools-mcp",
                       "status":  "quebrado",
-                      "evidencia":  "Em 2026-12-05, Test-Path retornou False para o node.exe e para o rea.mjs do comando, e também para os 6 caminhos das variáveis de ambiente (JDK, Ghidra, adb, apktool, jadx, wabt). C:\\Users\\ramon\\Downloads contém apenas skills-repo. Get-Command node não encontra Node.js no PATH. O pacote rea-agents existe no npm (versão 7.0.0), mas nada dele está instalado nesta máquina.",
-                      "requisitos":  "Node.js ^22.23.4 || ^24.22.1 || \u003e=26.12.1; Ghidra, Hopper, IDA ou Kuna para binários nativos (Ghidra exige JDK); JADX para APK Android; adb, apktool e wabt eram exigidos pela configuração antiga",
-                      "linhas_config":  16,
-                      "origem":  "desconhecido"
+                      "evidencia":  "Test-Path em 2026-12-05: MISSING para %USERPROFILE%\\Downloads\\node-v24.22.3-win-x64\\node.exe e para ...\\node_modules\\chrome-devtools-mcp\\out\\Default\\gen\\src\\bin\\chrome-devtools-mcp.js; a pasta node-v24.22.3-win-x64 não existe mais em Downloads e `where.exe node` não retorna nada. Brave existe em C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe, versão 158.1.100.62. Upstream npm confirma versão atual 1.15.0 e o mesmo caminho de binário.",
+                      "requisitos":  "Node.js LTS (^20.19.0 || ^22.12.0 || \u003e=23) instalado no caminho configurado; pacote chrome-devtools-mcp instalado em node_modules; navegador Chromium — Brave funciona como --executablePath, mas só Chrome e Chrome for Testing são oficialmente suportados.",
+                      "linhas_config":  12,
+                      "origem":  "Chrome DevTools"
                   }
               ]
 }

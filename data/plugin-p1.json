@@ -1,4 +1,4 @@
-﻿{
+{
     "grupo":  "P1",
     "gerado_em":  "2026-12-05",
     "itens":  [
@@ -6,7 +6,7 @@
                       "slug":  "claude-mem",
                       "nome":  "claude-mem",
                       "descricao_curta":  "Memória persistente entre sessões do OpenCode, com captura de observações e busca.",
-                      "descricao":  "Captura prompts, chamadas de ferramenta e resumos de cada sessão e grava tudo em um banco SQLite local por meio de um worker HTTP. Injeta memórias relevantes no system prompt e expõe ferramentas de busca, timeline e leitura de observações. Funciona como plugin nativo do OpenCode e também como servidor MCP separado.",
+                      "descricao":  "Captura prompts, chamadas de ferramenta e resumos de cada sessão e grava tudo em um banco SQLite local por meio de um worker HTTP local em Bun. Injeta memórias relevantes no system prompt e expõe ferramentas de busca, timeline e leitura de observações. Funciona como plugin nativo do OpenCode e também como servidor MCP separado.",
                       "categoria":  "ia",
                       "tags":  [
                                    "memória",
