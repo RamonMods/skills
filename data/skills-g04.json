@@ -1,0 +1,105 @@
+﻿{
+    "grupo":  "G04",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "api-design",
+                      "nome":  "Design de API REST",
+                      "nome_original":  "api-design",
+                      "descricao_curta":  "Padrões para projetar APIs REST consistentes e prontas para produção.",
+                      "descricao":  "Convenções de design de APIs REST: nomes de recursos, métodos HTTP, códigos de status, paginação, filtros e versionamento. Inclui formatos de resposta e erro, autenticação, autorização e rate limiting. Traz checklist de revisão e exemplos em TypeScript, Python e Go.",
+                      "categoria":  "backend",
+                      "tags":  [
+                                   "api",
+                                   "rest",
+                                   "http",
+                                   "backend",
+                                   "versionamento"
+                               ],
+                      "quando_usar":  "Ao criar ou revisar endpoints REST, contratos de API, paginação, erros ou versionamento.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  524
+                  },
+                  {
+                      "slug":  "architecture-decision-records",
+                      "nome":  "Registros de Decisão de Arquitetura (ADR)",
+                      "nome_original":  "architecture-decision-records",
+                      "descricao_curta":  "Registra decisões de arquitetura em ADRs numerados com contexto e trade-offs.",
+                      "descricao":  "Captura decisões arquiteturais como arquivos Markdown numerados em docs/adr/, com contexto, alternativas rejeitadas e consequências. Define formato, fluxo de criação, índice README e ciclo de vida (proposed, accepted, deprecated, superseded). Ajuda a responder por que o código tem a forma atual.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "adr",
+                                   "arquitetura",
+                                   "documentacao",
+                                   "decisoes",
+                                   "tradeoffs"
+                               ],
+                      "quando_usar":  "Quando uma decisão arquitetural precisa ser registrada, explicada ou consultada depois.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  180
+                  },
+                  {
+                      "slug":  "ask-matt",
+                      "nome":  "Ask Matt (roteador de skills)",
+                      "nome_original":  "ask-matt",
+                      "descricao_curta":  "Roteia a situação atual para a skill ou fluxo certo do pacote mattpocock/skills.",
+                      "descricao":  "Funciona como um mapa dos fluxos de engenharia do pacote mattpocock/skills, ligando ideação, spec, tickets, implementação e revisão. Explica quando usar cada skill e como as fases se conectam. É um roteador, não executa a tarefa em si.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "roteador",
+                                   "fluxos",
+                                   "skills",
+                                   "processo",
+                                   "meta"
+                               ],
+                      "quando_usar":  "Quando não se sabe qual skill ou fluxo do pacote Matt Pocock usar para a situação.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "PHASE-BOUNDARIES.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  97
+                  },
+                  {
+                      "slug":  "backend-patterns",
+                      "nome":  "Padrões de Backend",
+                      "nome_original":  "backend-patterns",
+                      "descricao_curta":  "Padrões de backend para Node.js, Express e rotas de API do Next.js.",
+                      "descricao":  "Cobre camadas de repositório, serviço e middleware, além de otimização de consultas, prevenção de N+1 e transações. Traz caching com Redis, tratamento centralizado de erros, retry com backoff, autenticação JWT, RBAC, filas e logging estruturado. Foco em APIs Node.js, Express e Next.js com Supabase.",
+                      "categoria":  "backend",
+                      "tags":  [
+                                   "backend",
+                                   "nodejs",
+                                   "nextjs",
+                                   "banco-de-dados",
+                                   "cache",
+                                   "middleware"
+                               ],
+                      "quando_usar":  "Ao construir ou revisar APIs e camadas de dados em Node.js, Express ou Next.js.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  562
+                  }
+              ]
+}

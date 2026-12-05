@@ -1,0 +1,85 @@
+﻿{
+    "grupo":  "C4",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "refactor-clean",
+                      "nome":  "/refactor-clean",
+                      "descricao_curta":  "Remove código morto com verificação de testes a cada exclusão.",
+                      "descricao":  "Detecta código morto com knip, depcheck, ts-prune, vulture, deadcode e cargo-udeps conforme a stack. Classifica os achados em tiers SAFE, CAUTION e DANGER e apaga um item por vez, rodando a suíte de testes antes e depois de cada exclusão. Ao final consolida duplicatas e reverte automaticamente qualquer remoção que quebre testes.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "código morto",
+                                   "refatoração",
+                                   "testes",
+                                   "dependências",
+                                   "limpeza"
+                               ],
+                      "quando_usar":  "Use para limpar código morto, exports e dependências não usadas com segurança.",
+                      "argumentos":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  84
+                  },
+                  {
+                      "slug":  "review-pr",
+                      "nome":  "/review-pr",
+                      "descricao_curta":  "Revisão de PR multiagente com análise de código, testes, erros e tipos.",
+                      "descricao":  "Executa revisão completa de pull request com seis agentes especializados: code-reviewer, comment-analyzer, pr-test-analyzer, silent-failure-hunter, type-design-analyzer e code-simplifier. Deduplica achados, ordena por severidade e só reporta questões com confiança maior ou igual a 80. Sem PR informado, revisa o PR da branch atual.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "pull request",
+                                   "code review",
+                                   "multiagente",
+                                   "qualidade",
+                                   "testes",
+                                   "segurança"
+                               ],
+                      "quando_usar":  "Use para revisar um PR com múltiplas perspectivas e achados priorizados por severidade.",
+                      "argumentos":  "[PR-number-or-URL] [--focus=comments|tests|errors|types|code|simplify]",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  37
+                  },
+                  {
+                      "slug":  "test-coverage",
+                      "nome":  "/test-coverage",
+                      "descricao_curta":  "Analisa cobertura, aponta lacunas e gera testes até passar de 80%.",
+                      "descricao":  "Detecta o framework de teste do projeto e roda a cobertura no formato adequado, como Jest, Vitest, pytest, cargo-llvm-cov, JaCoCo ou Go. Lista os arquivos abaixo de 80% e gera testes priorizando caminho feliz, tratamento de erros, casos de borda e branches. Reexecuta suíte e cobertura até atingir a meta e mostra o comparativo antes e depois.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "cobertura",
+                                   "testes",
+                                   "jest",
+                                   "vitest",
+                                   "pytest",
+                                   "qualidade"
+                               ],
+                      "quando_usar":  "Use para medir cobertura, encontrar lacunas e criar os testes que faltam.",
+                      "argumentos":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  73
+                  },
+                  {
+                      "slug":  "update-docs",
+                      "nome":  "/update-docs",
+                      "descricao_curta":  "Sincroniza docs a partir de scripts, schemas, rotas e variáveis de ambiente.",
+                      "descricao":  "Gera referências de comandos, variáveis de ambiente e endpoints a partir de fontes de verdade como package.json, .env.example, OpenAPI e exports do código. Atualiza CONTRIBUTING e RUNBOOK e sinaliza documentação parada há mais de 90 dias. Preserva trechos manuais e marca as áreas geradas com AUTO-GENERATED.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "documentação",
+                                   "scripts",
+                                   "variáveis de ambiente",
+                                   "api",
+                                   "openapi",
+                                   "runbook"
+                               ],
+                      "quando_usar":  "Use para atualizar docs geradas a partir do código e detectar documentação desatualizada.",
+                      "argumentos":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  88
+                  }
+              ]
+}

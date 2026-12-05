@@ -1,0 +1,114 @@
+﻿{
+    "grupo":  "G08",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "compose-multiplatform-patterns",
+                      "nome":  "Padrões Compose Multiplatform",
+                      "nome_original":  "compose-multiplatform-patterns",
+                      "descricao_curta":  "Padrões de UI com Compose Multiplatform e Jetpack Compose para projetos KMP.",
+                      "descricao":  "Reúne padrões de estado, navegação, temas e performance para Compose Multiplatform e Jetpack Compose. Cobre ViewModel com StateFlow, navegação type-safe, APIs com slots e composables expect/actual por plataforma. Traz também armadilhas de recomposição e boas práticas de listas lazy.",
+                      "categoria":  "mobile",
+                      "tags":  [
+                                   "compose",
+                                   "kotlin",
+                                   "kmp",
+                                   "android",
+                                   "ui",
+                                   "performance"
+                               ],
+                      "quando_usar":  "Use ao construir ou revisar UI, estado, navegação ou temas em Compose e KMP.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  300
+                  },
+                  {
+                      "slug":  "config-gc",
+                      "nome":  "Coleta de Configuração (Config GC)",
+                      "nome_original":  "config-gc",
+                      "descricao_curta":  "Coleta de lixo da configuração do Claude Code, com confirmação item a item.",
+                      "descricao":  "Varre skills, memória, hooks, permissões, servidores MCP e caches em busca de itens redundantes, órfãos ou obsoletos. Propõe candidatos ranqueados e exige confirmação humana antes de qualquer remoção. Prefere desativação reversível e registra tudo em log de undo.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "configuração",
+                                   "limpeza",
+                                   "claude-code",
+                                   "auditoria",
+                                   "hooks"
+                               ],
+                      "quando_usar":  "Use quando a configuração do Claude Code estiver inchada, lenta ou precisar de revisão periódica.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  120
+                  },
+                  {
+                      "slug":  "context-budget",
+                      "nome":  "Orçamento de Contexto",
+                      "nome_original":  "context-budget",
+                      "descricao_curta":  "Consulta contexto restante no medidor nativo e audita componentes só sob pedido.",
+                      "descricao":  "Encaminha pedidos de contexto ao comando nativo do harness, como /status no Codex e /context no Claude Code. Evita varreduras de arquivos e estimativas quando o usuário só quer saber a capacidade restante. A auditoria estática de componentes só roda com pedido explícito e fica limitada e somente leitura.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "contexto",
+                                   "tokens",
+                                   "codex",
+                                   "claude-code",
+                                   "auditoria"
+                               ],
+                      "quando_usar":  "Use para saber quanto contexto resta ou para auditar o custo fixo de componentes instalados.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  133
+                  },
+                  {
+                      "slug":  "continuous-learning-v2",
+                      "nome":  "Aprendizado Contínuo v2",
+                      "nome_original":  "continuous-learning-v2",
+                      "descricao_curta":  "Instintos aprendidos das sessões evoluem para skills, comandos e agentes.",
+                      "descricao":  "Observa sessões por hooks, extrai comportamentos atômicos com pontuação de confiança e escopo por projeto. Instintos podem ser revisados, exportados, promovidos a globais e agrupados em skills, comandos ou agentes. A versão 2.1 isola padrões por projeto para evitar contaminação entre repositórios.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "instintos",
+                                   "memória",
+                                   "hooks",
+                                   "automação",
+                                   "sessões"
+                               ],
+                      "quando_usar":  "Use para capturar lições de sessões, gerenciar instintos ou promovê-los a artefatos reutilizáveis.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "config.json",
+                                       "hooks/observe.sh",
+                                       "scripts/instinct-cli.py",
+                                       "scripts/detect-project.sh",
+                                       "scripts/migrate-homunculus.sh",
+                                       "scripts/test_parse_instinct.py",
+                                       "scripts/lib/homunculus-dir.sh",
+                                       "agents/observer.md",
+                                       "agents/start-observer.sh",
+                                       "agents/observer-loop.sh",
+                                       "agents/session-guardian.sh"
+                                   ],
+                      "linhas":  384
+                  }
+              ]
+}

@@ -1,0 +1,102 @@
+﻿{
+    "grupo":  "G24",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "react-patterns",
+                      "nome":  "React Patterns",
+                      "nome_original":  "react-patterns",
+                      "descricao_curta":  "Padrões idiomáticos de React 18/19: hooks, RSC, estado, formulários e composição acessível.",
+                      "descricao":  "Referência de padrões idiomáticos para React 18/19, cobrindo disciplina de hooks, fronteiras entre Server e Client Components, Suspense com error boundaries, form actions e matriz de decisão de estado e data fetching. Inclui receitas de composição, regras de performance e composição accessibility-first. Serve tanto para escrever quanto para revisar componentes e árvores JSX/TSX.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "react",
+                                   "hooks",
+                                   "componentes",
+                                   "frontend",
+                                   "rsc"
+                               ],
+                      "quando_usar":  "Ao escrever, revisar ou refatorar componentes React, hooks, formulários ou fronteiras Server/Client.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  342
+                  },
+                  {
+                      "slug":  "react-performance",
+                      "nome":  "React Performance",
+                      "nome_original":  "react-performance",
+                      "descricao_curta":  "Otimização de performance em React/Next.js com 70+ regras em 8 categorias priorizadas.",
+                      "descricao":  "Cataloga mais de 70 regras de performance para React 18/19 e Next.js, organizadas em oito categorias por prioridade: waterfalls, bundle, server-side, data fetching no cliente, re-render, rendering, micro-performance de JS e padrões avançados. Adaptada do repositório Vercel Labs agent-skills (MIT). Traz árvores de decisão e mapeamento para métricas Lighthouse/Core Web Vitals.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "react",
+                                   "nextjs",
+                                   "performance",
+                                   "otimização",
+                                   "web vitals"
+                               ],
+                      "quando_usar":  "Ao escrever, revisar ou refatorar código React/Next.js com foco em performance, bundle ou Core Web Vitals.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  575
+                  },
+                  {
+                      "slug":  "react-testing",
+                      "nome":  "React Testing",
+                      "nome_original":  "react-testing",
+                      "descricao_curta":  "Testes de componentes React com RTL, Vitest/Jest, MSW, axe e limite para testes E2E.",
+                      "descricao":  "Guia de testes focados em comportamento para componentes, hooks e páginas React, usando React Testing Library com Vitest ou Jest, MSW para mocking de rede e axe para asserções de acessibilidade. Define prioridade de queries, padrões async, wrapping de providers e metas de cobertura. Inclui a fronteira de decisão entre testes de componente e Playwright/Cypress E2E.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "react",
+                                   "testes",
+                                   "testing-library",
+                                   "msw",
+                                   "acessibilidade"
+                               ],
+                      "quando_usar":  "Ao escrever ou corrigir testes de componentes, hooks ou páginas React.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  424
+                  },
+                  {
+                      "slug":  "redis-patterns",
+                      "nome":  "Redis Patterns",
+                      "nome_original":  "redis-patterns",
+                      "descricao_curta":  "Padrões de Redis: cache, locks distribuídos, rate limiting, pub/sub, streams e pooling.",
+                      "descricao":  "Referência de boas práticas de Redis para backend, com estruturas de dados por caso de uso, cache-aside e write-through, invalidação por tags, sessões, rate limiting em janela fixa e deslizante com Lua, e locks distribuídos com SET NX PX. Cobre Pub/Sub versus Streams, design de chaves, TTLs, connection pooling, cluster, Sentinel e políticas de eviction. Fecha com anti-padrões e prevenção de cache stampede.",
+                      "categoria":  "backend",
+                      "tags":  [
+                                   "redis",
+                                   "cache",
+                                   "backend",
+                                   "rate limiting",
+                                   "distributed lock"
+                               ],
+                      "quando_usar":  "Ao adicionar cache, rate limiting, locks distribuídos, pub/sub ou revisar design de chaves no Redis.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  404
+                  }
+              ]
+}

@@ -1,0 +1,107 @@
+﻿{
+    "grupo":  "G33",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "web-design-guidelines",
+                      "nome":  "Diretrizes de design web",
+                      "nome_original":  "Web Design Guidelines",
+                      "descricao_curta":  "Revisa código de UI contra as Web Interface Guidelines da Vercel.",
+                      "descricao":  "Busca as regras atualizadas no repositório oficial da Vercel antes de cada revisão. Lê os arquivos indicados e aponta desvios no formato arquivo:linha. Serve para auditoria de acessibilidade, UX e boas práticas de interface.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "frontend",
+                                   "ui",
+                                   "acessibilidade",
+                                   "revisao",
+                                   "guidelines"
+                               ],
+                      "quando_usar":  "Use ao revisar uma UI, checar acessibilidade ou auditar uma página contra boas práticas web.",
+                      "origem":  "Vercel Labs",
+                      "upstream_url":  "https://github.com/vercel-labs/agent-skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  39
+                  },
+                  {
+                      "slug":  "windows-desktop-e2e",
+                      "nome":  "E2E de desktop Windows",
+                      "nome_original":  "Windows Desktop E2E",
+                      "descricao_curta":  "Testa apps desktop Windows (WPF, WinForms, Win32, Qt) com pywinauto e UIA.",
+                      "descricao":  "Monta suíte E2E com pywinauto sobre UI Automation, cobrindo WPF, WinForms, Win32/MFC e Qt. Traz Page Object Model, esperas, isolamento por tier, tratamento de flaky e CI no windows-latest. Inclui receitas específicas para Qt e fallback por screenshot.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "testes",
+                                   "e2e",
+                                   "windows",
+                                   "desktop",
+                                   "pywinauto",
+                                   "automacao"
+                               ],
+                      "quando_usar":  "Use ao escrever ou diagnosticar testes E2E de um app desktop nativo do Windows.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  888
+                  },
+                  {
+                      "slug":  "wizard",
+                      "nome":  "Wizard de setup",
+                      "nome_original":  "Wizard",
+                      "descricao_curta":  "Gera wizard bash interativo para passos manuais de setup, credenciais e migração.",
+                      "descricao":  "Escopa o procedimento manual, mapeia onde cada valor aparece e onde deve ser gravado. Monta stages sobre template.sh com abertura de URL, entrada secreta, upsert de .env e gravação de secrets do GitHub. Verifica sintaxe e entrega o script para o humano executar.",
+                      "categoria":  "devops",
+                      "tags":  [
+                                   "setup",
+                                   "credenciais",
+                                   "ci",
+                                   "bash",
+                                   "automacao"
+                               ],
+                      "quando_usar":  "Use ao preparar provisionamento, secrets de CI, painel de terceiros ou migração que exige ação humana.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "template.sh",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  44
+                  },
+                  {
+                      "slug":  "writing-for-agents",
+                      "nome":  "Escrita para agentes",
+                      "nome_original":  "Writing for Agents",
+                      "descricao_curta":  "Guia a escrita de skills, AGENTS.md e docs que agentes consomem.",
+                      "descricao":  "Explica como ponteiros de contexto, hierarquia de informação e critérios de conclusão moldam o comportamento do agente. Cobre leading words, splitting por sequência e poda de duplicação e sedimentos. Aplica-se a skills, CLAUDE.md e qualquer documento lido por agente.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "skills",
+                                   "agentes",
+                                   "documentacao",
+                                   "contexto",
+                                   "prompt"
+                               ],
+                      "quando_usar":  "Use ao criar ou editar uma skill, AGENTS.md, CLAUDE.md ou documento consumido por agente.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "SKILL-MECHANICS.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  81
+                  }
+              ]
+}

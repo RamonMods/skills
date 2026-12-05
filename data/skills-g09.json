@@ -1,0 +1,105 @@
+﻿{
+    "grupo":  "G09",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "contract-first",
+                      "nome":  "Contrato primeiro",
+                      "nome_original":  "contract-first",
+                      "descricao_curta":  "Um contrato único e verificável para alinhar frontend, backend e serviços.",
+                      "descricao":  "Coordena consumidores e provedores por um artefato canônico (OpenAPI, AsyncAPI, Protobuf ou JSON Schema) versionado no repositório. Define tipos gerados, validação de respostas reais e protocolo de mudança antes da integração. Evita deriva de campos, mocks fora de forma e redefinições silenciosas da interface.",
+                      "categoria":  "backend",
+                      "tags":  [
+                                   "contrato",
+                                   "api",
+                                   "openapi",
+                                   "frontend",
+                                   "backend",
+                                   "integracao"
+                               ],
+                      "quando_usar":  "Quando frontend e backend ou serviços evoluem a mesma API em paralelo e não podem divergir de forma.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  287
+                  },
+                  {
+                      "slug":  "conventional-commit-review",
+                      "nome":  "Revisão de commit convencional",
+                      "nome_original":  "conventional-commit-review",
+                      "descricao_curta":  "Revisa o diff staged e redige mensagem no padrão Conventional Commits.",
+                      "descricao":  "Lê o diff preparado e o histórico recente do repositório para classificar tipo, escopo e tamanho do assunto. Gera uma mensagem de commit fiel à convenção local, com corpo e rodapé de breaking change só quando necessários. Também aponta quando o diff mistura assuntos e pede divisão em commits.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "git",
+                                   "commit",
+                                   "conventional-commits",
+                                   "revisao",
+                                   "mensagem"
+                               ],
+                      "quando_usar":  "Antes de commitar ou quando for preciso escrever, corrigir ou revisar uma mensagem de commit.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  106
+                  },
+                  {
+                      "slug":  "council",
+                      "nome":  "Conselho de quatro vozes",
+                      "nome_original":  "council",
+                      "descricao_curta":  "Quatro perspectivas independentes para decisões ambíguas e tradeoffs.",
+                      "descricao":  "Convoca Arquiteto, Cético, Pragmático e Crítico para expor tradeoffs antes de decidir. O Arquiteto registra a posição inicial e três subagentes independentes recebem só a pergunta e o contexto essencial, evitando ancoragem. A síntese mantém visível a dissidência mais forte e termina em veredito compacto.",
+                      "categoria":  "devops",
+                      "tags":  [
+                                   "decisao",
+                                   "tradeoff",
+                                   "subagentes",
+                                   "conselho",
+                                   "estrategia",
+                                   "dissenso"
+                               ],
+                      "quando_usar":  "Quando há vários caminhos plausíveis, nenhum óbvio, e a decisão ganha com discordância estruturada.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  204
+                  },
+                  {
+                      "slug":  "database-migrations",
+                      "nome":  "Migrações de banco seguras",
+                      "nome_original":  "database-migrations",
+                      "descricao_curta":  "Migrações reversíveis e sem downtime para Postgres, Prisma, Drizzle, Django e Go.",
+                      "descricao":  "Reúne padrões seguros para alterar esquema e dados em produção, com expand-contract, índices concorrentes e backfills em lote. Cobre fluxos por ferramenta: PostgreSQL, Prisma, Drizzle, Kysely, Django e golang-migrate. Inclui checklist de segurança, estratégia de zero downtime e anti-padrões que travam tabelas grandes.",
+                      "categoria":  "dados",
+                      "tags":  [
+                                   "banco-de-dados",
+                                   "migracao",
+                                   "postgresql",
+                                   "prisma",
+                                   "drizzle",
+                                   "zero-downtime"
+                               ],
+                      "quando_usar":  "Ao criar ou alterar tabelas, colunas ou índices, rodar backfill ou planejar deploy sem downtime.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  430
+                  }
+              ]
+}

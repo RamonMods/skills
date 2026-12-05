@@ -1,0 +1,30 @@
+﻿{
+    "grupo":  "G34",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "writing-plans",
+                      "nome":  "Escrever Planos",
+                      "nome_original":  "writing-plans",
+                      "descricao_curta":  "Escreve planos de implementação por tarefas pequenas e testáveis antes de tocar no código.",
+                      "descricao":  "Transforma uma spec ou requisitos em um plano de implementação detalhado, dividido em tarefas pequenas com arquivos, interfaces e passos TDD verificáveis. Inclui checagem de escopo, estrutura de arquivos, revisão própria do plano e handoff de execução. Pensado para que outro engenheiro ou subagente execute sem ter visto o código.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "planejamento",
+                                   "tdd",
+                                   "implementação",
+                                   "documentação",
+                                   "subagentes"
+                               ],
+                      "quando_usar":  "Use quando houver spec ou requisitos de tarefa multi-etapa e for preciso planejar antes de escrever código.",
+                      "origem":  "Superpowers",
+                      "upstream_url":  "https://github.com/obra/superpowers",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  204
+                  }
+              ]
+}

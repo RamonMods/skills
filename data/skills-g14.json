@@ -1,0 +1,110 @@
+﻿{
+    "grupo":  "G14",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "frontend-design",
+                      "nome":  "Frontend Design",
+                      "nome_original":  "frontend-design",
+                      "descricao_curta":  "Direção visual autoral para UI nova: tipografia, paleta e layout sem cara de template.",
+                      "descricao":  "Guia de design para interfaces web com identidade própria, tratando o agente como design lead de um estúdio. Cobre escolha de tipografia, paleta, layout, movimento e copy, com processo de plano, crítica e código. Também lista os padrões genéricos de design gerado por IA que devem ser evitados.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "design",
+                                   "ui",
+                                   "tipografia",
+                                   "identidade visual",
+                                   "frontend"
+                               ],
+                      "quando_usar":  "Use ao criar ou redesenhar uma UI que precisa de direção visual distinta e não pode parecer template genérico.",
+                      "origem":  "Anthropic",
+                      "upstream_url":  "https://github.com/anthropics/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "LICENSE.txt"
+                                   ],
+                      "linhas":  71
+                  },
+                  {
+                      "slug":  "frontend-design-direction",
+                      "nome":  "Frontend Design Direction",
+                      "nome_original":  "frontend-design-direction",
+                      "descricao_curta":  "Direção de design para UI de produção com contrato de evidências e gate renderizado.",
+                      "descricao":  "Define propósito, público, tom e detalhe memorável antes de codar, com orientações de implementação e anti-padrões. Exige um contrato verificável de estados de conteúdo, acessibilidade e responsividade, além de evidência renderizada validada por script. Inclui fluxo opcional de pesquisa de referências via MCP UIZZE autenticado.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "design",
+                                   "ui",
+                                   "evidências",
+                                   "acessibilidade",
+                                   "qualidade"
+                               ],
+                      "quando_usar":  "Use em trabalho de UI de produção que precisa de julgamento de design específico do produto e verificação renderizada antes da entrega.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  true,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "scripts/check-evidence.js"
+                                   ],
+                      "linhas":  172
+                  },
+                  {
+                      "slug":  "frontend-patterns",
+                      "nome":  "Frontend Patterns",
+                      "nome_original":  "frontend-patterns",
+                      "descricao_curta":  "Padrões React/Next.js: composição, estado, performance, formulários e acessibilidade.",
+                      "descricao":  "Catálogo de padrões modernos para React e Next.js, com exemplos de composição, componentes compostos, hooks, estado com Context e reducer, memoização e code splitting. Também aborda formulários controlados, error boundaries, animação com Framer Motion e navegação por teclado. Serve como referência prática para construir e revisar componentes, estado e desempenho de renderização.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "react",
+                                   "next.js",
+                                   "performance",
+                                   "estado",
+                                   "acessibilidade"
+                               ],
+                      "quando_usar":  "Use ao escrever ou revisar componentes, estado, formulários ou desempenho em projetos React e Next.js.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  657
+                  },
+                  {
+                      "slug":  "frontend-slides",
+                      "nome":  "Frontend Slides",
+                      "nome_original":  "frontend-slides",
+                      "descricao_curta":  "Apresentações HTML animadas e autocontidas, criadas do zero ou a partir de PPT/PPTX.",
+                      "descricao":  "Cria decks HTML sem dependências, com CSS e JS inline, navegação por teclado, toque e roda do mouse, e animações de revelação. Inclui conversão de arquivos PowerPoint via python-pptx e exploração visual de estilos com previews. Exige encaixe em viewport sem rolagem interna e suporte a movimento reduzido.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "apresentação",
+                                   "slides",
+                                   "html",
+                                   "powerpoint",
+                                   "animação"
+                               ],
+                      "quando_usar":  "Use para montar um pitch, talk ou deck interno em HTML, converter PPT/PPTX para web ou melhorar slides existentes.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "STYLE_PRESETS.md",
+                                       "html-template.md",
+                                       "animation-patterns.md",
+                                       "viewport-base.css",
+                                       "scripts/export-pdf.sh",
+                                       "scripts/extract-pptx.py"
+                                   ],
+                      "linhas":  185
+                  }
+              ]
+}

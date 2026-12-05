@@ -1,0 +1,104 @@
+﻿{
+    "grupo":  "G19",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "kotlin-testing",
+                      "nome":  "Testes em Kotlin",
+                      "nome_original":  "kotlin-testing",
+                      "descricao_curta":  "Testes Kotlin com Kotest, MockK, corrotinas, property-based e cobertura Kover.",
+                      "descricao":  "Aplica TDD em Kotlin com os estilos de spec do Kotest e mocking via MockK, incluindo coEvery e coVerify para funções suspend. Cobre testes de corrotina com runTest, Flow e TestDispatcher, property-based testing com geradores, fixtures e extensões de spec. Fecha com configuração do Kover para meta de 80% de cobertura e integração em CI.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "kotlin",
+                                   "testes",
+                                   "kotest",
+                                   "mockk",
+                                   "cobertura",
+                                   "tdd"
+                               ],
+                      "quando_usar":  "Use ao escrever ou revisar testes Kotlin com Kotest e MockK, testar corrotinas e Flow, ou configurar cobertura com Kover.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  825
+                  },
+                  {
+                      "slug":  "loop-noturno",
+                      "nome":  "Loop Noturno",
+                      "nome_original":  "loop-noturno",
+                      "descricao_curta":  "Trabalho autônomo em loop com fila de tarefas e subagentes em background durante a madrugada.",
+                      "descricao":  "Mantém o agente produzindo por horas sem o usuário presente, usando uma corrente de jobs em background: nunca encerrar o turno sem trabalho rodando. Organiza a fila em FILA-NOITE.md, dispara de 2 a 6 subagentes independentes, sobrevive a estouro de cota com até 20 retentativas e retoma após restart relendo fila e git log. Entrega commits pequenos, verificação por tarefa e relatório final com falhas e pendências que precisam do Ramon.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "loop",
+                                   "autonomia",
+                                   "subagentes",
+                                   "fila de tarefas",
+                                   "modo noturno"
+                               ],
+                      "quando_usar":  "Use quando o pedido for trabalhar em loop, continuar sozinho até o usuário acordar, não parar, ou deixar o agente produzindo durante a noite.",
+                      "origem":  "local",
+                      "upstream_url":  "https://github.com/RamonMods/skills/tree/main/skills-local/loop-noturno",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  108
+                  },
+                  {
+                      "slug":  "make-interfaces-feel-better",
+                      "nome":  "Interfaces Mais Polidas",
+                      "nome_original":  "make-interfaces-feel-better",
+                      "descricao_curta":  "Detalhes de design-engineering que deixam a interface polida: espaçamento, tipografia, sombras e motion.",
+                      "descricao":  "Reúne ajustes concretos de raio concêntrico, alinhamento óptico, bordas e sombras em camadas, quebra de texto e números tabulares. Define defaults de motion com transições CSS, entradas e saídas separadas, áreas de toque de 40 a 44px e troca de ícones com cross-fade. Entrega revisões em tabela antes/depois com caminho de arquivo e propriedade alterada.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "ui",
+                                   "design",
+                                   "css",
+                                   "motion",
+                                   "tipografia",
+                                   "polimento"
+                               ],
+                      "quando_usar":  "Use ao revisar ou melhorar UI que parece sem graça, apertada ou inacabada, ajustando espaçamento, tipografia, sombras, motion e estados de interação.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  152
+                  },
+                  {
+                      "slug":  "mcp-dependency-review",
+                      "nome":  "Revisão de Dependências MCP",
+                      "nome_original":  "mcp-dependency-review",
+                      "descricao_curta":  "Revisão estática de config MCP atrás de referências mutáveis de pacote, sem executar servidores.",
+                      "descricao":  "Classifica seletores de pacote em configs MCP repo-scoped como SAFE, MEDIUM, HIGH ou REVIEW, cobrindo npx, npm exec, bunx, pnpm dlx, yarn dlx, uvx, pipx e imagens Docker. Trata todo conteúdo da config como dado não confiável e proíbe executar comandos descobertos. Recomenda pin exato já revisado e produz tabela compacta com os limites explícitos do que o resultado prova.",
+                      "categoria":  "seguranca",
+                      "tags":  [
+                                   "mcp",
+                                   "segurança",
+                                   "dependências",
+                                   "configuração",
+                                   "supply chain"
+                               ],
+                      "quando_usar":  "Use ao revisar .mcp.json, configs MCP de Cursor, VS Code, Claude ou Windsurf, ou ao adicionar checagem determinística de MCP no CI.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  177
+                  }
+              ]
+}

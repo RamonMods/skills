@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR" dir="ltr" data-locale="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de skills — Ramon</title>
+<meta name="description" content="133 skills, 16 agentes, 19 comandos, 6 MCPs e 1 plugin para agentes de código. Em português, com link para o repositório de origem.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0c">
+<meta property="og:title" content="Catálogo de skills — Ramon">
+<meta property="og:description" content="133 skills, 16 agentes, 19 comandos, 6 MCPs e 1 plugin para agentes de código. Em português.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 300'%3E%3Cpath d='M120 30 210 82v136l-90 52-90-52V82l90-52Z' fill='none' stroke='%230c0c0c' stroke-width='18'/%3E%3Cpath d='M120 100 165 126v56l-45 26-45-26v-56l45-26Z' fill='%230c0c0c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/opencode/shell.css">
+<link rel="stylesheet" href="assets/opencode/home.css">
+<link rel="stylesheet" href="assets/catalog.css">
+</head>
+<body>
+<div id="app"><div data-site data-page="home" data-theme="system" data-popover="auto" data-spacer="line" data-logo="icon" data-menu-active="bar" data-menu-color="grey" data-button-hover="blue" data-menu-align="edge" data-nav-numbers="1" data-dark-blue="6b8fff" style="font-weight:400;--selection-alpha:10%;--hero-scale:1">
+<script>(()=>{const q=new URLSearchParams(location.search).get("tema");const t=q==="light"||q==="dark"||q==="system"?q:localStorage.getItem("opencode-theme");const el=document.currentScript.parentElement;if(t==="light"||t==="dark"||t==="system")el.dataset.theme=t;let l="#fbfbfb";document.querySelectorAll('meta[name="theme-color"]').forEach((m)=>{m.content=el.dataset.theme==="dark"||(el.dataset.theme!=="light"&&m.media.includes("dark"))?"#0c0c0c":l})})()</script>
+
+<header data-component="topbar">
+  <a data-slot="logo" data-variant="icon" aria-label="Catálogo de skills — início" title="Catálogo de skills — início" data-nav-logo href="#topo" class=" active" link="true" aria-current="page">
+    <svg data-slot="icon" width="24" height="30" viewBox="0 0 240 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M120 30 210 82v136l-90 52-90-52V82l90-52Z" stroke="currentColor" stroke-width="18"/><path d="M120 100 165 126v56l-45 26-45-26v-56l45-26Z" fill="currentColor"/></svg>
+  </a>
+  <a href="https://github.com/RamonMods/skills" target="_blank" rel="noopener" data-component="github-link" data-owner="topbar" aria-label="Repositório no GitHub">
+    <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+  </a>
+  <button type="button" data-component="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Abrir menu"><span data-slot="line"></span><span data-slot="line"></span></button>
+</header>
+
+<div data-component="site-menu-sheet" id="site-menu">
+  <div data-slot="backdrop"></div>
+  <nav data-slot="panel" aria-label="Principal">
+    <ul>
+      <li data-nav-id="catalogo"><a href="#catalogo"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="1"></span>]</span><span data-slot="label">Catálogo</span></a></li>
+      <li data-nav-id="skills"><a href="#catalogo?tipo=skills"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="2"></span>]</span><span data-slot="label">Skills</span></a></li>
+      <li data-nav-id="agentes"><a href="#catalogo?tipo=agents"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="3"></span>]</span><span data-slot="label">Agentes</span></a></li>
+      <li data-nav-id="comandos"><a href="#catalogo?tipo=commands"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="4"></span>]</span><span data-slot="label">Comandos</span></a></li>
+      <li data-nav-id="mcps"><a href="#catalogo?tipo=mcps"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="5"></span>]</span><span data-slot="label">MCPs</span></a></li>
+      <li data-nav-id="plugins"><a href="#catalogo?tipo=plugins"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="6"></span>]</span><span data-slot="label">Plugins</span></a></li>
+      <li data-nav-id="origens"><a href="#origens"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="7"></span>]</span><span data-slot="label">Origens</span></a></li>
+      <li data-nav-id="como-usar"><a href="#como-usar"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="8"></span>]</span><span data-slot="label">Como usar</span></a></li>
+      <li data-nav-id="github"><a href="https://github.com/RamonMods/skills" target="_blank"><span data-slot="index" aria-hidden="true">[<span data-slot="number" data-n="-"></span>]</span><span data-slot="label">GitHub</span><span data-slot="sr-only"> (abre em nova aba)</span></a></li>
+    </ul>
+  </nav>
+</div>
+
+<header data-component="sidebar">
+  <a data-slot="logo" data-variant="icon" aria-label="Catálogo de skills — início" title="Catálogo de skills — início" data-nav-logo href="#topo" class=" active" link="true" aria-current="page">
+    <svg data-slot="icon" width="24" height="30" viewBox="0 0 240 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M120 30 210 82v136l-90 52-90-52V82l90-52Z" stroke="currentColor" stroke-width="18"/><path d="M120 100 165 126v56l-45 26-45-26v-56l45-26Z" fill="currentColor"/></svg>
+  </a>
+  <nav data-component="nav" data-variant="index" aria-label="Principal">
+    <ul>
+      <li data-nav-id="catalogo"><a href="#catalogo"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="1"></span>]</span><span data-slot="label">Catálogo</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="skills"><a href="#catalogo?tipo=skills"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="2"></span>]</span><span data-slot="label">Skills</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="agentes"><a href="#catalogo?tipo=agents"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="3"></span>]</span><span data-slot="label">Agentes</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="comandos"><a href="#catalogo?tipo=commands"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="4"></span>]</span><span data-slot="label">Comandos</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="mcps"><a href="#catalogo?tipo=mcps"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="5"></span>]</span><span data-slot="label">MCPs</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="plugins"><a href="#catalogo?tipo=plugins"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="6"></span>]</span><span data-slot="label">Plugins</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="origens"><a href="#origens"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="7"></span>]</span><span data-slot="label">Origens</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="como-usar"><a href="#como-usar"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="8"></span>]</span><span data-slot="label">Como usar</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="github"><a href="https://github.com/RamonMods/skills" target="_blank"><span data-slot="index" aria-hidden="true">[<span data-slot="number" data-n="-"></span>]</span><span data-slot="label">GitHub</span><span data-slot="label-preload" aria-hidden="true"></span><span data-slot="sr-only"> (abre em nova aba)</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main data-component="content" id="topo" tabindex="-1">
+
+<section data-component="hero" data-section="hero" data-variant="three-up" data-title-size="fitted" style="--title-chars:29">
+  <h1>Skills para agentes de código</h1>
+  <p data-width="3"><span>133 skills, 16 agentes, 19 comandos, 6 MCPs e 1 plugin.</span> <span>Todos em português, com link direto para o repositório de origem.</span></p>
+</section>
+
+<section data-component="logo-wall" data-section="logos" data-kind="companies" data-layout="card" data-reveal data-entrance aria-label="Origens do catálogo: ECC, Matt Pocock, Vercel Labs, Superpowers, Anthropic, Caveman, Wshobson, UI UX Pro Max, REA, Addy Osmani, Currents, PRPs, Chrome DevTools, GitHub, Mythos, thedotmack, GitNexus e 3 skills locais">
+  <div data-slot="row">
+    <span data-slot="probe" aria-hidden="true"></span>
+    <p data-slot="label" data-size="card" aria-hidden="true"><span data-slot="long">Montado a partir de <span data-slot="number">18</span> origens</span><span data-slot="short"><span data-slot="number">18</span> origens</span></p>
+    <div data-slot="logos" aria-hidden="true">
+      <div data-slot="slot" style="--index:0"><span data-slot="brand"><span data-slot="mark" data-nome="ECC"></span></span></div>
+      <div data-slot="slot" style="--index:1"><span data-slot="brand"><span data-slot="mark" data-nome="Matt Pocock"></span></span></div>
+      <div data-slot="slot" style="--index:2"><span data-slot="brand"><span data-slot="mark" data-nome="Vercel Labs"></span></span></div>
+      <div data-slot="slot" style="--index:3"><span data-slot="brand"><span data-slot="mark" data-nome="Superpowers"></span></span></div>
+      <div data-slot="slot" style="--index:4"><span data-slot="brand"><span data-slot="mark" data-nome="Anthropic"></span></span></div>
+      <div data-slot="slot" style="--index:5"><span data-slot="brand"><span data-slot="mark" data-nome="Caveman"></span></span></div>
+    </div>
+  </div>
+</section>
+
+<section data-component="products" data-section="products" data-layout="carousel" data-tone="color" data-card-info="stacked" data-phone-content="overlay" aria-label="Categorias">
+  <h2 data-slot="sr-only">Categorias</h2>
+  <div data-slot="track" id="products-track">
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=frontend" data-slot="media" data-product="frontend" aria-label="Frontend"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">28</span></span></a>
+      <h3><a href="#catalogo?categoria=frontend">Frontend</a></h3>
+      <p>React, acessibilidade, design system, performance de render e motion.</p>
+      <a href="#catalogo?categoria=frontend" data-component="site-button">Ver 28 itens</a>
+    </article>
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=meta" data-slot="media" data-product="meta" aria-label="Meta"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">56</span></span></a>
+      <h3><a href="#catalogo?categoria=meta">Meta</a></h3>
+      <p>Skills que ensinam o agente a trabalhar: planos, revisão, memória e fluxo.</p>
+      <a href="#catalogo?categoria=meta" data-component="site-button">Ver 56 itens</a>
+    </article>
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=qualidade" data-slot="media" data-product="qualidade" aria-label="Qualidade"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">39</span></span></a>
+      <h3><a href="#catalogo?categoria=qualidade">Qualidade</a></h3>
+      <p>Testes, revisão de código, auditoria de produção e verificação antes de entregar.</p>
+      <a href="#catalogo?categoria=qualidade" data-component="site-button">Ver 39 itens</a>
+    </article>
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=ia" data-slot="media" data-product="ia" aria-label="IA"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">12</span></span></a>
+      <h3><a href="#catalogo?categoria=ia">IA</a></h3>
+      <p>Agentes, automação de navegador, engenharia agêntica e avaliação de modelos.</p>
+      <a href="#catalogo?categoria=ia" data-component="site-button">Ver 12 itens</a>
+    </article>
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=devops" data-slot="media" data-product="devops" aria-label="DevOps"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">8</span></span></a>
+      <h3><a href="#catalogo?categoria=devops">DevOps</a></h3>
+      <p>Deploy, Docker, CI/CD, GitHub e operação de infraestrutura.</p>
+      <a href="#catalogo?categoria=devops" data-component="site-button">Ver 8 itens</a>
+    </article>
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=mobile" data-slot="media" data-product="mobile" aria-label="Mobile"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">8</span></span></a>
+      <h3><a href="#catalogo?categoria=mobile">Mobile</a></h3>
+      <p>Android, Kotlin, Compose, corrotinas e arquitetura limpa.</p>
+      <a href="#catalogo?categoria=mobile" data-component="site-button">Ver 8 itens</a>
+    </article>
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=backend" data-slot="media" data-product="backend" aria-label="Backend"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">8</span></span></a>
+      <h3><a href="#catalogo?categoria=backend">Backend</a></h3>
+      <p>APIs, Ktor, padrões de servidor e contratos entre serviços.</p>
+      <a href="#catalogo?categoria=backend" data-component="site-button">Ver 8 itens</a>
+    </article>
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=seguranca" data-slot="media" data-product="seguranca" aria-label="Segurança"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">7</span></span></a>
+      <h3><a href="#catalogo?categoria=seguranca">Segurança</a></h3>
+      <p>Revisão de segurança, hardening de agentes e análise de artefatos.</p>
+      <a href="#catalogo?categoria=seguranca" data-component="site-button">Ver 7 itens</a>
+    </article>
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=dados" data-slot="media" data-product="dados" aria-label="Dados"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">5</span></span></a>
+      <h3><a href="#catalogo?categoria=dados">Dados</a></h3>
+      <p>Postgres, Prisma, migrações e modelagem de banco.</p>
+      <a href="#catalogo?categoria=dados" data-component="site-button">Ver 5 itens</a>
+    </article>
+    <article data-component="product-card">
+      <a href="#catalogo?categoria=produto" data-slot="media" data-product="produto" aria-label="Produto"><span class="cat-media" aria-hidden="true"><span class="cat-media-num">4</span></span></a>
+      <h3><a href="#catalogo?categoria=produto">Produto</a></h3>
+      <p>Brief, especificação, priorização e validação de ideia.</p>
+      <a href="#catalogo?categoria=produto" data-component="site-button">Ver 4 itens</a>
+    </article>
+  </div>
+  <div data-slot="carousel-nav">
+    <span data-component="carousel-arrows">
+      <button type="button" aria-label="Anterior" data-tip="Anterior" aria-controls="products-track"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 3L4.5 6L7.5 9" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"></path></svg></button>
+      <button type="button" aria-label="Próximo" data-tip="Próximo" aria-controls="products-track"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 3L7.5 6L4.5 9" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"></path></svg></button>
+    </span>
+  </div>
+</section>
+
+<section data-component="block" data-section="catalog" data-columns="2" id="catalogo">
+  <h2 data-slot="label">Catálogo</h2>
+  <div data-slot="body">
+    <p data-slot="lead"><span>Busque por nome, descrição, tag ou origem.</span> <span>Filtre por tipo e categoria. Cada item abre o repositório de onde veio.</span></p>
+    <div class="catalog-controls">
+      <div class="catalog-search">
+        <svg class="catalog-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.2 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+        <input type="search" id="catalog-search" placeholder="Buscar skill, agente, MCP, tag…" aria-label="Buscar no catálogo" autocomplete="off" spellcheck="false">
+        <kbd class="catalog-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <div class="catalog-filters" role="group" aria-label="Filtrar por tipo" id="filtro-tipo">
+        <button type="button" data-tipo="all" aria-pressed="true">Tudo <span class="catalog-count" data-count="all">175</span></button>
+        <button type="button" data-tipo="skills" aria-pressed="false">Skills <span class="catalog-count" data-count="skills">133</span></button>
+        <button type="button" data-tipo="agents" aria-pressed="false">Agentes <span class="catalog-count" data-count="agents">16</span></button>
+        <button type="button" data-tipo="commands" aria-pressed="false">Comandos <span class="catalog-count" data-count="commands">19</span></button>
+        <button type="button" data-tipo="mcps" aria-pressed="false">MCPs <span class="catalog-count" data-count="mcps">6</span></button>
+        <button type="button" data-tipo="plugins" aria-pressed="false">Plugins <span class="catalog-count" data-count="plugins">1</span></button>
+      </div>
+      <div class="catalog-filters" role="group" aria-label="Filtrar por categoria" id="filtro-categoria">
+        <button type="button" data-categoria="all" aria-pressed="true">Todas</button>
+        <button type="button" data-categoria="frontend" aria-pressed="false">frontend</button>
+        <button type="button" data-categoria="backend" aria-pressed="false">backend</button>
+        <button type="button" data-categoria="mobile" aria-pressed="false">mobile</button>
+        <button type="button" data-categoria="ia" aria-pressed="false">ia</button>
+        <button type="button" data-categoria="dados" aria-pressed="false">dados</button>
+        <button type="button" data-categoria="devops" aria-pressed="false">devops</button>
+        <button type="button" data-categoria="qualidade" aria-pressed="false">qualidade</button>
+        <button type="button" data-categoria="produto" aria-pressed="false">produto</button>
+        <button type="button" data-categoria="meta" aria-pressed="false">meta</button>
+        <button type="button" data-categoria="seguranca" aria-pressed="false">segurança</button>
+      </div>
+      <p class="catalog-status" id="catalog-status" role="status" aria-live="polite">175 itens</p>
+    </div>
+    <ul class="catalog-grid" id="catalog-grid" aria-label="Itens do catálogo"></ul>
+    <div class="catalog-more-wrap">
+      <button type="button" class="catalog-more" id="catalog-more" hidden>Mostrar mais</button>
+    </div>
+    <noscript><p class="catalog-noscript">O catálogo precisa de JavaScript para buscar e filtrar. Os dados estão em <a href="data/catalog.json">data/catalog.json</a>.</p></noscript>
+  </div>
+</section>
+
+<section data-component="block" data-section="what" data-phone-features="accordion" data-columns="2">
+  <h2 data-slot="label">O que tem aqui</h2>
+  <div data-slot="body">
+    <p data-slot="lead"><span>Um catálogo curado de skills, agentes, comandos, MCPs e plugins para agentes de código.</span> <a href="#catalogo">Explore o catálogo</a>.</p>
+    <ul data-component="features">
+      <li><a href="#catalogo?tipo=skills"><strong><span>133 skills</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></strong><span>Instruções completas em SKILL.md, com descrição, quando usar e arquivos de apoio</span></a></li>
+      <li><a href="#catalogo?tipo=agents"><strong><span>16 agentes</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></strong><span>Subagentes com escopo, modelo e ferramentas definidos para tarefas específicas</span></a></li>
+      <li><a href="#catalogo?tipo=commands"><strong><span>19 comandos</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></strong><span>Atalhos de fluxo de trabalho para planejar, implementar, revisar e publicar</span></a></li>
+      <li><a href="#catalogo?tipo=mcps"><strong><span>6 MCPs</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></strong><span>Servidores de ferramentas: GitHub, navegador, memória, engenharia reversa</span></a></li>
+      <li><a href="#catalogo?tipo=plugins"><strong><span>1 plugin</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></strong><span>Memória persistente entre sessões com claude-mem</span></a></li>
+      <li><a href="#origens"><strong><span>18 origens</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></strong><span>ECC, Matt Pocock, Vercel Labs, Superpowers, Anthropic, Caveman e mais</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section data-component="block" data-section="getStarted" data-style="steps" data-columns="2" id="como-usar">
+  <h2 data-slot="label">Como usar</h2>
+  <div data-slot="body">
+    <p data-slot="lead"><span>O catálogo é um índice.</span> <span>Os arquivos vivem no repositório de origem — copie de lá para o seu agente.</span></p>
+    <ol data-slot="steps">
+      <li>
+        <span data-slot="number" aria-hidden="true">01</span>
+        <div data-slot="text"><h3>Abra o item</h3><p>Clique em qualquer card do catálogo para ir ao repositório de origem.</p></div>
+        <div data-slot="action"><a href="#catalogo" data-slot="more">Ver catálogo<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 3L7.5 6L4.5 9" stroke="currentColor" stroke-width="1.25" stroke-linecap="square"></path></svg></a></div>
+      </li>
+      <li>
+        <span data-slot="number" aria-hidden="true">02</span>
+        <div data-slot="text"><h3>Copie a skill</h3><p>Baixe ou clone o repo de origem e copie a pasta da skill para <code>~/.config/opencode/skills/</code>.</p></div>
+        <div data-slot="action"><a href="https://opencode.ai/docs/skills/" target="_blank" rel="noopener" data-slot="more">Docs de skills<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a></div>
+      </li>
+      <li>
+        <span data-slot="number" aria-hidden="true">03</span>
+        <div data-slot="text"><h3>Use no agente</h3><p>Peça a tarefa. O agente carrega a skill pela descrição quando o assunto casar.</p></div>
+        <div data-slot="action"><a href="https://opencode.ai/docs/" target="_blank" rel="noopener" data-slot="more">Docs do OpenCode<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section data-component="block" data-section="byos" data-style="grid" data-columns="2" id="origens">
+  <h2 data-slot="label">De onde vem</h2>
+  <div data-slot="body">
+    <p data-slot="lead"><span>Nada foi reescrito por cima.</span> <span>Cada item aponta para o repositório original — link não desatualiza.</span></p>
+    <div data-slot="grid">
+      <ul data-component="tools" data-tiles="icon" data-grid="outline" data-entrance aria-label="Origens do catálogo">
+        <li><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">ECC</span></span></span></a></li>
+        <li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Matt Pocock</span></span></span></a></li>
+        <li><a href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Vercel Labs</span></span></span></a></li>
+        <li><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Superpowers</span></span></span></a></li>
+        <li><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Anthropic</span></span></span></a></li>
+        <li><a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Caveman</span></span></span></a></li>
+        <li><a href="https://github.com/wshobson/agents" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Wshobson</span></span></span></a></li>
+        <li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">UI UX Pro Max</span></span></span></a></li>
+        <li><a href="https://github.com/morluto/rea" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">REA</span></span></span></a></li>
+        <li><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Addy Osmani</span></span></span></a></li>
+        <li><a href="https://github.com/currents-dev/playwright-best-practices-skill" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Currents</span></span></span></a></li>
+        <li><a href="https://github.com/Wirasm/PRPs-agentic-eng" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">PRPs</span></span></span></a></li>
+        <li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Chrome DevTools</span></span></span></a></li>
+        <li><a href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">GitHub</span></span></span></a></li>
+        <li><a href="https://github.com/thewaltero/mythos-router" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Mythos</span></span></span></a></li>
+        <li><a href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">thedotmack</span></span></span></a></li>
+        <li><a href="https://github.com/abhigyanpatwari/GitNexus" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">GitNexus</span></span></span></a></li>
+        <li><a href="https://github.com/RamonMods/skills/tree/main/skills-local" target="_blank" rel="noopener"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">locais</span></span></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-component="block" data-section="tools" data-columns="2">
+  <h2 data-slot="label">Cinco tipos</h2>
+  <div data-slot="body">
+    <p data-slot="lead">O catálogo separa o que é <a href="#catalogo?tipo=skills">instrução</a>, <a href="#catalogo?tipo=agents">subagente</a>, <a href="#catalogo?tipo=commands">atalho</a>, <a href="#catalogo?tipo=mcps">ferramenta</a> e <a href="#catalogo?tipo=plugins">plugin</a>.</p>
+    <ul data-component="tools" data-tiles="logo" data-grid="outline" data-entrance aria-label="Tipos de item do catálogo">
+      <li><a href="#catalogo?tipo=skills"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Skills</span></span></span></a></li>
+      <li><a href="#catalogo?tipo=agents"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Agentes</span></span></span></a></li>
+      <li><a href="#catalogo?tipo=commands"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Comandos</span></span></span></a></li>
+      <li><a href="#catalogo?tipo=mcps"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">MCPs</span></span></span></a></li>
+      <li><a href="#catalogo?tipo=plugins"><span data-slot="brand"><span data-slot="mark"><span data-slot="name">Plugins</span></span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section data-component="block" data-section="openSource" data-oss-variant="current" data-columns="2">
+  <h2 data-slot="label">Aberto</h2>
+  <div data-slot="body">
+    <p data-slot="lead">O catálogo reúne <strong>175</strong> itens de <strong>18</strong> origens, organizados em <strong>10</strong> categorias. Tudo com link para o código original.</p>
+    <dl data-component="stats">
+      <div><dt>Itens</dt><dd><span data-component="slot-stat" role="img" aria-label="175"><span data-slot="reel" aria-hidden="true"><span data-slot="strip"><span>1</span></span></span><span data-slot="reel" aria-hidden="true"><span data-slot="strip"><span>7</span></span></span><span data-slot="reel" aria-hidden="true"><span data-slot="strip"><span>5</span></span></span></span></dd></div>
+      <div><dt>Skills</dt><dd><span data-component="slot-stat" role="img" aria-label="133"><span data-slot="reel" aria-hidden="true"><span data-slot="strip"><span>1</span></span></span><span data-slot="reel" aria-hidden="true"><span data-slot="strip"><span>3</span></span></span><span data-slot="reel" aria-hidden="true"><span data-slot="strip"><span>3</span></span></span></span></dd></div>
+      <div><dt>Origens</dt><dd><span data-component="slot-stat" role="img" aria-label="18"><span data-slot="reel" aria-hidden="true"><span data-slot="strip"><span>1</span></span></span><span data-slot="reel" aria-hidden="true"><span data-slot="strip"><span>8</span></span></span></span></dd></div>
+    </dl>
+    <div data-component="oss-proof" data-layout="stats">
+      <h3 data-slot="sr-only">Origens do catálogo</h3>
+      <ul data-slot="people" role="list" aria-label="Origens">
+        <li><a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener" title="ECC"><span data-slot="brand"><span class="oss-chip">ECC</span></span></a></li>
+        <li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener" title="Matt Pocock"><span data-slot="brand"><span class="oss-chip">MP</span></span></a></li>
+        <li><a href="https://github.com/vercel-labs/agent-browser" target="_blank" rel="noopener" title="Vercel Labs"><span data-slot="brand"><span class="oss-chip">VL</span></span></a></li>
+        <li><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener" title="Superpowers"><span data-slot="brand"><span class="oss-chip">SP</span></span></a></li>
+        <li><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener" title="Anthropic"><span data-slot="brand"><span class="oss-chip">AN</span></span></a></li>
+        <li><a href="https://github.com/JuliusBrussee/caveman" target="_blank" rel="noopener" title="Caveman"><span data-slot="brand"><span class="oss-chip">CV</span></span></a></li>
+        <li><a href="https://github.com/wshobson/agents" target="_blank" rel="noopener" title="Wshobson"><span data-slot="brand"><span class="oss-chip">WS</span></span></a></li>
+        <li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener" title="UI UX Pro Max"><span data-slot="brand"><span class="oss-chip">UX</span></span></a></li>
+        <li><a href="https://github.com/morluto/rea" target="_blank" rel="noopener" title="REA"><span data-slot="brand"><span class="oss-chip">RE</span></span></a></li>
+        <li><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener" title="Addy Osmani"><span data-slot="brand"><span class="oss-chip">AO</span></span></a></li>
+        <li><a href="https://github.com/currents-dev/playwright-best-practices-skill" target="_blank" rel="noopener" title="Currents"><span data-slot="brand"><span class="oss-chip">CU</span></span></a></li>
+        <li><a href="https://github.com/Wirasm/PRPs-agentic-eng" target="_blank" rel="noopener" title="PRPs"><span data-slot="brand"><span class="oss-chip">PR</span></span></a></li>
+        <li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp" target="_blank" rel="noopener" title="Chrome DevTools"><span data-slot="brand"><span class="oss-chip">CD</span></span></a></li>
+        <li><a href="https://github.com/github/github-mcp-server" target="_blank" rel="noopener" title="GitHub"><span data-slot="brand"><span class="oss-chip">GH</span></span></a></li>
+        <li><a href="https://github.com/thewaltero/mythos-router" target="_blank" rel="noopener" title="Mythos"><span data-slot="brand"><span class="oss-chip">MY</span></span></a></li>
+        <li><a href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener" title="thedotmack"><span data-slot="brand"><span class="oss-chip">TM</span></span></a></li>
+        <li><a href="https://github.com/abhigyanpatwari/GitNexus" target="_blank" rel="noopener" title="GitNexus"><span data-slot="brand"><span class="oss-chip">GN</span></span></a></li>
+        <li><a href="https://github.com/RamonMods/skills/tree/main/skills-local" target="_blank" rel="noopener" title="Locais"><span data-slot="brand"><span class="oss-chip">LC</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-component="block" data-section="console" data-columns="2" data-console="panel" data-console-height="compact" data-console-label="left" data-console-layout="block" style="--clearing-strength:0.65">
+  <h2 data-slot="label">Repo</h2>
+  <div data-slot="console">
+    <div data-component="console-field" data-dot="2" aria-hidden="true"></div>
+    <div data-slot="copy">
+      <h2 data-slot="eyebrow">Repositório</h2>
+      <h3>Um catálogo. Dezoito origens. Nenhuma cópia.</h3>
+      <p>O repo reúne o índice em JSON, as skills locais e a página que você está vendo. Os demais itens continuam nos repositórios de origem, sempre atualizados.</p>
+      <div data-slot="actions"><a href="https://github.com/RamonMods/skills" target="_blank" rel="noopener" data-component="site-button">Abrir no GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer data-component="site-footer" data-layout="list">
+  <div data-slot="secondary">
+    <nav data-component="secondary-nav" aria-label="Secundário">
+      <ul>
+        <li><a href="#catalogo"><span data-slot="box" aria-hidden="true">[<span data-slot="fill"></span>]</span>Catálogo</a></li>
+        <li><a href="#origens"><span data-slot="box" aria-hidden="true">[<span data-slot="fill"></span>]</span>Origens</a></li>
+        <li><a href="#como-usar"><span data-slot="box" aria-hidden="true">[<span data-slot="fill"></span>]</span>Como usar</a></li>
+        <li><a href="https://opencode.ai/docs/skills/" target="_blank" rel="noopener"><span data-slot="box" aria-hidden="true">[<span data-slot="fill"></span>]</span>Docs<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a></li>
+        <li><a href="https://github.com/RamonMods/skills" target="_blank" rel="noopener"><span data-slot="box" aria-hidden="true">[<span data-slot="fill"></span>]</span>GitHub<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a></li>
+      </ul>
+    </nav>
+    <div data-slot="footer-controls">
+      <div data-component="theme-toggle" data-variant="cycle" role="group" aria-label="Tema">
+        <button type="button" data-slot="cycle" aria-label="Tema do sistema. Mudar para claro">
+          <span data-slot="icon" data-current><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" stroke="currentColor" stroke-width="1.2"/><path d="M5 14h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></span>
+          <span data-slot="icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M12.95 3.05l-1.06 1.06M4.11 11.89l-1.06 1.06" stroke="currentColor" stroke-width="1.1" stroke-linecap="square"/></svg></span>
+          <span data-slot="icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+        </button>
+      </div>
+    </div>
+    <span data-slot="copyright"><bdi dir="ltr">©2026 <a href="https://github.com/RamonMods" target="_blank" rel="noopener">Ramon</a></bdi></span>
+  </div>
+  <div data-slot="main">
+    <div class="catalog-wordmark" aria-hidden="true">skills</div>
+  </div>
+</footer>
+
+</div></div>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

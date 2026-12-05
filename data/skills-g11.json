@@ -1,0 +1,104 @@
+﻿{
+    "grupo":  "G11",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "dev-team",
+                      "nome":  "Equipe de Desenvolvimento",
+                      "nome_original":  "dev-team",
+                      "descricao_curta":  "Quatro personas (PM, arquiteto, dev, QA) analisam o mesmo tópico em paralelo.",
+                      "descricao":  "Simula uma sessão de equipe com quatro papéis fixos que respondem ao mesmo problema, cada um pela sua lente. Roda as personas em paralelo como subagentes somente-leitura e fecha com uma síntese que nomeia tensões e consensos. Serve para amadurecer uma proposta antes de escrever código.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "personas",
+                                   "revisão de proposta",
+                                   "planejamento",
+                                   "subagentes",
+                                   "papéis"
+                               ],
+                      "quando_usar":  "Use ao desenhar uma feature, revisar uma proposta ou iniciar uma iniciativa que se beneficie de perspectivas de produto, arquitetura, implementação e QA de uma vez.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  203
+                  },
+                  {
+                      "slug":  "diagnosing-bugs",
+                      "nome":  "Diagnóstico de Bugs",
+                      "nome_original":  "diagnosing-bugs",
+                      "descricao_curta":  "Loop disciplinado para diagnosticar bugs difíceis e regressões de performance.",
+                      "descricao":  "Impõe uma sequência de fases: construir um loop de feedback que falhe no bug, reproduzir e minimizar, levantar hipóteses falsificáveis, instrumentar, corrigir com teste de regressão e limpar. Proíbe formular teoria antes de existir um comando vermelho-capaz e determinístico. Inclui template de loop com humano no circuito como último recurso.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "debug",
+                                   "diagnóstico",
+                                   "regressão",
+                                   "teste de regressão",
+                                   "loop de feedback"
+                               ],
+                      "quando_usar":  "Use quando o usuário pedir para diagnosticar ou depurar algo quebrado, falhando, lançando erro ou lento.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml",
+                                       "scripts/hitl-loop.template.sh"
+                                   ],
+                      "linhas":  138
+                  },
+                  {
+                      "slug":  "dmux-workflows",
+                      "nome":  "Fluxos com dmux",
+                      "nome_original":  "dmux-workflows",
+                      "descricao_curta":  "Orquestra sessões paralelas de agentes em painéis tmux com dmux.",
+                      "descricao":  "Apresenta o dmux, gerenciador de painéis tmux para agentes, e padrões de divisão de trabalho entre pesquisas, arquivos, testes, revisão e harnesses diferentes. Cobre integração com git worktrees, um helper de orquestração do ECC e solução de problemas comuns. Enfatiza tarefas independentes e limites claros por painel.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "multiagente",
+                                   "paralelismo",
+                                   "tmux",
+                                   "worktrees",
+                                   "orquestração"
+                               ],
+                      "quando_usar":  "Use ao rodar várias sessões de agentes em paralelo ou coordenar trabalho multiagente entre harnesses.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  197
+                  },
+                  {
+                      "slug":  "docker-patterns",
+                      "nome":  "Padrões Docker",
+                      "nome_original":  "docker-patterns",
+                      "descricao_curta":  "Padrões de Docker e Compose para dev local, segurança e orquestração.",
+                      "descricao":  "Reúne Dockerfiles multi-stage, Compose para stack web com Postgres, Redis e e-mail local, redes, volumes e hardening de containers. Detalha harnesses isolados para testar instaladores CLI em Debian e Ubuntu sem mutar o checkout. Inclui .dockerignore, comandos de depuração e anti-padrões.",
+                      "categoria":  "devops",
+                      "tags":  [
+                                   "docker",
+                                   "compose",
+                                   "containers",
+                                   "segurança",
+                                   "infraestrutura"
+                               ],
+                      "quando_usar":  "Use ao criar ou revisar Dockerfiles e serviços Compose, testar instaladores em distribuições Linux ou validar macOS e Windows nativamente.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  520
+                  }
+              ]
+}

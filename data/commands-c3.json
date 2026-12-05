@@ -1,0 +1,101 @@
+﻿{
+    "grupo":  "C3",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "project-init",
+                      "nome":  "/project-init",
+                      "descricao_curta":  "Detecta a stack do projeto e monta plano de onboarding ECC em dry-run.",
+                      "descricao":  "Lê os manifestos do projeto para identificar linguagens, frameworks e ferramentas de build. Resolve o menor conjunto útil de módulos ECC para o harness alvo, como Claude, Cursor, Codex ou OpenCode. Só aplica mudanças depois que o usuário aprova o plano concreto.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "onboarding",
+                                   "deteccao-de-stack",
+                                   "setup",
+                                   "dry-run",
+                                   "ecc"
+                               ],
+                      "quando_usar":  "Use para instalar ou preparar o ECC em um projeto existente sem sobrescrever configurações atuais.",
+                      "argumentos":  "--dry-run | --target \u003cclaude|cursor|codex|gemini|opencode|codebuddy|joycode|qwen\u003e | --skills \u003cids\u003e | --config \u003cecc-install.json\u003e",
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/project-init.md",
+                      "linhas":  86
+                  },
+                  {
+                      "slug":  "quality-gate",
+                      "nome":  "/quality-gate",
+                      "descricao_curta":  "Roda o quality gate de formatador em um arquivo e reporta correções.",
+                      "descricao":  "Executa o hook de verificação de formatação para um único arquivo e lista os achados com passos de remediação. Cobre TypeScript, JavaScript, JSON, Markdown, Go e Python usando Biome, Prettier, gofmt ou ruff. Não inclui lint nem checagem de tipos.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "formatacao",
+                                   "biome",
+                                   "prettier",
+                                   "gofmt",
+                                   "ruff"
+                               ],
+                      "quando_usar":  "Use para validar ou corrigir a formatação de um arquivo específico antes de commitar.",
+                      "argumentos":  "[path] opcional; o script recebe o caminho via JSON no stdin",
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/quality-gate.md",
+                      "linhas":  52
+                  },
+                  {
+                      "slug":  "react-build",
+                      "nome":  "/react-build",
+                      "descricao_curta":  "Corrige falhas de build React de forma incremental e mínima.",
+                      "descricao":  "Detecta o sistema de build entre Vite, webpack, Next.js, CRA, Parcel, esbuild e Bun. Agrupa os erros por camada e corrige um por vez, rodando o build de novo após cada mudança. Para quando o mesmo erro persiste ou a correção exige mudança arquitetural.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "react",
+                                   "build",
+                                   "vite",
+                                   "nextjs",
+                                   "hidratacao"
+                               ],
+                      "quando_usar":  "Use quando o build React quebra por erro de JSX, tipos, fronteira server/client ou hidratação.",
+                      "argumentos":  null,
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/react-build.md",
+                      "linhas":  187
+                  },
+                  {
+                      "slug":  "react-review",
+                      "nome":  "/react-review",
+                      "descricao_curta":  "Revisa código React/JSX: hooks, performance, RSC, a11y e segurança.",
+                      "descricao":  "Localiza os arquivos React alterados e roda lint com plugins de hooks e acessibilidade, além do typecheck. Revisa apenas as camadas específicas de React e classifica os achados em crítico, alto e médio. Em PRs com TSX, roda junto com o revisor de TypeScript.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "react",
+                                   "revisao-de-codigo",
+                                   "hooks",
+                                   "acessibilidade",
+                                   "rsc"
+                               ],
+                      "quando_usar":  "Use antes de mergear qualquer mudança em componentes, hooks ou páginas React.",
+                      "argumentos":  null,
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/react-review.md",
+                      "linhas":  170
+                  },
+                  {
+                      "slug":  "react-test",
+                      "nome":  "/react-test",
+                      "descricao_curta":  "Aplica TDD em React com React Testing Library e Vitest ou Jest.",
+                      "descricao":  "Escreve primeiro os testes de comportamento focados em acessibilidade, depois implementa o componente até passar. Detecta o runner entre Vitest e Jest e verifica as metas de cobertura por camada. Usa userEvent e MSW para interação e rede.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "react",
+                                   "tdd",
+                                   "testes",
+                                   "testing-library",
+                                   "vitest"
+                               ],
+                      "quando_usar":  "Use ao criar componente ou hook React, adicionar cobertura ou reproduzir um bug com teste.",
+                      "argumentos":  null,
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/everything-claude-code/blob/main/commands/react-test.md",
+                      "linhas":  265
+                  }
+              ]
+}

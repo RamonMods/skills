@@ -1,0 +1,127 @@
+﻿{
+    "grupo":  "G27",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "setup-matt-pocock-skills",
+                      "nome":  "Setup Matt Pocock Skills",
+                      "nome_original":  "setup-matt-pocock-skills",
+                      "descricao_curta":  "Configura issue tracker, labels de triagem e docs de domínio do repo para as skills de engenharia.",
+                      "descricao":  "Faz o scaffold da configuração por repositório que as skills de engenharia do Matt Pocock assumem. Define onde as issues vivem, o vocabulário de labels de triagem e o layout de GLOSSARY.md e ADRs. É guiada por prompt: explora o repo, apresenta os achados e confirma com o usuário antes de escrever.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "configuração",
+                                   "issues",
+                                   "triagem",
+                                   "documentação",
+                                   "repositório"
+                               ],
+                      "quando_usar":  "Use uma vez por repositório, antes de rodar as demais skills de engenharia do pacote.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "domain.md",
+                                       "issue-tracker-github.md",
+                                       "issue-tracker-gitlab.md",
+                                       "issue-tracker-local.md",
+                                       "triage-labels.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  120
+                  },
+                  {
+                      "slug":  "setup-ts-deep-modules",
+                      "nome":  "Setup TS Deep Modules",
+                      "nome_original":  "setup-ts-deep-modules",
+                      "descricao_curta":  "Instala dependency-cruiser e regras que forçam cada package TypeScript a ser um módulo profundo.",
+                      "descricao":  "Configura o dependency-cruiser em repositórios TypeScript para que a superfície pública de cada package sejam apenas os arquivos de entry point na raiz. Tudo em subpastas fica privado, com quatro regras em nível de erro e uma prova de que elas barram deep imports. Inclui package de exemplo e README com a convenção.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "typescript",
+                                   "arquitetura",
+                                   "monorepo",
+                                   "fronteiras",
+                                   "módulos"
+                               ],
+                      "quando_usar":  "Use ao estruturar ou endurecer fronteiras de packages em um monorepo TypeScript.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "dependency-cruiser.config.cjs",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  102
+                  },
+                  {
+                      "slug":  "skill-creator",
+                      "nome":  "Skill Creator",
+                      "nome_original":  "skill-creator",
+                      "descricao_curta":  "Cria, edita e otimiza skills com evals, benchmark e ajuste da descrição de disparo.",
+                      "descricao":  "Conduz o ciclo completo de vida de uma skill: captura de intenção, rascunho do SKILL.md, testes com e sem a skill, avaliação humana e iteração. Inclui scripts para agregar benchmarks, gerar o viewer de revisão, empacotar .skill e otimizar a descrição para melhorar o triggering. É a skill oficial da Anthropic para construir skills.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "skills",
+                                   "avaliação",
+                                   "métricas",
+                                   "descrição",
+                                   "testes"
+                               ],
+                      "quando_usar":  "Use ao criar uma skill do zero, revisar uma existente ou medir e melhorar sua taxa de disparo.",
+                      "origem":  "Anthropic",
+                      "upstream_url":  "https://github.com/anthropics/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "LICENSE.txt",
+                                       "agents/analyzer.md",
+                                       "agents/comparator.md",
+                                       "agents/grader.md",
+                                       "assets/eval_review.html",
+                                       "eval-viewer/generate_review.py",
+                                       "eval-viewer/viewer.html",
+                                       "references/schemas.md",
+                                       "scripts/__init__.py",
+                                       "scripts/aggregate_benchmark.py",
+                                       "scripts/generate_report.py",
+                                       "scripts/improve_description.py",
+                                       "scripts/package_skill.py",
+                                       "scripts/quick_validate.py",
+                                       "scripts/run_eval.py",
+                                       "scripts/run_loop.py",
+                                       "scripts/utils.py"
+                                   ],
+                      "linhas":  485
+                  },
+                  {
+                      "slug":  "strategic-compact",
+                      "nome":  "Strategic Compact",
+                      "nome_original":  "strategic-compact",
+                      "descricao_curta":  "Sugere /compact em pontos lógicos da tarefa, em vez de deixar a compactação automática decidir.",
+                      "descricao":  "Recomenda compactar o contexto em transições de fase, como pesquisa para plano e plano para implementação. Um hook em PreToolUse acompanha o tamanho real do contexto e a contagem de chamadas de ferramenta para disparar o lembrete na hora certa. Traz guia de decisão sobre o que sobrevive à compactação e o que precisa ser salvo em arquivo antes.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "contexto",
+                                   "compactação",
+                                   "sessão",
+                                   "hooks",
+                                   "limites"
+                               ],
+                      "quando_usar":  "Use em sessões longas ou multitarefa que se aproximam do limite da janela de contexto.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  156
+                  }
+              ]
+}

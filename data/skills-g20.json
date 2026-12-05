@@ -1,0 +1,103 @@
+﻿{
+    "grupo":  "G20",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "mcp-server-patterns",
+                      "nome":  "MCP Server Patterns",
+                      "nome_original":  "mcp-server-patterns",
+                      "descricao_curta":  "Construção e depuração de servidores MCP com SDK Node/TypeScript, Zod e transporte stdio ou HTTP.",
+                      "descricao":  "Cobre as peças do Model Context Protocol: tools, resources, prompts e transporte (stdio local ou Streamable HTTP remoto). Orienta schema de entrada com Zod, erros interpretáveis pelo modelo, idempotência, limites de custo e versionamento do SDK. Inclui conferência da API atual do SDK via Context7 ou documentação oficial.",
+                      "categoria":  "backend",
+                      "tags":  [
+                                   "mcp",
+                                   "sdk",
+                                   "typescript",
+                                   "ferramentas",
+                                   "protocolo"
+                               ],
+                      "quando_usar":  "Use ao criar ou depurar um servidor MCP, adicionar tools/resources/prompts ou escolher entre stdio e HTTP.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  70
+                  },
+                  {
+                      "slug":  "megacave",
+                      "nome":  "Megacave",
+                      "nome_original":  "megacave",
+                      "descricao_curta":  "Caveman em chinês clássico: 文言文, menos caracteres, fatos técnicos verbatim.",
+                      "descricao":  "Modo de resposta inspirado no caveman, escrito em chinês clássico (文言文): sujeitos omitidos, verbo antes do objeto e partículas para ligar ideias. Preserva código, comandos, caminhos, nomes de API, erros e negações sem tradução, e volta ao idioma do usuário quando há ambiguidade, aviso de segurança ou ação irreversível. Só ativa por comando explícito e permanece até \"stop caveman\" ou \"normal mode\".",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "estilo",
+                                   "concisão",
+                                   "chinês clássico",
+                                   "文言文",
+                                   "comunicação"
+                               ],
+                      "quando_usar":  "Use quando o Ramon pedir /megacave ou /caveman wenyan para respostas ultraconcisas em chinês clássico.",
+                      "origem":  "Caveman",
+                      "upstream_url":  "https://github.com/JuliusBrussee/caveman",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "README.md"
+                                   ],
+                      "linhas":  65
+                  },
+                  {
+                      "slug":  "motion-foundations",
+                      "nome":  "Motion Foundations",
+                      "nome_original":  "motion-foundations",
+                      "descricao_curta":  "Tokens de movimento, presets de mola, acessibilidade e SSR seguro para React/Next.js com motion/react.",
+                      "descricao":  "Camada base do sistema de animação: define motionTokens (durações, easings, distâncias, escalas) e cinco presets de mola reutilizáveis. Impõe regras não negociáveis como usar somente motion/react, initial igual à saída do servidor, transform/opacity apenas e nada de propriedades de layout. Inclui gate de shouldAnimate com prefers-reduced-motion, detecção de hardware fraco e hook useSafeMotion.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "animação",
+                                   "tokens",
+                                   "acessibilidade",
+                                   "react",
+                                   "next.js"
+                               ],
+                      "quando_usar":  "Use ao iniciar qualquer componente animado ou configurar tokens, molas, reduced motion e animação segura para SSR.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  300
+                  },
+                  {
+                      "slug":  "motion-patterns",
+                      "nome":  "Motion Patterns",
+                      "nome_original":  "motion-patterns",
+                      "descricao_curta":  "Padrões de animação prontos para botão, modal, toast, stagger, transição de página e scroll.",
+                      "descricao":  "Receitas copiáveis para as animações de UI mais comuns em React/Next.js, todas apoiadas nos tokens e molas de motion-foundations. Cobre feedback de botão, listas com stagger, modal, pilha de toasts, transição de página no App Router, scroll reveal, progresso de scroll, card expansível e layoutId. Exige AnimatePresence com key, exit definido e modal com foco preso, Escape, scroll lock e aria-modal.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "animação",
+                                   "ui",
+                                   "react",
+                                   "next.js",
+                                   "motion"
+                               ],
+                      "quando_usar":  "Use ao animar um elemento específico de UI em React ou Next.js, como botão, modal, toast, lista, página ou scroll.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  435
+                  }
+              ]
+}

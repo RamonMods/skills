@@ -1,0 +1,105 @@
+﻿{
+    "grupo":  "G23",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "prompt-optimizer",
+                      "nome":  "Prompt Optimizer",
+                      "nome_original":  "prompt-optimizer",
+                      "descricao_curta":  "Analisa e reescreve prompts rascunho em versão pronta para colar, sem executar a tarefa.",
+                      "descricao":  "Faz diagnóstico de um prompt, detecta intenção, escopo e contexto faltante, e recomenda comandos, skills e agentes do ecossistema ECC. Entrega o prompt otimizado completo e uma versão curta, com justificativa das melhorias. É apenas consultivo: nunca executa a tarefa pedida.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "prompt",
+                                   "otimização",
+                                   "ia",
+                                   "agentes",
+                                   "produtividade"
+                               ],
+                      "quando_usar":  "Use quando o usuário pedir para otimizar, reescrever ou diagnosticar um prompt sem executar a tarefa.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  387
+                  },
+                  {
+                      "slug":  "prototype",
+                      "nome":  "Prototype",
+                      "nome_original":  "prototype",
+                      "descricao_curta":  "Constrói protótipo descartável para validar lógica de estado ou explorar variações de UI.",
+                      "descricao":  "Roteia o pedido para um de dois formatos: demo HTML autocontido para testar modelo de estado, ou várias variantes de UI alternáveis por parâmetro de URL. Define regras de código descartável, execução trivial e captura da decisão validada. Serve para responder uma pergunta de design antes do código de produção.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "protótipo",
+                                   "ui",
+                                   "ux",
+                                   "validação",
+                                   "descartável"
+                               ],
+                      "quando_usar":  "Use para tirar uma dúvida de design com código descartável, seja sobre lógica/estado ou sobre aparência de uma UI.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "LOGIC.md",
+                                       "UI.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  26
+                  },
+                  {
+                      "slug":  "python-patterns",
+                      "nome":  "Python Patterns",
+                      "nome_original":  "python-patterns",
+                      "descricao_curta":  "Padrões idiomáticos de Python: PEP 8, type hints, exceções, concorrência e estrutura.",
+                      "descricao":  "Reúne padrões idiomáticos de Python com exemplos de legibilidade, EAFP, type hints, dataclasses, decorators, context managers e concorrência. Cobre organização de pacotes, desempenho com generators e __slots__, além de configuração de ferramentas como black, ruff, mypy e pytest. Fecha com anti-padrões que devem ser evitados.",
+                      "categoria":  "backend",
+                      "tags":  [
+                                   "python",
+                                   "padrões",
+                                   "pep8",
+                                   "tipagem",
+                                   "boas-práticas"
+                               ],
+                      "quando_usar":  "Use ao escrever, revisar ou refatorar código Python que precisa seguir idiomas e boas práticas da linguagem.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  751
+                  },
+                  {
+                      "slug":  "python-testing",
+                      "nome":  "Python Testing",
+                      "nome_original":  "python-testing",
+                      "descricao_curta":  "Testes em Python com pytest: fixtures, mocks, parametrização, async e cobertura.",
+                      "descricao":  "Guia de testes em Python com pytest, cobrindo ciclo TDD, asserts, fixtures, escopos, parametrização e markers. Explica mocking, testes assíncronos, testes de exceção, arquivos temporários e organização de suíte. Define metas de cobertura, boas práticas e configuração de pytest.ini ou pyproject.toml.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "python",
+                                   "pytest",
+                                   "tdd",
+                                   "testes",
+                                   "cobertura"
+                               ],
+                      "quando_usar":  "Use ao escrever ou melhorar testes pytest, configurar cobertura ou aplicar TDD em projetos Python.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  825
+                  }
+              ]
+}

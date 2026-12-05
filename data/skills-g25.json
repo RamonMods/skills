@@ -1,0 +1,113 @@
+﻿{
+    "grupo":  "G25",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "repo-scan",
+                      "nome":  "Repo Scan",
+                      "nome_original":  "repo-scan",
+                      "descricao_curta":  "Ponteiro que instala a skill externa de auditoria de código por todo o repositório.",
+                      "descricao":  "Skill-ponteiro que clona e instala, num commit fixado e revisável, a skill externa repo-scan. Depois da instalação, ela audita repositórios grandes classificando código próprio, código de terceiros embutido e artefatos de build, com veredito por módulo. Não executa a varredura por conta própria: só faz o bootstrap da instalação.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "auditoria",
+                                   "legado",
+                                   "dependencias",
+                                   "monorepo",
+                                   "terceiros"
+                               ],
+                      "quando_usar":  "Quando for preciso instalar a auditoria cross-stack de código e dependências embutidas antes de rodar a varredura em um repositório legado.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  170
+                  },
+                  {
+                      "slug":  "research",
+                      "nome":  "Research",
+                      "nome_original":  "research",
+                      "descricao_curta":  "Delega pesquisa a um subagente que checa fontes primárias e grava um Markdown citado.",
+                      "descricao":  "Sobe um agente em background com contexto novo para investigar uma pergunta contra fontes primárias, como docs oficiais, código-fonte, specs e APIs de primeira parte. O resultado vai para um único arquivo Markdown com citação de cada afirmação. O arquivo fica onde o repositório já guarda esse tipo de nota, seguindo a convenção existente.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "pesquisa",
+                                   "fontes-primarias",
+                                   "documentacao",
+                                   "markdown",
+                                   "subagente"
+                               ],
+                      "quando_usar":  "Quando o usuário pedir uma pesquisa de tema, coleta de fatos de docs ou API, ou quiser delegar a leitura para um agente em background.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  12
+                  },
+                  {
+                      "slug":  "retro",
+                      "nome":  "Retro",
+                      "nome_original":  "retro",
+                      "descricao_curta":  "Faz retrospectiva da sessão e propõe melhorias no ambiente do agente para as próximas.",
+                      "descricao":  "Conduz uma retrospectiva de sessão de código focada em melhorar o ambiente do agente, não o código entregue. Lê as fontes primárias da sessão e levanta candidatos de melhoria em navegação, checagens automatizadas, padrões de código, AGENTS.md global, economia de ferramentas, no-ops e acesso à informação. Os candidatos são apresentados ao usuário em ordem de severidade.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "retrospectiva",
+                                   "agentes",
+                                   "melhoria-continua",
+                                   "automacao",
+                                   "padroes"
+                               ],
+                      "quando_usar":  "Quando o usuário pedir uma retrospectiva de uma sessão ou quiser melhorias no ambiente e nas instruções do agente.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  44
+                  },
+                  {
+                      "slug":  "reverse-engineer-anything",
+                      "nome":  "Reverse Engineer Anything",
+                      "nome_original":  "reverse-engineer-anything",
+                      "descricao_curta":  "Engenharia reversa de binários, apps empacotados e firmware com o servidor MCP REA.",
+                      "descricao":  "Orquestra o REA para engenharia reversa de alvos nativos, gerenciados, Electron/JavaScript, APK, firmware, capturas de rede e outros formatos empacotados. Roteia o alvo para a ferramenta certa, trabalha com resumo primeiro e evidências retidas, e separa observação, inferência e desconhecido. Também monta ambientes de agente (AgentEnv) para apps web e desktop Linux.",
+                      "categoria":  "seguranca",
+                      "tags":  [
+                                   "engenharia-reversa",
+                                   "binarios",
+                                   "descompilacao",
+                                   "apk",
+                                   "electron",
+                                   "firmware"
+                               ],
+                      "quando_usar":  "Quando a resposta depender de um binário ou pacote distribuído, de descompilação, de evidência de runtime ou de comparação com comportamento não estabelecido pelo código-fonte.",
+                      "origem":  "REA",
+                      "upstream_url":  "https://github.com/morluto/rea",
+                      "destaque":  true,
+                      "tem_mcp":  true,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "references/android-applications.md",
+                                       "references/connection-and-recovery.md",
+                                       "references/desktop-build.md",
+                                       "references/environments.md",
+                                       "references/evidence-workflows.md",
+                                       "references/javascript-applications.md",
+                                       "references/native-and-artifacts.md",
+                                       "references/runtime-observation.md"
+                                   ],
+                      "linhas":  676
+                  }
+              ]
+}

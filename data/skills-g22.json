@@ -1,0 +1,104 @@
+﻿{
+    "grupo":  "G22",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "pr",
+                      "nome":  "Corpo de PR",
+                      "nome_original":  "pr",
+                      "descricao_curta":  "Template de corpo de PR com resumo visual, evidência antes/depois e risco de merge.",
+                      "descricao":  "Define o formato fixo do corpo de pull request com três seções: Summary, Evidence e Merge Danger. Ensina a escolher o menor diagrama que explica a mudança, com exemplos de diff, árvore de chamadas e Mermaid. Exige prova concreta de funcionamento e classificação de porta de mão única ou dupla.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "pull request",
+                                   "code review",
+                                   "documentação",
+                                   "git"
+                               ],
+                      "quando_usar":  "Use ao escrever ou estruturar o corpo de um pull request.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "CREDITS.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  170
+                  },
+                  {
+                      "slug":  "prisma-patterns",
+                      "nome":  "Padrões Prisma",
+                      "nome_original":  "prisma-patterns",
+                      "descricao_curta":  "Padrões de produção e armadilhas do Prisma ORM em backends TypeScript.",
+                      "descricao":  "Cobre modelagem de schema, índices, escolha entre include e select, transações e paginação por cursor. Documenta armadilhas críticas como updateMany que retorna contagem, timeout de 5s em transação interativa e migrate dev que reseta o banco. Inclui estratégia de conexão para serverless e tratamento de erros P2002, P2025 e P2003.",
+                      "categoria":  "dados",
+                      "tags":  [
+                                   "prisma",
+                                   "orm",
+                                   "typescript",
+                                   "migração",
+                                   "serverless",
+                                   "banco de dados"
+                               ],
+                      "quando_usar":  "Use ao escrever schema, query, transação ou migração Prisma, ou ao depurar conexão em serverless.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  401
+                  },
+                  {
+                      "slug":  "production-audit",
+                      "nome":  "Auditoria de produção",
+                      "nome_original":  "production-audit",
+                      "descricao_curta":  "Auditoria de prontidão para produção só com evidência local e nota de 0 a 100.",
+                      "descricao":  "Avalia se uma aplicação pode ir para produção olhando segurança, dados, pagamentos, operação e experiência do usuário. Trabalha apenas com evidência local e autorizada, sem enviar o repositório para serviço externo nem rodar código remoto sem aprovação. Entrega nota com faixas, teto obrigatório para riscos graves e lista de bloqueios com próxima ação.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "produção",
+                                   "auditoria",
+                                   "deploy",
+                                   "risco",
+                                   "checklist"
+                               ],
+                      "quando_usar":  "Use antes de lançar, após um merge ou quando perguntarem o que pode quebrar em produção.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  207
+                  },
+                  {
+                      "slug":  "product-lens",
+                      "nome":  "Lente de produto",
+                      "nome_original":  "product-lens",
+                      "descricao_curta":  "Diagnóstico de produto em quatro modos: brief, founder review, jornada e ICE.",
+                      "descricao":  "Valida o porquê antes de construir usando quatro modos de diagnóstico. O primeiro gera um PRODUCT-BRIEF.md com recomendação de seguir ou parar; os outros avaliam sinais de product-market fit, medem tempo até o primeiro valor e priorizam features por ICE. Todas as saídas são documentos acionáveis com próximo passo concreto.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "produto",
+                                   "estratégia",
+                                   "brief",
+                                   "priorização",
+                                   "mvp"
+                               ],
+                      "quando_usar":  "Use ao validar direção de produto, escolher entre features ou transformar ideia vaga em brief.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  93
+                  }
+              ]
+}

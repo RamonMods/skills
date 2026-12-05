@@ -1,0 +1,90 @@
+﻿{
+    "grupo":  "A3",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "kotlin-reviewer",
+                      "nome":  "Kotlin Reviewer",
+                      "descricao_curta":  "Revisor de Kotlin e Android/KMP focado em corrotinas, Compose e arquitetura limpa.",
+                      "descricao":  "Agente de revisão de código para projetos Kotlin, Android e Kotlin Multiplatform. Aponta uso incorreto de corrotinas e Flow, armadilhas de recomposição no Compose, violações de arquitetura limpa e riscos de segurança do Android. Só reporta achados com severidade e veredito, sem reescrever código.",
+                      "categoria":  "mobile",
+                      "tags":  [
+                                   "kotlin",
+                                   "android",
+                                   "kmp",
+                                   "corrotinas",
+                                   "compose",
+                                   "revisão-de-código"
+                               ],
+                      "quando_usar":  "Use ao revisar diffs ou pull requests de código Kotlin/Android/KMP antes do merge.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "local",
+                      "upstream_url":  null,
+                      "linhas":  170
+                  },
+                  {
+                      "slug":  "performance-optimizer",
+                      "nome":  "Performance Optimizer",
+                      "descricao_curta":  "Especialista em performance: profiling, bundle, memória e Web Vitals.",
+                      "descricao":  "Agente de análise e otimização de desempenho de aplicações web e Node.js. Investiga gargalos algorítmicos, tamanho de bundle, re-renders em React, consultas de banco, chamadas de rede e vazamentos de memória. Entrega relatório com métricas, alvos e correções priorizadas.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "performance",
+                                   "profiling",
+                                   "bundle",
+                                   "web-vitals",
+                                   "memória",
+                                   "otimização"
+                               ],
+                      "quando_usar":  "Use quando houver lentidão, queda de Lighthouse, bundle inflado ou suspeita de vazamento de memória.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "local",
+                      "upstream_url":  null,
+                      "linhas":  457
+                  },
+                  {
+                      "slug":  "planner",
+                      "nome":  "Planner",
+                      "descricao_curta":  "Planejador de features e refatorações com passos, riscos e critérios de sucesso.",
+                      "descricao":  "Agente de planejamento que transforma pedidos complexos em planos de implementação acionáveis. Detalha arquivos afetados, ordem de execução, dependências, riscos, estratégia de testes e fases entregáveis de forma independente. Não altera código; produz o plano.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "planejamento",
+                                   "arquitetura",
+                                   "refatoração",
+                                   "requisitos",
+                                   "riscos",
+                                   "fases"
+                               ],
+                      "quando_usar":  "Use antes de implementar feature grande, mudança arquitetural ou refatoração complexa.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "local",
+                      "upstream_url":  null,
+                      "linhas":  223
+                  },
+                  {
+                      "slug":  "react-build-resolver",
+                      "nome":  "React Build Resolver",
+                      "descricao_curta":  "Diagnostica e corrige builds React quebrados em Vite, webpack, Next.js e CRA.",
+                      "descricao":  "Agente especializado em falhas de build, bundler e hidratação em projetos React. Detecta o sistema de build, lê o erro, aplica correção cirúrgica e roda o build de novo para confirmar. Cobre erros de JSX/TSX, fronteiras server/client no Next.js, dependências duplicadas e pipelines de CSS.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "react",
+                                   "build",
+                                   "vite",
+                                   "nextjs",
+                                   "webpack",
+                                   "hidratação"
+                               ],
+                      "quando_usar":  "Use quando o build de um projeto React falhar e for preciso corrigir a causa com mudança mínima.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "local",
+                      "upstream_url":  null,
+                      "linhas":  213
+                  }
+              ]
+}

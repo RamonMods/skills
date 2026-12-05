@@ -1,0 +1,106 @@
+﻿{
+    "grupo":  "G16",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "grill-me",
+                      "nome":  "Entrevista Implacável",
+                      "nome_original":  "grill-me",
+                      "descricao_curta":  "Entrevista implacável para afiar um plano ou design antes de começar a codar.",
+                      "descricao":  "Conduz uma entrevista em rodadas que percorre a árvore de decisões do plano até resolver cada ramo. É a versão sem estado do grilling: não grava artefatos, serve para quando não há repositório ou documentação a manter.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "entrevista",
+                                   "planejamento",
+                                   "design",
+                                   "questionamento",
+                                   "produtividade"
+                               ],
+                      "quando_usar":  "Use para pressionar um plano ou design fora de um repositório, sem gerar documentos.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  7
+                  },
+                  {
+                      "slug":  "grill-with-docs",
+                      "nome":  "Entrevista com Documentação",
+                      "nome_original":  "grill-with-docs",
+                      "descricao_curta":  "Entrevista implacável que também cria ADRs e glossário do domínio durante o processo.",
+                      "descricao":  "Combina a entrevista do grilling com modelagem de domínio para registrar decisões e vocabulário do projeto. Grava GLOSSARY.md e ADRs enquanto o plano amadurece, deixando rastro para agentes futuros.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "entrevista",
+                                   "adr",
+                                   "glossário",
+                                   "domínio",
+                                   "documentação"
+                               ],
+                      "quando_usar":  "Use para afiar um plano ou design dentro de um repositório, criando ADRs e glossário no caminho.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  7
+                  },
+                  {
+                      "slug":  "handoff",
+                      "nome":  "Passagem de Bastão",
+                      "nome_original":  "handoff",
+                      "descricao_curta":  "Compacta a conversa atual em documento de passagem para outro agente continuar.",
+                      "descricao":  "Resume estado do trabalho, decisões e próximos passos em um documento salvo no diretório temporário do sistema. Inclui skills sugeridas e referencia specs, planos e issues por caminho em vez de duplicar conteúdo.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "contexto",
+                                   "passagem",
+                                   "resumo",
+                                   "agentes",
+                                   "sessão"
+                               ],
+                      "quando_usar":  "Use ao encerrar uma sessão e precisar transferir o trabalho para outro agente.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  16
+                  },
+                  {
+                      "slug":  "i18n-sync",
+                      "nome":  "Sincronização de i18n",
+                      "nome_original":  "i18n-sync",
+                      "descricao_curta":  "Traduz e sincroniza arquivos JSON de locale com contexto de uso e validação focada.",
+                      "descricao":  "Localiza cada chave pelo uso real na interface, preservando estrutura JSON, placeholders e pluralização. Prepara um patch revisável, valida com Locakit quando disponível e sinaliza textos que exigem revisão humana.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "i18n",
+                                   "tradução",
+                                   "localização",
+                                   "json",
+                                   "locale",
+                                   "glossário"
+                               ],
+                      "quando_usar":  "Use ao adicionar chaves ou idiomas, mudar textos-fonte ou revisar traduções ausentes e desatualizadas.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  141
+                  }
+              ]
+}

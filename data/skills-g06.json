@@ -1,0 +1,106 @@
+﻿{
+    "grupo":  "G06",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "caveman",
+                      "nome":  "Caveman",
+                      "nome_original":  "caveman",
+                      "descricao_curta":  "Voz caveman tersa: resposta primeiro, sem enrolação, fatos técnicos intactos.",
+                      "descricao":  "Define um estilo de resposta terso inspirado em fala de caverna, mantendo todo o conteúdo técnico e cortando apenas cerimônia. Persiste durante a sessão até o usuário pedir \u0027normal mode\u0027 ou \u0027stop caveman\u0027. Também cobre status do modo e regras de clareza para avisos de segurança e ações irreversíveis.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "estilo de resposta",
+                                   "economia de tokens",
+                                   "concisão",
+                                   "comunicação",
+                                   "português"
+                               ],
+                      "quando_usar":  "Use quando quiser respostas curtas e diretas, estilo caveman, com fatos técnicos preservados.",
+                      "origem":  "Caveman",
+                      "upstream_url":  "https://github.com/JuliusBrussee/caveman",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "README.md",
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  89
+                  },
+                  {
+                      "slug":  "click-path-audit",
+                      "nome":  "Click Path Audit",
+                      "nome_original":  "click-path-audit",
+                      "descricao_curta":  "Audita cada botão até o estado final para achar ações de UI que se anulam.",
+                      "descricao":  "Percorre cada ponto interativo e rastreia, em ordem, todas as chamadas de estado disparadas pelo handler. Procura padrões como desfazer sequencial, corrida assíncrona, closure obsoleta, transição ausente, caminho morto e interferência de useEffect. Entrega relatório com severidade, trace esperado versus real e correção sugerida.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "frontend",
+                                   "debugging",
+                                   "estado compartilhado",
+                                   "react",
+                                   "auditoria"
+                               ],
+                      "quando_usar":  "Use quando botões parecem não fazer nada, após refatorar stores compartilhados ou quando o debugging comum não acha o defeito.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  245
+                  },
+                  {
+                      "slug":  "codebase-design",
+                      "nome":  "Codebase Design",
+                      "nome_original":  "codebase-design",
+                      "descricao_curta":  "Vocabulário para projetar módulos profundos com interface pequena e seam limpo.",
+                      "descricao":  "Estabelece a linguagem compartilhada de módulo, interface, profundidade, seam, adapter, leverage e locality. Defende módulos profundos: muita capacidade atrás de uma interface pequena, testável pelo mesmo seam que o chamador usa. Inclui guias complementares para aprofundar clusters e desenhar interfaces alternativas em paralelo.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "arquitetura",
+                                   "módulos profundos",
+                                   "design de interface",
+                                   "testabilidade",
+                                   "seams"
+                               ],
+                      "quando_usar":  "Use ao desenhar ou revisar a interface de um módulo, escolher onde fica o seam ou melhorar testabilidade e navegabilidade do código.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "DEEPENING.md",
+                                       "DESIGN-IT-TWICE.md",
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  114
+                  },
+                  {
+                      "slug":  "codebase-onboarding",
+                      "nome":  "Codebase Onboarding",
+                      "nome_original":  "codebase-onboarding",
+                      "descricao_curta":  "Analisa codebase desconhecida e gera guia de onboarding mais CLAUDE.md inicial.",
+                      "descricao":  "Executa quatro fases: reconhecimento de manifesto, framework, entradas e testes; mapeamento de arquitetura; detecção de convenções; e geração de artefatos. Produz um guia de onboarding enxuto e um CLAUDE.md inicial ou melhorado. Foi feito para primeira visita a um repositório ou para configurar Claude Code num projeto existente.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "onboarding",
+                                   "codebase",
+                                   "claude-md",
+                                   "arquitetura",
+                                   "convenções"
+                               ],
+                      "quando_usar":  "Use ao entrar num repositório novo, pedir para entender a codebase ou gerar/atualizar um CLAUDE.md.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  234
+                  }
+              ]
+}

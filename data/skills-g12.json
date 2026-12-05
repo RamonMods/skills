@@ -1,0 +1,105 @@
+﻿{
+    "grupo":  "G12",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "domain-modeling",
+                      "nome":  "Modelagem de Domínio",
+                      "nome_original":  "domain-modeling",
+                      "descricao_curta":  "Constrói e afina o modelo de domínio com glossário e ADRs.",
+                      "descricao":  "Disciplina ativa para construir e afinar o modelo de domínio de um projeto. Desafia termos vagos, testa cenários de borda e registra o que cristaliza em GLOSSARY.md e docs/adr/. Mantém o glossário livre de detalhes de implementação e só propõe ADR quando a decisão é difícil de reverter, surpreendente e fruto de um trade-off real.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "dominio",
+                                   "glossario",
+                                   "adr",
+                                   "arquitetura",
+                                   "documentacao"
+                               ],
+                      "quando_usar":  "Ao discutir terminologia do código, escrever ou editar GLOSSARY.md ou registrar um ADR.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "GLOSSARY-FORMAT.md",
+                                       "ADR-FORMAT.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  74
+                  },
+                  {
+                      "slug":  "e2e-testing",
+                      "nome":  "Testes E2E com Playwright",
+                      "nome_original":  "e2e-testing",
+                      "descricao_curta":  "Padrões Playwright para E2E: page objects, CI e testes instáveis.",
+                      "descricao":  "Padrões abrangentes de Playwright para suítes E2E estáveis, rápidas e de baixa manutenção. Cobre Page Object Model, configuração multi-browser, quarentena de testes instáveis, gestão de artefatos (screenshots, traces e vídeo) e integração com CI/CD via GitHub Actions. Inclui exemplos para carteiras Web3 e fluxos financeiros críticos.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "e2e",
+                                   "playwright",
+                                   "testes",
+                                   "ci-cd",
+                                   "page-object-model"
+                               ],
+                      "quando_usar":  "Ao escrever testes Playwright, estruturar page objects ou corrigir execuções E2E instáveis no CI.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  327
+                  },
+                  {
+                      "slug":  "error-handling",
+                      "nome":  "Tratamento de Erros",
+                      "nome_original":  "error-handling",
+                      "descricao_curta":  "Padrões de erro robustos em TypeScript, Python e Go, com retries.",
+                      "descricao":  "Padrões consistentes de tratamento de erros para aplicações em produção em TypeScript, Python e Go. Cobre hierarquias de erro tipadas, Result pattern, error boundaries no React, retries com backoff exponencial e mensagens amigáveis ao usuário. Termina com um checklist de revisão para evitar erros engolidos e vazamento de detalhes internos.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "tratamento-de-erros",
+                                   "retry",
+                                   "typescript",
+                                   "python",
+                                   "go"
+                               ],
+                      "quando_usar":  "Ao projetar tipos de erro, retries, circuit breakers ou mensagens de falha para o usuário.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  377
+                  },
+                  {
+                      "slug":  "eval-harness",
+                      "nome":  "Harness de Avaliação",
+                      "nome_original":  "eval-harness",
+                      "descricao_curta":  "Framework de eval-driven development para tarefas de agentes de IA.",
+                      "descricao":  "Framework de avaliação formal para sessões de codificação com IA, aplicando eval-driven development. Define evals de capacidade e regressão antes de codar, com graders de código, regra, modelo ou humano, e acompanha as métricas pass@k e pass^k. Inclui utilitários locais de capsule, replay e receipt com validação de integridade.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "evals",
+                                   "agentes",
+                                   "llm",
+                                   "pass-at-k",
+                                   "regressao"
+                               ],
+                      "quando_usar":  "Ao definir critérios de sucesso para tarefas de agente, medir confiabilidade ou criar suítes de regressão para prompts.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  305
+                  }
+              ]
+}

@@ -1,0 +1,38 @@
+﻿{
+    "grupo":  "M1",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "rea",
+                      "nome":  "REA — Reverse Engineer Anything",
+                      "tipo":  "local",
+                      "descricao_curta":  "Servidor MCP de engenharia reversa de binários, apps e sites com evidência.",
+                      "descricao":  "Expõe ao agente ferramentas para inspecionar binários nativos, apps JavaScript/Electron, assemblies .NET, APKs Android e WebAssembly sem código-fonte. Usa motores como Ghidra, Hopper, IDA, Kuna e JADX para abrir o artefato, decompilar e devolver a evidência de cada conclusão. A análise roda na máquina local e serve para entender uma funcionalidade e reconstruí-la em outro projeto.",
+                      "categoria":  "seguranca",
+                      "tags":  [
+                                   "engenharia reversa",
+                                   "binário",
+                                   "apk",
+                                   "electron",
+                                   "ghidra",
+                                   "mcp"
+                               ],
+                      "quando_usar":  "Use quando precisar entender um artefato fechado (exe, dll, apk, app Electron) e não houver código-fonte para ler.",
+                      "comando":  "C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node_modules\\rea-agents\\scripts\\rea.mjs mcp",
+                      "variaveis_ambiente":  [
+                                                 "JAVA_HOME",
+                                                 "GHIDRA_INSTALL_DIR",
+                                                 "REA_ADB_PATH",
+                                                 "REA_APKTOOL_COMMAND",
+                                                 "REA_JADX_MCP_JAR",
+                                                 "REA_WABT_BIN_DIRECTORY"
+                                             ],
+                      "upstream_url":  "https://github.com/morluto/rea",
+                      "status":  "quebrado",
+                      "evidencia":  "Em 2026-12-05, Test-Path retornou False para o node.exe e para o rea.mjs do comando, e também para os 6 caminhos das variáveis de ambiente (JDK, Ghidra, adb, apktool, jadx, wabt). C:\\Users\\ramon\\Downloads contém apenas skills-repo. Get-Command node não encontra Node.js no PATH. O pacote rea-agents existe no npm (versão 7.0.0), mas nada dele está instalado nesta máquina.",
+                      "requisitos":  "Node.js ^22.23.4 || ^24.22.1 || \u003e=26.12.1; Ghidra, Hopper, IDA ou Kuna para binários nativos (Ghidra exige JDK); JADX para APK Android; adb, apktool e wabt eram exigidos pela configuração antiga",
+                      "linhas_config":  16,
+                      "origem":  "desconhecido"
+                  }
+              ]
+}

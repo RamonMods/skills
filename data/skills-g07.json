@@ -1,0 +1,104 @@
+﻿{
+    "grupo":  "G07",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "codehealth-mcp",
+                      "nome":  "Code Health MCP (CodeScene)",
+                      "nome_original":  "codehealth-mcp",
+                      "descricao_curta":  "Análise estrutural de saúde do código via MCP do CodeScene, antes e depois de editar.",
+                      "descricao":  "Integra o servidor MCP do CodeScene para medir Code Health estrutural de arquivos e mudanças. Define um ciclo de revisão antes da edição, checagem de delta após cada alteração e gates antes de commit e PR. Complementa lint e testes com sinal de manutenibilidade em escala de 1 a 10.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "qualidade-de-codigo",
+                                   "codescene",
+                                   "mcp",
+                                   "refatoracao",
+                                   "manutenibilidade"
+                               ],
+                      "quando_usar":  "Use ao revisar qualidade, refatorar hotspot ou garantir que mudanças de IA não degradaram a manutenibilidade antes de commit ou PR.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  true,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  167
+                  },
+                  {
+                      "slug":  "code-review",
+                      "nome":  "Code Review em dois eixos",
+                      "nome_original":  "code-review",
+                      "descricao_curta":  "Revisão de diff em dois eixos: padrões do repositório e aderência à spec original.",
+                      "descricao":  "Revisa o diff desde um ponto fixo com dois subagentes paralelos: um valida os padrões documentados do repositório e smells de Fowler; outro confere a aderência à issue ou spec. Agrega os relatórios lado a lado, sem mesclar ou reranquear achados, porque um eixo pode passar enquanto o outro falha.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "revisao-de-codigo",
+                                   "diff",
+                                   "padroes",
+                                   "spec",
+                                   "subagentes"
+                               ],
+                      "quando_usar":  "Use para revisar branch, PR ou trabalho em andamento desde um commit, tag ou merge-base informado.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  89
+                  },
+                  {
+                      "slug":  "code-tour",
+                      "nome":  "Code Tour",
+                      "nome_original":  "code-tour",
+                      "descricao_curta":  "Cria arquivos .tour do CodeTour com passos ancorados em arquivos e linhas reais.",
+                      "descricao":  "Gera tours no formato CodeTour para onboarding, arquitetura, revisão de PR, RCA e segurança, escolhendo persona e profundidade conforme o pedido. Exige verificar cada caminho e linha antes de escrever e cuida do campo ref para não quebrar passos em arquivos novos. Produz apenas JSON .tour em .tours/, sem alterar código-fonte.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "code-tour",
+                                   "onboarding",
+                                   "arquitetura",
+                                   "documentacao",
+                                   "walkthrough"
+                               ],
+                      "quando_usar":  "Use quando o pedido for tour de código, walkthrough de onboarding, tour de PR ou explicação guiada de um subsistema.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  254
+                  },
+                  {
+                      "slug":  "coding-standards",
+                      "nome":  "Coding Standards",
+                      "nome_original":  "coding-standards",
+                      "descricao_curta":  "Convenções base de código: nomes, imutabilidade, legibilidade e detecção de code smells.",
+                      "descricao":  "Funciona como piso compartilhado de convenções entre projetos, cobrindo nomes descritivos, imutabilidade, KISS, DRY, YAGNI, tratamento de erros e code smells. Traz exemplos de TypeScript, React, API REST, organização de arquivos, testes e performance. Aponta skills específicas de frontend e backend para padrões de framework.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "padroes-de-codigo",
+                                   "nomes",
+                                   "imutabilidade",
+                                   "code-smells",
+                                   "typescript",
+                                   "revisao"
+                               ],
+                      "quando_usar":  "Use ao revisar qualidade e nomenclatura sem skill de framework específica, iniciar projeto ou padronizar convenções.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  551
+                  }
+              ]
+}

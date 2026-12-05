@@ -1,0 +1,41 @@
+﻿{
+    "grupo":  "M2",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "github",
+                      "nome":  "GitHub (MCP remoto)",
+                      "tipo":  "remote",
+                      "descricao_curta":  "MCP remoto oficial do GitHub para repositórios, issues, PRs, código e revisões.",
+                      "descricao":  "Servidor MCP remoto mantido pelo GitHub que expõe repositórios, arquivos, commits, branches, issues, pull requests e releases. Permite buscar código, criar e atualizar arquivos, abrir PRs, comentar e acionar varredura de segredos. Autentica com token pessoal definido no config local.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "github",
+                                   "pull request",
+                                   "código",
+                                   "issues",
+                                   "repositório",
+                                   "revisão"
+                               ],
+                      "quando_usar":  "Use para consultar repositórios, buscar código, gerenciar issues e PRs, revisar mudanças e automatizar operações no GitHub.",
+                      "url":  "https://api.githubcopilot.com/mcp/",
+                      "ferramentas_principais":  [
+                                                     "search_repositories",
+                                                     "search_code",
+                                                     "get_file_contents",
+                                                     "create_or_update_file",
+                                                     "create_pull_request",
+                                                     "pull_request_read",
+                                                     "list_issues",
+                                                     "add_issue_comment"
+                                                 ],
+                      "auth":  "token",
+                      "status":  "funcional",
+                      "status_evidencia":  "Chamada real tools.github.get_me na sessão retornou login, id e profile_url sem erro; 46 tools expostas no namespace github.",
+                      "observacao":  "token presente no config — não versionar",
+                      "upstream_url":  "https://github.com/github/github-mcp-server",
+                      "linhas_config":  "21-28",
+                      "origem":  "desconhecido"
+                  }
+              ]
+}

@@ -1,0 +1,102 @@
+﻿{
+    "grupo":  "G03",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "agent-sort",
+                      "nome":  "Triagem de skills por repositório",
+                      "nome_original":  "agent-sort",
+                      "descricao_curta":  "Monta plano de instalação ECC por repo, separando itens DAILY de LIBRARY com evidência.",
+                      "descricao":  "Classifica agentes, skills, comandos, regras e hooks do ECC em DAILY ou LIBRARY usando evidência do repositório, como extensões, lockfiles e configs de CI. Gera inventário, plano de instalação, relatório de verificação e, opcionalmente, um router de biblioteca. Rejeita decisões baseadas em preferência genérica.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "ecc",
+                                   "curadoria",
+                                   "skills",
+                                   "instalacao",
+                                   "contexto"
+                               ],
+                      "quando_usar":  "Use quando um repo precisar de um subconjunto do ECC em vez da instalação completa.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  216
+                  },
+                  {
+                      "slug":  "ai-regression-testing",
+                      "nome":  "Testes de regressão para código de IA",
+                      "nome_original":  "ai-regression-testing",
+                      "descricao_curta":  "Testes de regressão para código escrito por IA, com foco em sandbox e paridade de rotas.",
+                      "descricao":  "Foca testes em bugs que já aconteceram, especialmente paridade entre caminho sandbox e produção em rotas de API. Usa Vitest sem banco, contrato de campos obrigatórios e testes de rollback para estado otimista. Parte do princípio de que o mesmo modelo que escreve também revisa e carrega os mesmos pontos cegos.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "regressao",
+                                   "testes",
+                                   "vitest",
+                                   "sandbox",
+                                   "ia"
+                               ],
+                      "quando_usar":  "Use quando um agente de IA alterou rotas de API ou corrigiu um bug e é preciso impedir a reintrodução.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  386
+                  },
+                  {
+                      "slug":  "android-clean-architecture",
+                      "nome":  "Clean Architecture para Android",
+                      "nome_original":  "android-clean-architecture",
+                      "descricao_curta":  "Padrões de Clean Architecture para Android e KMP: módulos, UseCases e repositórios.",
+                      "descricao":  "Define layout de módulos, regras de dependência e camadas domain, data e presentation para Android e Kotlin Multiplatform. Cobre UseCases, interfaces de repositório, mappers, Room, SQLDelight, Ktor, Koin/Hilt e error handling com Result ou sealed type. Lista anti-padrões que quebram a separação entre camadas.",
+                      "categoria":  "mobile",
+                      "tags":  [
+                                   "android",
+                                   "kotlin",
+                                   "kmp",
+                                   "arquitetura",
+                                   "modulos"
+                               ],
+                      "quando_usar":  "Use ao estruturar módulos, camadas ou fluxo de dados em projeto Android ou KMP.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  340
+                  },
+                  {
+                      "slug":  "api-and-interface-design",
+                      "nome":  "Design de API e interfaces",
+                      "nome_original":  "api-and-interface-design",
+                      "descricao_curta":  "Guia para projetar APIs e interfaces estáveis, com contratos, erros e idempotência.",
+                      "descricao":  "Estabelece contratos antes da implementação, com semântica de erro única, validação nas bordas e evolução aditiva. Cobre design REST, paginação, PATCH, unions discriminadas, branded types e idempotência com chave atômica e payload guardado. Inclui lei de Hyrum, regra de uma versão e checklist de verificação.",
+                      "categoria":  "backend",
+                      "tags":  [
+                                   "api",
+                                   "rest",
+                                   "contratos",
+                                   "idempotencia",
+                                   "typescript"
+                               ],
+                      "quando_usar":  "Use ao criar endpoints REST ou GraphQL, definir contratos entre módulos ou mudar interfaces públicas.",
+                      "origem":  "Addy Osmani",
+                      "upstream_url":  "https://github.com/addyosmani/agent-skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  369
+                  }
+              ]
+}

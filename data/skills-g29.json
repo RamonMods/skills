@@ -1,0 +1,105 @@
+﻿{
+    "grupo":  "G29",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "team-agent-orchestration",
+                      "nome":  "Orquestração de Equipe de Agentes",
+                      "nome_original":  "team-agent-orchestration",
+                      "descricao_curta":  "Coordena squads de agentes com itens de trabalho, Kanban, isolamento de branch e gates de merge.",
+                      "descricao":  "Define um modelo de operação em que cada agente é um colega com dono, escopo, estado e evidência. Usa quadro Kanban de agentes, isolamento por branch/worktree e gates objetivos de merge para transformar fan-out em produto integrável. Também cobre painel de controle, modos de workflow dinâmico e modos de falha comuns da orquestração multiagente.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "orquestração",
+                                   "subagentes",
+                                   "kanban",
+                                   "branches",
+                                   "merge"
+                               ],
+                      "quando_usar":  "Use ao coordenar vários agentes em paralelo, branches ou worktrees e precisar de donos, estados e critérios de merge.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  111
+                  },
+                  {
+                      "slug":  "to-questionnaire",
+                      "nome":  "Gerar Questionário",
+                      "nome_original":  "to-questionnaire",
+                      "descricao_curta":  "Transforma uma decisão que você não consegue responder sozinho em questionário para outra pessoa preencher.",
+                      "descricao":  "Entrevista o usuário apenas sobre o envio: destinatário, relação e o que precisa voltar. Depois escreve um questionário em Markdown com contexto, perguntas ordenadas por importância e espaço para resposta. Serve para destravar decisões cujo conhecimento está com outra pessoa, de forma assíncrona ou em reunião.",
+                      "categoria":  "produto",
+                      "tags":  [
+                                   "questionário",
+                                   "discovery",
+                                   "assíncrono",
+                                   "decisão",
+                                   "comunicação"
+                               ],
+                      "quando_usar":  "Use quando faltar informação que só outra pessoa tem e for preciso montar um documento estruturado de perguntas.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  54
+                  },
+                  {
+                      "slug":  "to-spec",
+                      "nome":  "Gerar Especificação",
+                      "nome_original":  "to-spec",
+                      "descricao_curta":  "Converte a conversa atual em spec publicada no issue tracker, sem entrevista.",
+                      "descricao":  "Sintetiza o contexto já discutido e o entendimento do código em uma especificação estruturada. Antes de escrever, explora o repositório e propõe as costuras de teste no ponto mais alto possível. Publica o documento no tracker configurado com a etiqueta ready-for-agent.",
+                      "categoria":  "produto",
+                      "tags":  [
+                                   "especificação",
+                                   "spec",
+                                   "issue-tracker",
+                                   "testes",
+                                   "planejamento"
+                               ],
+                      "quando_usar":  "Use quando a conversa já produziu contexto suficiente e falta formalizar a spec para o time ou para agentes.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  75
+                  },
+                  {
+                      "slug":  "to-tickets",
+                      "nome":  "Gerar Tickets",
+                      "nome_original":  "to-tickets",
+                      "descricao_curta":  "Quebra plano ou spec em tickets verticais com dependências explícitas no tracker.",
+                      "descricao":  "Divide plano, spec ou conversa em tickets tracer-bullet: fatias verticais completas, cada uma demonstrável e com suas arestas de bloqueio. Trata refatorações amplas como expand-contract. Valida a granularidade com o usuário e publica os tickets em arquivos locais ou no issue tracker configurado.",
+                      "categoria":  "produto",
+                      "tags":  [
+                                   "tickets",
+                                   "planejamento",
+                                   "tracer-bullet",
+                                   "dependências",
+                                   "issue-tracker"
+                               ],
+                      "quando_usar":  "Use ao transformar spec ou plano em tarefas executáveis e ordenadas por dependência para agentes.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  105
+                  }
+              ]
+}

@@ -1,0 +1,60 @@
+﻿{
+    "grupo":  "P1",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "claude-mem",
+                      "nome":  "claude-mem",
+                      "descricao_curta":  "Memória persistente entre sessões do OpenCode, com captura de observações e busca.",
+                      "descricao":  "Captura prompts, chamadas de ferramenta e resumos de cada sessão e grava tudo em um banco SQLite local por meio de um worker HTTP. Injeta memórias relevantes no system prompt e expõe ferramentas de busca, timeline e leitura de observações. Funciona como plugin nativo do OpenCode e também como servidor MCP separado.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "memória",
+                                   "contexto",
+                                   "sessões",
+                                   "observações",
+                                   "busca semântica"
+                               ],
+                      "quando_usar":  "Quando quiser que o agente lembre decisões, comandos e aprendizados de sessões anteriores no mesmo projeto.",
+                      "hooks":  [
+                                    "moderno: tool.hook(\"execute.before\") — valida argumentos das tools claude_mem",
+                                    "moderno: tool.hook(\"execute.after\") — captura tool calls e resultados",
+                                    "moderno: session.hook(\"prompt\") — captura o prompt do usuário",
+                                    "moderno: session.hook(\"context\") — injeta memória e contexto semântico no system prompt",
+                                    "moderno: session.hook(\"compaction\") — limpa o contexto de memória e gera resumo",
+                                    "moderno: tool.transform — registra claude_mem_search, claude_mem_timeline e claude_mem_get_observations",
+                                    "moderno: event.subscribe — assina eventos de sessão",
+                                    "legado: tool.execute.after",
+                                    "legado: chat.message",
+                                    "legado: experimental.session.compacting",
+                                    "legado: experimental.chat.system.transform",
+                                    "legado: event",
+                                    "legado: tool (registro das 3 ferramentas de memória)"
+                                ],
+                      "eventos":  [
+                                      "session.idle",
+                                      "session.deleted",
+                                      "session.text.ended",
+                                      "session.execution.succeeded",
+                                      "session.compaction.ended"
+                                  ],
+                      "envia_dados_externos":  true,
+                      "envia_dados_externos_evidencia":  "O plugin em si só faz HTTP para o worker local (127.0.0.1:37728): POST /api/sessions/init, /api/sessions/observations e /api/sessions/summarize com prompt, tool_input, tool_response e cwd; GET /api/context/inject e /api/context/semantic. O worker gera observações com o Claude CLI por padrão (log: \"Claude generator\"), então o conteúdo da sessão chega à Anthropic quando o CLI está configurado. Há suporte a cloud sync (sync.cmem.ai, hub em workers.dev, supabase.co) e a provedores OpenRouter/Gemini/OpenAI-compat, mas CLAUDE_MEM_CLOUD_SYNC_TOKEN está vazio e settings.json não ativa sync; nenhuma fetch do plugin aponta para host externo.",
+                      "depende_de":  [
+                                         "Worker claude-mem local em HTTP 127.0.0.1:37728 (PID 11064; autostart via supervisor do pacote)",
+                                         "Node.js para rodar o bundle ESM",
+                                         "Claude CLI (claude) no PATH para gerar observações — ausente nesta máquina",
+                                         "SQLite em ~/.claude-mem/claude-mem.db",
+                                         "Chroma local para busca vetorial (CLAUDE_MEM_CHROMA_ENABLED=true; pasta ~/.claude-mem/chroma)",
+                                         "MCP server claude-mem separado no opencode.json (21 tools; opcional para o plugin)"
+                                     ],
+                      "versao_embutida":  "17.2.2 (bundle minificado sem string de versão; versão do pacote instalado que o gerou)",
+                      "upstream_url":  "https://github.com/thedotmack/claude-mem",
+                      "status":  "incerto",
+                      "evidencia":  "Em 2026-12-05 o OpenCode carrega o plugin sem erro (log \"loading plugin\" id=...claude-mem.js às 16:53:10) e o MCP claude-mem conecta com 21 tools. O worker está vivo (worker.pid pid=11064, porta 37728; heartbeat beatAtMs=1796489897692) e o banco tem 2,9 MB. Porém o log do claude-mem repete \"Skipping Claude generator start until setup is repaired ... Claude executable not found\" e \"Skipped expired live observer inputs\" (1.6 mil+), então nenhuma observação nova é gerada; o MCP caiu com \"process exited with code 255\" às 16:09:02. Captura e injeção de memória antiga funcionam; geração de memória está parada por dependência ausente.",
+                      "tamanho_bytes":  527162,
+                      "linhas":  148,
+                      "origem":  "thedotmack"
+                  }
+              ]
+}

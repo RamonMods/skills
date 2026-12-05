@@ -1,0 +1,89 @@
+﻿{
+    "grupo":  "A2",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "database-reviewer",
+                      "nome":  "Revisor de Banco de Dados",
+                      "descricao_curta":  "Especialista PostgreSQL para otimizar queries, desenhar schemas, aplicar RLS e revisar migrações.",
+                      "descricao":  "Revisa SQL, migrações e schemas PostgreSQL com foco em performance, integridade e segurança. Cobre índices, tipos de dados, RLS, pooling, concorrência e análise com EXPLAIN ANALYZE. Incorpora boas práticas do Supabase e só diagnostica, pois edição é negada no frontmatter.",
+                      "categoria":  "dados",
+                      "tags":  [
+                                   "postgresql",
+                                   "sql",
+                                   "índices",
+                                   "rls",
+                                   "migrações",
+                                   "performance"
+                               ],
+                      "quando_usar":  "Use ao escrever SQL, criar migrações, desenhar schemas ou investigar lentidão no banco.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  102
+                  },
+                  {
+                      "slug":  "doc-updater",
+                      "nome":  "Atualizador de Documentação",
+                      "descricao_curta":  "Gera codemaps e mantém READMEs e guias sincronizados com o código real.",
+                      "descricao":  "Analisa a estrutura do repositório, módulos, imports e pontos de entrada para gerar codemaps em docs/CODEMAPS. Atualiza READMEs, guias e documentação de API a partir do código-fonte. Valida caminhos, links e exemplos para evitar documentação desatualizada.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "documentação",
+                                   "codemap",
+                                   "readme",
+                                   "arquitetura",
+                                   "ast"
+                               ],
+                      "quando_usar":  "Use ao criar ou atualizar codemaps, READMEs e guias após mudanças de arquitetura ou API.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  114
+                  },
+                  {
+                      "slug":  "e2e-runner",
+                      "nome":  "Executor de Testes E2E",
+                      "descricao_curta":  "Cria, mantém e executa testes ponta a ponta com Agent Browser e fallback em Playwright.",
+                      "descricao":  "Cobre jornadas críticas como autenticação, pagamentos e CRUD, com Page Object Model e seletores semânticos. Gerencia testes instáveis por quarentena e captura screenshots, vídeos e traces. Integra a suíte ao CI com relatórios HTML e JUnit XML.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "e2e",
+                                   "playwright",
+                                   "agent-browser",
+                                   "testes",
+                                   "ci",
+                                   "flaky"
+                               ],
+                      "quando_usar":  "Use ao criar, manter ou executar testes E2E de fluxos críticos e ao tratar testes instáveis.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  114
+                  },
+                  {
+                      "slug":  "kotlin-build-resolver",
+                      "nome":  "Resolvedor de Build Kotlin",
+                      "descricao_curta":  "Diagnostica e corrige erros de compilação Kotlin, configuração Gradle e conflitos de dependência.",
+                      "descricao":  "Resolve erros do compilador Kotlin, falhas de configuração Gradle e conflitos de versão com mudanças mínimas. Cobre também violações de detekt e ktlint e verifica cada correção com ./gradlew build e test. Interrompe após três tentativas sem sucesso para não acumular dano.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "kotlin",
+                                   "gradle",
+                                   "build",
+                                   "compilação",
+                                   "dependências",
+                                   "detekt"
+                               ],
+                      "quando_usar":  "Use quando o build Kotlin ou Gradle falhar por erro de compilação, dependência ou configuração.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  125
+                  }
+              ]
+}

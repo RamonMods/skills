@@ -1,0 +1,104 @@
+﻿{
+    "grupo":  "G13",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "explicar-em-catalogo",
+                      "nome":  "Explicar em Catálogo",
+                      "nome_original":  "explicar-em-catalogo",
+                      "descricao_curta":  "Resposta direta na primeira linha e ficha técnica em tabela para explicar e comparar itens.",
+                      "descricao":  "Define um formato de resposta em catálogo: a primeira linha entrega a resposta, cada item ganha uma ficha técnica de duas colunas e os números substituem adjetivos. Destaca a pegadinha de cada serviço, mostra o que não se aplica ao caso e fecha com veredito de qual compensa. Inclui limites de tamanho por situação e lista de erros que quebram o formato.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "explicacao",
+                                   "catalogo",
+                                   "comparacao",
+                                   "precos",
+                                   "comunicacao"
+                               ],
+                      "quando_usar":  "Quando for explicar algo, comparar serviços, ferramentas ou preços, ou quando o texto precisar ser resumido e estruturado.",
+                      "origem":  "local",
+                      "upstream_url":  "https://github.com/RamonMods/skills/tree/main/skills-local/explicar-em-catalogo",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "references/exemplo.md"
+                                   ],
+                      "linhas":  106
+                  },
+                  {
+                      "slug":  "find-skills",
+                      "nome":  "Encontrar Skills",
+                      "nome_original":  "find-skills",
+                      "descricao_curta":  "Descobre e instala skills do ecossistema aberto via CLI npx skills e o catálogo skills.sh.",
+                      "descricao":  "Ensina a identificar a necessidade do usuário, consultar o leaderboard do skills.sh e buscar skills com npx skills find. Orienta a verificar qualidade por instalações, reputação da fonte e estrelas no GitHub antes de recomendar. Mostra como apresentar opções com comando de instalação e como instalar globalmente.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "skills",
+                                   "descoberta",
+                                   "instalacao",
+                                   "cli",
+                                   "ecossistema"
+                               ],
+                      "quando_usar":  "Quando o usuário procura uma skill para uma tarefa ou quer estender as capacidades do agente.",
+                      "origem":  "Vercel Labs",
+                      "upstream_url":  "https://github.com/vercel-labs/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  141
+                  },
+                  {
+                      "slug":  "finishing-a-development-branch",
+                      "nome":  "Finalizar Branch de Desenvolvimento",
+                      "nome_original":  "finishing-a-development-branch",
+                      "descricao_curta":  "Verifica testes e conduz a decisão de integrar o trabalho ao fim de uma branch.",
+                      "descricao":  "Roda a suíte de testes, detecta se o ambiente é repositório normal ou worktree e confirma a branch base antes de integrar. Apresenta menu fixo de opções: merge local, push com pull request ou manter a branch como está. Trata limpeza de worktrees com confirmação explícita para descarte e lista racionalizações comuns que levam a erros.",
+                      "categoria":  "devops",
+                      "tags":  [
+                                   "git",
+                                   "branch",
+                                   "merge",
+                                   "pull-request",
+                                   "worktree"
+                               ],
+                      "quando_usar":  "Quando a implementação terminou, os testes passam e é preciso decidir como integrar o trabalho.",
+                      "origem":  "Superpowers",
+                      "upstream_url":  "https://github.com/obra/superpowers",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  225
+                  },
+                  {
+                      "slug":  "frontend-a11y",
+                      "nome":  "Acessibilidade Frontend",
+                      "nome_original":  "frontend-a11y",
+                      "descricao_curta":  "Padrões de acessibilidade para React e Next.js: formulários, ARIA, teclado e foco.",
+                      "descricao":  "Cobre rotulagem de formulários, mensagens de erro acessíveis, HTML semântico e uso correto de atributos ARIA. Mostra navegação por teclado em dropdowns, gerenciamento de foco em modais, imagens e ícones com rótulos, e respeito a prefers-reduced-motion. Fecha com checklist de revisão e anti-padrões que quebram a experiência com leitor de tela.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "acessibilidade",
+                                   "react",
+                                   "nextjs",
+                                   "aria",
+                                   "teclado",
+                                   "leitor-de-tela"
+                               ],
+                      "quando_usar":  "Ao construir ou revisar formulários, modais, dropdowns, tooltips e navegação por teclado em React ou Next.js.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  443
+                  }
+              ]
+}

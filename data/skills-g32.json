@@ -1,0 +1,108 @@
+﻿{
+    "grupo":  "G32",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "vite-patterns",
+                      "nome":  "Vite Patterns",
+                      "nome_original":  "vite-patterns",
+                      "descricao_curta":  "Padrões de config, plugins, HMR e build para projetos Vite.",
+                      "descricao":  "Referência de configuração do Vite 8+: plugins, variáveis de ambiente, proxy de dev server, HMR, SSR, library mode e pré-bundling de dependências. Cobre otimização de build, segurança de variáveis VITE_ e armadilhas comuns como chunks obsoletos e type-check ausente no build. Inclui tabelas de referência rápida e anti-padrões.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "vite",
+                                   "build",
+                                   "plugins",
+                                   "hmr",
+                                   "frontend"
+                               ],
+                      "quando_usar":  "Ao configurar ou depurar vite.config.ts, proxy, env vars, library mode ou performance do dev server.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  450
+                  },
+                  {
+                      "slug":  "wait-what",
+                      "nome":  "Wait What",
+                      "nome_original":  "wait-what",
+                      "descricao_curta":  "Reexplica a última mensagem com contexto e inglês técnico simplificado.",
+                      "descricao":  "Skill de correção de comunicação: quando a última resposta não fez sentido, o agente re-apresenta a ideia com mais contexto. Usa ASD-STE100 Simplified Technical English e o vocabulário ubíquo do GLOSSARY.md do repositório, seguindo GLOSSARY-MAP.md quando há mais de um glossário.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "comunicação",
+                                   "clareza",
+                                   "glossário",
+                                   "reexplicação"
+                               ],
+                      "quando_usar":  "Quando você não entendeu a última resposta do agente e quer que ele reapresente com contexto e linguagem simples.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  7
+                  },
+                  {
+                      "slug":  "wayfinder",
+                      "nome":  "Wayfinder",
+                      "nome_original":  "wayfinder",
+                      "descricao_curta":  "Mapeia trabalho grande em tickets de decisão no issue tracker e resolve um por vez.",
+                      "descricao":  "Planeja esforços maiores do que uma sessão de agente consegue segurar, criando um mapa compartilhado de tickets de decisão no issue tracker do repositório. Cada ticket resolve uma decisão (pesquisa, protótipo, grilling ou tarefa) e o mapa termina quando o caminho até o destino fica claro. O corpo do mapa separa destino, decisões tomadas, fog of war e fora de escopo.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "planejamento",
+                                   "issue-tracker",
+                                   "decisões",
+                                   "tickets",
+                                   "workflow"
+                               ],
+                      "quando_usar":  "Quando uma ideia ou esforço é grande demais para uma sessão e o caminho até o destino ainda está nebuloso.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  128
+                  },
+                  {
+                      "slug":  "webapp-testing",
+                      "nome":  "Web App Testing",
+                      "nome_original":  "webapp-testing",
+                      "descricao_curta":  "Testa web apps locais com Playwright, screenshots, logs e gestão de servidor.",
+                      "descricao":  "Kit para interagir e testar aplicações web locais com scripts Python de Playwright. Inclui o helper with_server.py para subir e derrubar servidores, árvore de decisão para HTML estático ou app dinâmico, padrão de reconhecimento antes da ação, captura de screenshots e logs do console.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "playwright",
+                                   "testes",
+                                   "web",
+                                   "screenshots",
+                                   "automação"
+                               ],
+                      "quando_usar":  "Ao verificar funcionalidades, depurar comportamento de UI ou automatizar um web app local com Playwright.",
+                      "origem":  "Anthropic",
+                      "upstream_url":  "https://github.com/anthropics/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "LICENSE.txt",
+                                       "scripts/with_server.py",
+                                       "examples/console_logging.py",
+                                       "examples/element_discovery.py",
+                                       "examples/static_html_automation.py"
+                                   ],
+                      "linhas":  96
+                  }
+              ]
+}

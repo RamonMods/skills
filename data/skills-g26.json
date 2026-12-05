@@ -1,0 +1,107 @@
+﻿{
+    "grupo":  "G26",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "santa-method",
+                      "nome":  "Santa Method",
+                      "nome_original":  "santa-method",
+                      "descricao_curta":  "Verificação adversarial com dois revisores independentes: só publica se ambos passarem.",
+                      "descricao":  "Framework de verificação pós-geração que roda dois revisores independentes com o mesmo rubrica, sem contexto compartilhado. O gate exige PASS dos dois; qualquer falha vira ciclo de correção e nova revisão com agentes frescos, até um teto de iterações e escalada humana. Serve para barrar alucinação, erro factual e violação de compliance antes de publicar ou fazer deploy.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "verificacao",
+                                   "revisao",
+                                   "multi-agente",
+                                   "alucinacao",
+                                   "qualidade",
+                                   "publicacao"
+                               ],
+                      "quando_usar":  "Antes de publicar, fazer deploy ou entregar conteúdo sensível a erro factual, compliance ou alucinação.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  307
+                  },
+                  {
+                      "slug":  "security-review",
+                      "nome":  "Security Review",
+                      "nome_original":  "security-review",
+                      "descricao_curta":  "Checklist de segurança para auth, inputs, secrets, XSS, SQL injection e deploy.",
+                      "descricao":  "Checklist de segurança aplicável a código com autenticação, entrada de usuário, segredos, uploads, pagamentos e endpoints. Cobre secrets management, validação de input, SQL injection, JWT e autorização, XSS, CSRF, rate limiting, exposição de dados, Solana e dependências. Inclui testes automatizados de segurança e checklist pré-deploy.",
+                      "categoria":  "seguranca",
+                      "tags":  [
+                                   "seguranca",
+                                   "owasp",
+                                   "autenticacao",
+                                   "xss",
+                                   "sql-injection",
+                                   "secrets"
+                               ],
+                      "quando_usar":  "Ao criar endpoints, mexer com autenticação, secrets, uploads, pagamentos ou dados sensíveis.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "cloud-infrastructure-security.md"
+                                   ],
+                      "linhas":  511
+                  },
+                  {
+                      "slug":  "security-scan",
+                      "nome":  "Security Scan",
+                      "nome_original":  "security-scan",
+                      "descricao_curta":  "Audita a config do Claude Code com AgentShield e dá nota de A a F.",
+                      "descricao":  "Auditoria da configuração do Claude Code na pasta .claude/ usando o AgentShield. Verifica CLAUDE.md, settings.json, MCP servers, hooks e agentes contra secrets hardcoded, permissões amplas demais, injeção de comando e padrões de prompt injection. Gera relatório terminal, JSON, Markdown ou HTML, com auto-fix seguro e nota de A a F.",
+                      "categoria":  "seguranca",
+                      "tags":  [
+                                   "seguranca",
+                                   "agentshield",
+                                   "auditoria",
+                                   "configuracao",
+                                   "prompt-injection",
+                                   "hooks"
+                               ],
+                      "quando_usar":  "Ao configurar ou alterar .claude/, settings.json, MCP servers, hooks ou definições de agentes.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  166
+                  },
+                  {
+                      "slug":  "seo",
+                      "nome":  "SEO",
+                      "nome_original":  "seo",
+                      "descricao_curta":  "Audita e implementa SEO técnico, on-page, schema e Core Web Vitals.",
+                      "descricao":  "Guia de SEO focado em correção técnica e relevância de conteúdo, sem truque. Cobre crawlability, indexabilidade, canonical e redirects, Core Web Vitals, title e meta description, estrutura de headings, JSON-LD, mapeamento de keywords e links internos. Entrega recomendações específicas por página com formato de auditoria HIGH/MEDIUM/LOW.",
+                      "categoria":  "produto",
+                      "tags":  [
+                                   "seo",
+                                   "core-web-vitals",
+                                   "dados-estruturados",
+                                   "palavras-chave",
+                                   "sitemap",
+                                   "indexacao"
+                               ],
+                      "quando_usar":  "Quando precisar de mais visibilidade no Google, corrigir indexação, schema ou mapear keywords.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  155
+                  }
+              ]
+}

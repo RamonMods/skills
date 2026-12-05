@@ -1,0 +1,413 @@
+/* Catálogo de skills — comportamento em JS puro.
+   Depende de data/catalog.json servido por HTTP. */
+(() => {
+  "use strict";
+
+  const site = document.querySelector("[data-site]");
+  if (!site) return;
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const TIPOS = {
+    skills: "Skills",
+    agents: "Agentes",
+    commands: "Comandos",
+    mcps: "MCPs",
+    plugins: "Plugins"
+  };
+
+  const CATEGORIAS = {
+    frontend: "frontend",
+    backend: "backend",
+    mobile: "mobile",
+    ia: "ia",
+    dados: "dados",
+    devops: "devops",
+    qualidade: "qualidade",
+    produto: "produto",
+    meta: "meta",
+    seguranca: "segurança"
+  };
+
+  const PAGINA = 24;
+  const estado = {
+    itens: [],
+    tipo: "all",
+    categoria: "all",
+    q: "",
+    visiveis: PAGINA
+  };
+
+  /* ---------------- tema ---------------- */
+  const THEMES = ["system", "light", "dark"];
+  const THEME_LABEL = {
+    system: "Tema do sistema",
+    light: "Tema claro",
+    dark: "Tema escuro"
+  };
+
+  function temaAtual() {
+    const q = new URLSearchParams(location.search).get("tema");
+    if (THEMES.includes(q)) return q;
+    const t = localStorage.getItem("opencode-theme");
+    return THEMES.includes(t) ? t : "system";
+  }
+
+  function aplicarTema(t, persistir = true) {
+    site.dataset.theme = t;
+    if (persistir) localStorage.setItem("opencode-theme", t);
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      const escuro = t === "dark" || (t !== "light" && m.media.includes("dark"));
+      m.content = escuro ? "#0c0c0c" : "#fbfbfb";
+    });
+    const toggle = $("[data-component='theme-toggle'] [data-slot='cycle']");
+    if (toggle) {
+      const proximo = THEMES[(THEMES.indexOf(t) + 1) % THEMES.length];
+      toggle.setAttribute("aria-label", `${THEME_LABEL[t]}. Mudar para ${THEME_LABEL[proximo].toLowerCase()}`);
+      $$("[data-slot='icon']", toggle).forEach((el, i) => {
+        if (i === THEMES.indexOf(t)) el.setAttribute("data-current", "");
+        else el.removeAttribute("data-current");
+      });
+    }
+  }
+
+  function ligarTema() {
+    const toggle = $("[data-component='theme-toggle'] [data-slot='cycle']");
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        const atual = temaAtual();
+        aplicarTema(THEMES[(THEMES.indexOf(atual) + 1) % THEMES.length]);
+      });
+    }
+    aplicarTema(temaAtual(), false);
+  }
+
+  /* ---------------- menu mobile ---------------- */
+  function ligarMenu() {
+    const botao = $("[data-component='menu-toggle']");
+    const sheet = $("#site-menu");
+    if (!botao || !sheet) return;
+
+    const frame = $("main");
+    const footer = $("footer");
+
+    function abrir(aberto) {
+      botao.setAttribute("aria-expanded", String(aberto));
+      botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+      if (aberto) {
+        sheet.setAttribute("data-open", "");
+        document.documentElement.style.overflow = "hidden";
+        if (frame) frame.setAttribute("inert", "");
+        if (footer) footer.setAttribute("inert", "");
+      } else {
+        sheet.removeAttribute("data-open");
+        document.documentElement.style.overflow = "";
+        if (frame) frame.removeAttribute("inert");
+        if (footer) footer.removeAttribute("inert");
+      }
+    }
+
+    botao.addEventListener("click", () => abrir(botao.getAttribute("aria-expanded") !== "true"));
+    sheet.addEventListener("click", (e) => {
+      if (e.target.closest("a")) abrir(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && botao.getAttribute("aria-expanded") === "true") {
+        abrir(false);
+        botao.focus();
+      }
+    });
+    window.matchMedia("(min-width: 60.0625rem)").addEventListener("change", (e) => {
+      if (e.matches) abrir(false);
+    });
+  }
+
+  /* ---------------- URL ---------------- */
+  function lerURL() {
+    const raw = location.hash.replace(/^#/, "");
+    if (!raw) return;
+    const [rota, query] = raw.split("?");
+    if (rota !== "catalogo" || !query) return;
+    const params = new URLSearchParams(query);
+    const tipo = params.get("tipo");
+    const categoria = params.get("categoria");
+    const q = params.get("q");
+    if (tipo && (tipo === "all" || TIPOS[tipo])) estado.tipo = tipo;
+    if (categoria && (categoria === "all" || CATEGORIAS[categoria])) estado.categoria = categoria;
+    if (q) {
+      estado.q = q;
+      const input = $("#catalog-search");
+      if (input) input.value = q;
+    }
+    estado.visiveis = PAGINA;
+  }
+
+  function escreverURL() {
+    const params = new URLSearchParams();
+    if (estado.tipo !== "all") params.set("tipo", estado.tipo);
+    if (estado.categoria !== "all") params.set("categoria", estado.categoria);
+    if (estado.q.trim()) params.set("q", estado.q.trim());
+    const query = params.toString();
+    const hash = "#catalogo" + (query ? "?" + query : "");
+    if (location.hash !== hash) {
+      history.replaceState(null, "", hash);
+    }
+  }
+
+  /* ---------------- dados ---------------- */
+  function normalizar(catalogo) {
+    const lista = [];
+    const grupos = [
+      ["skills", catalogo.skills || []],
+      ["agents", catalogo.agents || []],
+      ["commands", catalogo.commands || []],
+      ["mcps", catalogo.mcps || []],
+      ["plugins", catalogo.plugins || []]
+    ];
+    for (const [tipo, itens] of grupos) {
+      for (const item of itens) {
+        lista.push({
+          tipo,
+          slug: item.slug || "",
+          nome: item.nome || item.slug || "Sem nome",
+          descricao: item.descricao_curta || item.descricao || "",
+          categoria: CATEGORIAS[item.categoria] ? item.categoria : "meta",
+          tags: Array.isArray(item.tags) ? item.tags : [],
+          origem: item.origem || "local",
+          url: item.upstream_url || "https://github.com/RamonMods/skills",
+          destaque: Boolean(item.destaque)
+        });
+      }
+    }
+    return lista;
+  }
+
+  function buscar(item, termo) {
+    if (!termo) return true;
+    const alvo = [
+      item.nome,
+      item.slug,
+      item.descricao,
+      item.categoria,
+      item.origem,
+      TIPOS[item.tipo],
+      ...item.tags
+    ].join(" ").toLowerCase();
+    return termo
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .every((parte) =>
+        alvo
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .includes(parte)
+      );
+  }
+
+  function filtrar() {
+    return estado.itens.filter(
+      (item) =>
+        (estado.tipo === "all" || item.tipo === estado.tipo) &&
+        (estado.categoria === "all" || item.categoria === estado.categoria) &&
+        buscar(item, estado.q)
+    );
+  }
+
+  /* ---------------- render ---------------- */
+  function escapar(texto) {
+    return String(texto)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function cardHTML(item) {
+    const tags = item.tags.slice(0, 4).map((t) => `<span>${escapar(t)}</span>`).join("");
+    return `<li class="catalog-card" data-tipo="${item.tipo}" data-categoria="${item.categoria}">
+<a href="${escapar(item.url)}" target="_blank" rel="noopener">
+<div class="catalog-card-head"><span class="catalog-card-tipo">${TIPOS[item.tipo] || item.tipo}</span><span class="catalog-card-origem">${escapar(item.origem)}</span></div>
+<h3>${escapar(item.nome)}</h3>
+<p>${escapar(item.descricao)}</p>
+${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
+<div class="catalog-card-meta"><span class="catalog-card-cat">${escapar(CATEGORIAS[item.categoria] || item.categoria)}</span><span class="catalog-card-arrow" aria-hidden="true">abrir origem ↗</span></div>
+</a></li>`;
+  }
+
+  function render() {
+    const grid = $("#catalog-grid");
+    const status = $("#catalog-status");
+    const more = $("#catalog-more");
+    if (!grid) return;
+
+    const resultado = filtrar();
+    const mostrados = resultado.slice(0, estado.visiveis);
+
+    if (!mostrados.length) {
+      grid.innerHTML = `<li class="catalog-empty">Nenhum item encontrado. Tente outro termo ou limpe os filtros.</li>`;
+    } else {
+      grid.innerHTML = mostrados.map(cardHTML).join("");
+    }
+
+    if (status) {
+      const total = estado.itens.length;
+      status.innerHTML =
+        resultado.length === total
+          ? `<strong>${total}</strong> itens`
+          : `<strong>${resultado.length}</strong> de ${total} itens`;
+    }
+
+    if (more) {
+      more.hidden = resultado.length <= estado.visiveis;
+      more.textContent = `Mostrar mais (${Math.max(0, resultado.length - estado.visiveis)})`;
+    }
+
+    $$("#filtro-tipo button").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.tipo === estado.tipo));
+    });
+    $$("#filtro-categoria button").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.categoria === estado.categoria));
+    });
+  }
+
+  /* ---------------- eventos ---------------- */
+  function ligarControles() {
+    const input = $("#catalog-search");
+    let timer = null;
+    if (input) {
+      input.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          estado.q = input.value;
+          estado.visiveis = PAGINA;
+          render();
+          escreverURL();
+        }, 120);
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          input.value = "";
+          estado.q = "";
+          estado.visiveis = PAGINA;
+          render();
+          escreverURL();
+          input.blur();
+        }
+      });
+    }
+
+    $$("#filtro-tipo button").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        estado.tipo = botao.dataset.tipo;
+        estado.visiveis = PAGINA;
+        render();
+        escreverURL();
+      });
+    });
+
+    $$("#filtro-categoria button").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        estado.categoria = botao.dataset.categoria;
+        estado.visiveis = PAGINA;
+        render();
+        escreverURL();
+      });
+    });
+
+    const more = $("#catalog-more");
+    if (more) {
+      more.addEventListener("click", () => {
+        estado.visiveis += PAGINA;
+        render();
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const alvo = e.target;
+      const digitando =
+        alvo instanceof HTMLElement &&
+        (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || alvo.isContentEditable);
+      if (digitando) return;
+      if (e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
+        const busca = $("#catalog-search");
+        if (busca) {
+          e.preventDefault();
+          document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          busca.focus({ preventScroll: true });
+        }
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      estado.tipo = "all";
+      estado.categoria = "all";
+      estado.q = "";
+      const inputBusca = $("#catalog-search");
+      if (inputBusca) inputBusca.value = "";
+      lerURL();
+      render();
+      if (location.hash.startsWith("#catalogo")) {
+        document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
+  /* ---------------- carrossel de categorias ---------------- */
+  function ligarCarrossel() {
+    const track = $("#products-track");
+    if (!track) return;
+    const botoes = $$("[data-component='carousel-arrows'] button");
+    if (botoes.length < 2) return;
+    const [prev, next] = botoes;
+    const passo = () => {
+      const card = track.querySelector("[data-component='product-card']");
+      return card ? card.getBoundingClientRect().width + 16 : 320;
+    };
+    prev.addEventListener("click", () => track.scrollBy({ left: -passo(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: passo(), behavior: "smooth" }));
+
+    const atualizar = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.setAttribute("aria-disabled", String(track.scrollLeft <= 2));
+      next.setAttribute("aria-disabled", String(track.scrollLeft >= max));
+    };
+    track.addEventListener("scroll", atualizar, { passive: true });
+    window.addEventListener("resize", atualizar);
+    atualizar();
+  }
+
+  /* ---------------- boot ---------------- */
+  async function iniciar() {
+    ligarTema();
+    ligarMenu();
+    ligarCarrossel();
+    lerURL();
+
+    try {
+      const resposta = await fetch("data/catalog.json", { cache: "no-cache" });
+      if (!resposta.ok) throw new Error("HTTP " + resposta.status);
+      const catalogo = await resposta.json();
+      estado.itens = normalizar(catalogo);
+      ligarControles();
+      render();
+    } catch (erro) {
+      const grid = $("#catalog-grid");
+      if (grid) {
+        grid.innerHTML = `<li class="catalog-empty">Não foi possível carregar o catálogo (${escapar(erro.message)}). Abra o site por um servidor HTTP, não por file://.</li>`;
+      }
+      const status = $("#catalog-status");
+      if (status) status.textContent = "Falha ao carregar";
+      console.error("Catálogo:", erro);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciar);
+  } else {
+    iniciar();
+  }
+})();

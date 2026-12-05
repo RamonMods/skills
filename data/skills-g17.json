@@ -1,0 +1,107 @@
+﻿{
+    "grupo":  "G17",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "implement",
+                      "nome":  "Implementar",
+                      "nome_original":  "Implement",
+                      "descricao_curta":  "Executa o trabalho de uma spec ou tickets com TDD, testes e code review antes do commit.",
+                      "descricao":  "Implementa o trabalho descrito pelo usuário em uma spec ou conjunto de tickets. Busca o ticket no issue tracker, usa TDD nos pontos acordados, roda typecheck e testes e commita na branch atual. Termina chamando a skill code-review e commitando as correções.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "implementação",
+                                   "tdd",
+                                   "tickets",
+                                   "code-review",
+                                   "git"
+                               ],
+                      "quando_usar":  "Use quando houver uma spec ou tickets prontos para virar código.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  17
+                  },
+                  {
+                      "slug":  "implement-spec",
+                      "nome":  "Implementar spec",
+                      "nome_original":  "Implement Spec",
+                      "descricao_curta":  "Implementa a spec inteira numa branch de integração com subagentes por ticket.",
+                      "descricao":  "Executa a spec completa em uma única branch de integração, tratando os tickets como um grafo de tarefas com bloqueios. Usa subagentes implementadores em worktrees e branches próprias, com contexto novo e comunicação por ponteiros. Faz merge via subagentes de merge, revisa o resultado e limpa os worktrees.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "spec",
+                                   "tickets",
+                                   "subagentes",
+                                   "worktree",
+                                   "integração",
+                                   "concorrência"
+                               ],
+                      "quando_usar":  "Use quando uma spec já tiver tickets e você quiser implementar tudo de ponta a ponta.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  42
+                  },
+                  {
+                      "slug":  "improve-codebase-architecture",
+                      "nome":  "Melhorar arquitetura do código",
+                      "nome_original":  "Improve Codebase Architecture",
+                      "descricao_curta":  "Mapeia oportunidades de aprofundar módulos e entrega relatório HTML visual.",
+                      "descricao":  "Escaneia o código em busca de atrito arquitetural e oportunidades de transformar módulos rasos em módulos profundos, priorizando áreas com mudanças recentes. Produz um relatório HTML autocontido com diagramas antes/depois e recomendação por candidato. Depois conduz uma sessão de grilling sobre o candidato escolhido e atualiza glossário e ADRs.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "arquitetura",
+                                   "refatoração",
+                                   "módulos",
+                                   "relatório-html",
+                                   "design-de-código"
+                               ],
+                      "quando_usar":  "Use para revisar a arquitetura de um repositório e escolher a próxima refatoração.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "HTML-REPORT.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  71
+                  },
+                  {
+                      "slug":  "iterative-retrieval",
+                      "nome":  "Recuperação iterativa",
+                      "nome_original":  "Iterative Retrieval",
+                      "descricao_curta":  "Refina buscas de contexto em até 3 ciclos até achar os arquivos certos para o subagente.",
+                      "descricao":  "Padrão de quatro fases (dispatch, evaluate, refine, loop) para montar contexto sob demanda em fluxos multiagente. Pontua a relevância dos arquivos, identifica lacunas e ajusta termos e exclusões a cada ciclo. Para no máximo de três ciclos ou quando houver contexto suficiente.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "contexto",
+                                   "subagentes",
+                                   "rag",
+                                   "busca",
+                                   "orquestração"
+                               ],
+                      "quando_usar":  "Use quando um subagente não souber de antemão quais arquivos e termos precisa para a tarefa.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  212
+                  }
+              ]
+}

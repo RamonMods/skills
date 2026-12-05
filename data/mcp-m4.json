@@ -1,0 +1,38 @@
+﻿{
+    "grupo":  "M4",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "mythos-router",
+                      "nome":  "Mythos Router",
+                      "tipo":  "local (stdio)",
+                      "descricao_curta":  "Aplica escrita verificada por hash e audita arquivos via SWD em agentes de código.",
+                      "descricao":  "CLI local que envolve agentes de código com o protocolo Strict Write Discipline (SWD): cada operação de arquivo é conferida contra snapshots SHA-256 do disco real. O subcomando mcp expõe apenas as ferramentas de SWD, receipts e skills por stdio, sem chamar modelo nem abrir porta. Serve para um agente externo gravar arquivos com validação, rollback e recibo auditável.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "verificação de escrita",
+                                   "auditoria de arquivos",
+                                   "skills",
+                                   "stdio",
+                                   "agente de código"
+                               ],
+                      "quando_usar":  "Use quando outro agente precisa escrever arquivos com verificação de integridade, rollback em falha e recibo auditável, ou quando quer listar e validar skill packs do projeto.",
+                      "comando":  "node \u003cnode-v24.22.3-win-x64\u003e\\node.exe \u003cnode-v24.22.3-win-x64\u003e\\node_modules\\mythos-router\\dist\\cli.js mcp",
+                      "ferramentas_principais":  [
+                                                     "swd_dry_run",
+                                                     "swd_apply",
+                                                     "receipts_list",
+                                                     "receipts_show",
+                                                     "receipts_verify",
+                                                     "skills_list",
+                                                     "skills_check"
+                                                 ],
+                      "upstream_url":  "https://github.com/thewaltero/mythos-router",
+                      "status":  "quebrado",
+                      "evidencia":  "Test-Path em 2026-12-05 retornou False para C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe e para C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node_modules\\mythos-router\\dist\\cli.js; a pasta node-v24.22.3-win-x64 não existe mais em Downloads (só skills-repo) e `where.exe node` não encontra Node. Upstream npm confirma mythos-router 1.19.0 com subcomando mcp e dist/mcp.js expondo 7 ferramentas.",
+                      "requisitos":  "Node.js \u003e=22 instalado no caminho configurado; pacote mythos-router instalado (npm i -g mythos-router ou em node_modules). Nenhuma chave de API é necessária para o modo MCP; chat/run exigem ANTHROPIC_API_KEY, OPENAI_API_KEY, DEEPSEEK_API_KEY ou SURPLUS_API_KEY.",
+                      "linhas_config":  "41-48",
+                      "origem":  "desconhecido"
+                  }
+              ]
+}

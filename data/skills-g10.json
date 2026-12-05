@@ -1,0 +1,103 @@
+﻿{
+    "grupo":  "G10",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "delivery-gate",
+                      "nome":  "Delivery Gate",
+                      "nome_original":  "delivery-gate",
+                      "descricao_curta":  "Bloqueia o fim da sessão até checagens mecânicas de qualidade e aprendizado passarem.",
+                      "descricao":  "Stop hook que roda checagens determinísticas antes de encerrar a sessão: padrões de racionalização, bibliotecas de aprendizado desatualizadas e espaço em disco. Bloqueia tarefas complexas sem captura de aprendizado e disco abaixo de 15 GB. Depende só de Python 3.8+ e complementa gates de raciocínio como self-audit.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "qualidade",
+                                   "hook",
+                                   "aprendizado",
+                                   "verificacao",
+                                   "disco"
+                               ],
+                      "quando_usar":  "Use quando quiser impedir mecanicamente que a sessão termine antes das checagens de qualidade e captura de aprendizado.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "hooks/quality-gate.py"
+                                   ],
+                      "linhas":  133
+                  },
+                  {
+                      "slug":  "deployment-patterns",
+                      "nome":  "Padrões de Deployment",
+                      "nome_original":  "deployment-patterns",
+                      "descricao_curta":  "Padrões de CI/CD, Docker, health checks, rollback e checklist de produção.",
+                      "descricao":  "Reúne padrões de deploy para aplicações web: estratégias rolling, blue-green e canary, Dockerfiles multi-stage para Node, Go e Python, pipelines GitHub Actions e health checks. Inclui configuração por ambiente, estratégia de rollback e checklist de prontidão para produção.",
+                      "categoria":  "devops",
+                      "tags":  [
+                                   "deploy",
+                                   "ci-cd",
+                                   "docker",
+                                   "health-check",
+                                   "rollback"
+                               ],
+                      "quando_usar":  "Use ao montar CI/CD, dockerizar uma aplicação ou preparar a checklist de produção antes de um release.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  428
+                  },
+                  {
+                      "slug":  "deploy-to-vercel",
+                      "nome":  "Deploy na Vercel",
+                      "nome_original":  "deploy-to-vercel",
+                      "descricao_curta":  "Publica app ou site na Vercel pelo melhor caminho e devolve a URL.",
+                      "descricao":  "Fluxo completo para publicar qualquer projeto na Vercel: detecta git remote, vínculo com projeto e autenticação da CLI, e escolhe entre push no git, vercel deploy ou fallback temporário sem login. Sempre faz preview, a menos que o usuário peça produção, e termina devolvendo a URL do deployment.",
+                      "categoria":  "devops",
+                      "tags":  [
+                                   "vercel",
+                                   "deploy",
+                                   "preview",
+                                   "cli",
+                                   "ci-cd"
+                               ],
+                      "quando_usar":  "Use quando o pedido for publicar um app ou site na Vercel e obter o link do deploy.",
+                      "origem":  "Vercel Labs",
+                      "upstream_url":  "https://github.com/vercel-labs/agent-skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  230
+                  },
+                  {
+                      "slug":  "design-system",
+                      "nome":  "Design System",
+                      "nome_original":  "design-system",
+                      "descricao_curta":  "Gera e audita design system, extrai tokens e detecta padrões de IA.",
+                      "descricao":  "Gera um design system a partir do código: extrai tokens de cor, tipografia, espaçamento e sombra para design-tokens.json e CSS custom properties, com DESIGN.md e preview HTML interativo. Também audita a UI em 10 dimensões e detecta padrões genéricos de design gerado por IA.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "design-system",
+                                   "tokens",
+                                   "auditoria",
+                                   "consistencia",
+                                   "ai-slop"
+                               ],
+                      "quando_usar":  "Use ao criar um design system, auditar consistência visual ou revisar um PR que mexe em estilos.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  83
+                  }
+              ]
+}

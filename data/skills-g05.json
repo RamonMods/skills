@@ -1,0 +1,102 @@
+﻿{
+    "grupo":  "G05",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "benchmark",
+                      "nome":  "Benchmark de Performance",
+                      "nome_original":  "benchmark",
+                      "descricao_curta":  "Mede performance web, latência de API e tempo de build para detectar regressões.",
+                      "descricao":  "Cria baselines de Core Web Vitals, latência de endpoints e tempo de feedback de build. Compara métricas antes e depois de mudanças, com resultados versionados em JSON no repositório. Serve para provar impacto de um PR ou investigar reclamações de lentidão.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "performance",
+                                   "web vitals",
+                                   "regressão",
+                                   "latência",
+                                   "build"
+                               ],
+                      "quando_usar":  "Use ao medir o impacto de performance de um PR, definir um baseline ou investigar queixas de lentidão.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  true,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  95
+                  },
+                  {
+                      "slug":  "brownfield-retrospective",
+                      "nome":  "Retrospectiva Brownfield",
+                      "nome_original":  "brownfield-retrospective",
+                      "descricao_curta":  "Audita projeto existente e transforma lacunas em plano de correção com TDD.",
+                      "descricao":  "Aplica o processo de engenharia do ECC a um recorte de código legado, reconstruindo as decisões passadas. Gera um registro de lacunas em quatro eixos (pensamento, prática, features e tecnologia) e executa as correções pelo pipeline de planejamento, TDD e revisão.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "auditoria",
+                                   "legado",
+                                   "dívida técnica",
+                                   "adr",
+                                   "refatoração"
+                               ],
+                      "quando_usar":  "Use ao assumir código legado, adotar o ECC no meio do projeto ou auditar o que ficou de fora.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  177
+                  },
+                  {
+                      "slug":  "browser-qa",
+                      "nome":  "QA no Navegador",
+                      "nome_original":  "browser-qa",
+                      "descricao_curta":  "Valida UI em navegador real com smoke, visual, formulários e acessibilidade.",
+                      "descricao":  "Executa QA automatizado em página publicada usando MCP de navegador. Checa erros de console, Core Web Vitals, fluxos de formulário e login, regressão visual em três breakpoints e violações WCAG com axe-core. Termina com veredito SHIP, SHIP WITH FIXES ou DO NOT SHIP.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "qa",
+                                   "navegador",
+                                   "acessibilidade",
+                                   "regressão visual",
+                                   "deploy"
+                               ],
+                      "quando_usar":  "Use após deploy em staging ou preview, antes de liberar mudanças de frontend.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  true,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  105
+                  },
+                  {
+                      "slug":  "bun-runtime",
+                      "nome":  "Runtime Bun",
+                      "nome_original":  "bun-runtime",
+                      "descricao_curta":  "Guia adoção do Bun como runtime, gerenciador de pacotes, bundler e runner de testes.",
+                      "descricao":  "Explica quando escolher Bun em vez de Node e como migrar comandos, lockfile e workspaces. Cobre APIs nativas, testes com bun test e configuração do runtime na Vercel.",
+                      "categoria":  "devops",
+                      "tags":  [
+                                   "bun",
+                                   "javascript",
+                                   "typescript",
+                                   "runtime",
+                                   "testes"
+                               ],
+                      "quando_usar":  "Use ao adotar Bun, migrar de Node ou configurar scripts, testes e deploy com Bun.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  94
+                  }
+              ]
+}

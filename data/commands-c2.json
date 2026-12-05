@@ -1,0 +1,101 @@
+﻿{
+    "grupo":  "C2",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "kotlin-build",
+                      "nome":  "/kotlin-build",
+                      "descricao_curta":  "Corrige erros de build Kotlin/Gradle, avisos do compilador e dependências com mudanças mínimas.",
+                      "descricao":  "Invoca o agente kotlin-build-resolver para diagnosticar falhas com ./gradlew build, detekt e ktlintCheck. Corrige um erro por vez e reexecuta o build após cada mudança. Para quando o mesmo erro persiste após três tentativas ou exige mudança arquitetural.",
+                      "categoria":  "mobile",
+                      "tags":  [
+                                   "kotlin",
+                                   "gradle",
+                                   "build",
+                                   "correção de erros",
+                                   "detekt"
+                               ],
+                      "quando_usar":  "Quando ./gradlew build, detekt ou ktlintCheck falham ou dependências Gradle não resolvem.",
+                      "argumentos":  null,
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  174
+                  },
+                  {
+                      "slug":  "kotlin-review",
+                      "nome":  "/kotlin-review",
+                      "descricao_curta":  "Revisão Kotlin focada em padrões idiomáticos, null safety, corrotinas e segurança.",
+                      "descricao":  "Invoca o agente kotlin-reviewer para revisar arquivos .kt e .kts modificados. Roda build, detekt, ktlintCheck e testes, além de verificar injeção, segredos, null safety e concorrência estruturada. Classifica achados entre CRITICAL, HIGH e MEDIUM e bloqueia merge quando há CRITICAL ou HIGH.",
+                      "categoria":  "mobile",
+                      "tags":  [
+                                   "kotlin",
+                                   "revisão de código",
+                                   "null safety",
+                                   "corrotinas",
+                                   "segurança"
+                               ],
+                      "quando_usar":  "Antes de commitar ou revisar PR com código Kotlin que precisa de checagem de segurança e idiomas.",
+                      "argumentos":  null,
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  140
+                  },
+                  {
+                      "slug":  "kotlin-test",
+                      "nome":  "/kotlin-test",
+                      "descricao_curta":  "Aplica TDD em Kotlin com testes Kotest primeiro e cobertura mínima de 80% via Kover.",
+                      "descricao":  "Conduz o ciclo RED-GREEN-REFACTOR com Kotest, MockK e Kover. Exige teste que falha antes da implementação e cobertura de 80% ou mais. Cobre padrões de teste, comandos de cobertura e metas por tipo de código.",
+                      "categoria":  "mobile",
+                      "tags":  [
+                                   "kotlin",
+                                   "tdd",
+                                   "kotest",
+                                   "mockk",
+                                   "cobertura"
+                               ],
+                      "quando_usar":  "Ao implementar função ou classe Kotlin nova, adicionar cobertura ou corrigir bug com teste primeiro.",
+                      "argumentos":  null,
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  312
+                  },
+                  {
+                      "slug":  "plan",
+                      "nome":  "/plan",
+                      "descricao_curta":  "Reúne requisitos, riscos e um plano de implementação passo a passo antes de tocar no código.",
+                      "descricao":  "Reafirma os requisitos, levanta riscos e monta um plano de implementação em fases. Aceita texto livre, caminho de PRD ou outro markdown e, no modo PRD, grava o artefato em .claude/plans/. Não escreve código até confirmação explícita.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "planejamento",
+                                   "requisitos",
+                                   "riscos",
+                                   "prd",
+                                   "arquitetura"
+                               ],
+                      "quando_usar":  "Ao iniciar feature, refatoração complexa ou mudança arquitetural que exige plano aprovado antes do código.",
+                      "argumentos":  "[feature description | path/to/*.prd.md]",
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  206
+                  },
+                  {
+                      "slug":  "pr",
+                      "nome":  "/pr",
+                      "descricao_curta":  "Cria pull request no GitHub a partir da branch atual, com template e análise das mudanças.",
+                      "descricao":  "Valida branch, working tree limpo, commits à frente da base e ausência de PR existente. Descobre templates, analisa commits e arquivos, faz push e cria o PR com gh. Depois verifica número, URL e checks de CI.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "github",
+                                   "pull request",
+                                   "git",
+                                   "template",
+                                   "ci"
+                               ],
+                      "quando_usar":  "Quando a branch tem commits não enviados e é preciso abrir um pull request no GitHub.",
+                      "argumentos":  "[base-branch] (default: main)",
+                      "origem":  "desconhecido",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  184
+                  }
+              ]
+}

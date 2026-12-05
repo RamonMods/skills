@@ -1,0 +1,106 @@
+﻿{
+    "grupo":  "G18",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "kotlin-coroutines-flows",
+                      "nome":  "Corrotinas e Flows em Kotlin",
+                      "nome_original":  "Kotlin Coroutines \u0026 Flows",
+                      "descricao_curta":  "Padrões de corrotinas e Flow em Android e KMP: concorrência estruturada, cancelamento e testes.",
+                      "descricao":  "Cobre concorrência estruturada com coroutineScope, async e supervisorScope, além de StateFlow e SharedFlow para estado e eventos únicos. Traz operadores de Flow como debounce, flatMapLatest e retryWhen, com tratamento de cancelamento cooperativo. Inclui testes com Turbine, TestDispatcher e fakes de repositório.",
+                      "categoria":  "mobile",
+                      "tags":  [
+                                   "kotlin",
+                                   "corrotinas",
+                                   "flow",
+                                   "android",
+                                   "kmp",
+                                   "concorrencia"
+                               ],
+                      "quando_usar":  "Use ao escrever código de corrotinas ou Flow em Android/KMP ou ao depurar cancelamento e concorrência.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  285
+                  },
+                  {
+                      "slug":  "kotlin-exposed-patterns",
+                      "nome":  "Padrões do ORM Exposed",
+                      "nome_original":  "Kotlin Exposed Patterns",
+                      "descricao_curta":  "Acesso a banco com Exposed: DSL, DAO, transações, HikariCP, Flyway e repositórios.",
+                      "descricao":  "Mostra os dois estilos de consulta do Exposed, DSL e DAO, com definição de tabelas, joins, paginação e batch insert. Cobre pool HikariCP, migrações Flyway, newSuspendedTransaction e isolamento de transação. Fecha com repository pattern, colunas JSONB e testes em H2.",
+                      "categoria":  "dados",
+                      "tags":  [
+                                   "kotlin",
+                                   "exposed",
+                                   "orm",
+                                   "postgresql",
+                                   "migracoes",
+                                   "transacoes"
+                               ],
+                      "quando_usar":  "Use ao configurar acesso a banco com Exposed ou ao escrever consultas, transações e migrações.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  720
+                  },
+                  {
+                      "slug":  "kotlin-ktor-patterns",
+                      "nome":  "Padrões de Servidor Ktor",
+                      "nome_original":  "Ktor Server Patterns",
+                      "descricao_curta":  "Servidor Ktor: rotas, plugins, JWT, Koin, serialização, WebSockets e testes.",
+                      "descricao":  "Estrutura um servidor Ktor com routing DSL, ContentNegotiation, StatusPages, CORS e autenticação JWT. Integra Koin para injeção de dependência e trata validação de request e WebSockets. Testa rotas e fluxos autenticados com testApplication.",
+                      "categoria":  "backend",
+                      "tags":  [
+                                   "kotlin",
+                                   "ktor",
+                                   "api-rest",
+                                   "autenticacao",
+                                   "websockets",
+                                   "koin"
+                               ],
+                      "quando_usar":  "Use ao construir ou revisar um servidor Ktor com rotas, plugins, autenticação ou testes.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  690
+                  },
+                  {
+                      "slug":  "kotlin-patterns",
+                      "nome":  "Padrões Idiomáticos de Kotlin",
+                      "nome_original":  "Kotlin Development Patterns",
+                      "descricao_curta":  "Kotlin idiomático: null safety, imutabilidade, sealed types, DSL e Gradle Kotlin DSL.",
+                      "descricao":  "Reúne convenções de Kotlin idiomático em sete áreas: null safety, imutabilidade, data e value classes, sealed types e scope functions. Cobre extensions, delegação, DSL builders com @DslMarker, sequences e configuração de build com Gradle Kotlin DSL. Inclui coleção de anti-padrões e referência rápida de idiomas.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "kotlin",
+                                   "idiomatico",
+                                   "null-safety",
+                                   "dsl",
+                                   "imutabilidade",
+                                   "gradle"
+                               ],
+                      "quando_usar":  "Use ao escrever, revisar ou refatorar código Kotlin e ao desenhar módulos ou builds.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  712
+                  }
+              ]
+}

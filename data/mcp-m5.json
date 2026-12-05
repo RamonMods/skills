@@ -1,0 +1,79 @@
+﻿{
+    "grupo":  "M5",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "gitnexus",
+                      "nome":  "GitNexus",
+                      "tipo":  "local (stdio)",
+                      "descricao_curta":  "Indexa o repositório em grafo de símbolos, chamadas e dependências e responde consultas de impacto.",
+                      "descricao":  "Servidor MCP do GitNexus, CLI que indexa um repositório em grafo de conhecimento de símbolos, chamadas, dependências e fluxos de execução. Expõe 17 ferramentas (query, context, impact, trace, detect_changes, rename, cypher) mais recursos e prompts MCP. O índice fica local e é criado por `gitnexus analyze`; sem índice o servidor encerra com código 255.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "grafo de código",
+                                   "análise de impacto",
+                                   "indexação",
+                                   "chamadas",
+                                   "MCP"
+                               ],
+                      "quando_usar":  "Use para saber quem chama um símbolo, medir o raio de impacto de uma mudança, rastrear fluxo entre funções, revisar o diff de um commit ou consultar o grafo em Cypher — depois de rodar `gitnexus analyze` no repositório.",
+                      "comando":  "node C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node_modules\\gitnexus\\dist\\cli\\index.js mcp",
+                      "ferramentas_principais":  [
+                                                     "list_repos",
+                                                     "query",
+                                                     "context",
+                                                     "impact",
+                                                     "trace",
+                                                     "detect_changes",
+                                                     "rename",
+                                                     "cypher",
+                                                     "route_map",
+                                                     "tool_map",
+                                                     "read_file",
+                                                     "grep"
+                                                 ],
+                      "upstream_url":  "https://github.com/abhigyanpatwari/GitNexus",
+                      "status":  "quebrado",
+                      "evidencia":  "Test-Path em 2026-12-05 retornou False para C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe e para ...\\node_modules\\gitnexus\\dist\\cli\\index.js; a pasta node-v24.22.3-win-x64 não existe mais e `where.exe node` não retorna nada. O log do OpenCode mostra que funcionou mais cedo na mesma máquina: 2026-12-05T14:57:49Z \"mcp connected server=gitnexus tools=17\" (GitNexus MCP 1.6.12) e às 2026-12-05T16:09:02Z saiu com code 255: \"GitNexus: No indexed repos yet. Run `gitnexus analyze` in a git repo\". C:\\Users\\ramon\\.gitnexus contém apenas update-check.json (latestVersion 1.6.12), sem nenhum repositório indexado.",
+                      "requisitos":  "Node.js 22.18+ na linha 22.x ou 24.11+; pacote gitnexus instalado (npm i -g gitnexus) no caminho configurado; repositório indexado com `gitnexus analyze` antes de subir o MCP; banco de grafo embarcado (LadybugDB/KuzuDB) e módulos nativos tree-sitter/onnxruntime compilados para Windows.",
+                      "observacao":  "Mesmo com o Node de volta, o MCP não sobe sem índice: a v1.6.12 encerra com code 255 quando não há repositório analisado. Upstream npm atual 1.6.12, licença PolyForm-Noncommercial-1.0.0.",
+                      "linhas_config":  "49-56",
+                      "origem":  "GitNexus"
+                  },
+                  {
+                      "slug":  "claude-mem",
+                      "nome":  "claude-mem",
+                      "tipo":  "local (stdio)",
+                      "descricao_curta":  "Memória persistente entre sessões do agente, com busca em três passos no histórico do projeto.",
+                      "descricao":  "Servidor MCP do claude-mem, plugin que grava observações das sessões de codificação e injeta um índice resumido na sessão seguinte. Expõe busca em três passos (search, timeline, get_observations), smart_search, save_memory e ferramentas de estado de trabalho. A memória fica em SQLite em ~/.claude-mem e é servida por um worker local em Bun.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "memória de agente",
+                                   "histórico de sessão",
+                                   "busca",
+                                   "SQLite",
+                                   "OpenCode"
+                               ],
+                      "quando_usar":  "Use para recuperar decisões, correções e bugs de sessões anteriores, buscar no histórico do projeto em três passos ou salvar uma nota deliberada com save_memory.",
+                      "comando":  "node C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\.claude\\plugins\\marketplaces\\thedotmack\\plugin\\scripts\\mcp-server.cjs",
+                      "ferramentas_principais":  [
+                                                     "search",
+                                                     "timeline",
+                                                     "get_observations",
+                                                     "smart_search",
+                                                     "smart_outline",
+                                                     "smart_unfold",
+                                                     "save_memory",
+                                                     "work_state_read",
+                                                     "session_start_context"
+                                                 ],
+                      "upstream_url":  "https://github.com/thedotmack/claude-mem",
+                      "status":  "quebrado",
+                      "evidencia":  "O script existe (Test-Path True, 961.922 bytes) e o log mostra que o MCP conectou em 2026-12-05T14:57:48Z com 21 tools; às 2026-12-05T16:09:02Z saiu com \"MCP server process exited with code 255\". Hoje, Test-Path em C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe retorna False (pasta removida) e `where.exe node` não encontra Node, então o comando stdio não inicia. Fora do MCP, a memória segue operante: worker Bun pid 11064 na porta 37728 respondendo HTTP 200, banco ~/.claude-mem/claude-mem.db com 2.936.832 bytes e tools claude_mem_* injetadas pelo plugin C:\\Users\\ramon\\.config\\opencode\\plugins\\claude-mem.js (SHA-256 idêntico ao dist/opencode-plugin/index.js).",
+                      "requisitos":  "Node.js \u003e=20.12 para o mcp-server.cjs e Bun \u003e=1.2.16 para o worker; banco SQLite em %USERPROFILE%\\.claude-mem; worker HTTP ativo (aqui porta 37728); uv para busca vetorial; instalação via marketplace do Claude Code (thedotmack/claude-mem), versão 17.2.2 local (upstream 17.2.4).",
+                      "observacao":  "O MCP declarado está sem runtime, mas o OpenCode continua com as mesmas funções pelo plugin nativo e pelo worker — o uso diário de memória não depende deste comando subir. Arquivo não contém tokens.",
+                      "linhas_config":  "58-64",
+                      "origem":  "thedotmack"
+                  }
+              ]
+}

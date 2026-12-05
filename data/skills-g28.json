@@ -1,0 +1,112 @@
+﻿{
+    "grupo":  "G28",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "tailwind-design-system",
+                      "nome":  "Tailwind Design System",
+                      "nome_original":  "tailwind-design-system",
+                      "descricao_curta":  "Design system escalável com Tailwind v4: tokens, variantes, dark mode e acessibilidade.",
+                      "descricao":  "Constrói design systems de produção com Tailwind CSS v4 e configuração CSS-first, usando @theme para tokens semânticos, variantes de componente e padrões responsivos. Cobre a migração de v3 para v4, dark mode com @custom-variant, animações nativas e hierarquia de tokens. Serve para criar bibliotecas de componentes e padronizar a UI em toda a base.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "tailwind",
+                                   "design system",
+                                   "css",
+                                   "tokens",
+                                   "frontend"
+                               ],
+                      "quando_usar":  "Ao criar biblioteca de componentes ou design system com Tailwind v4, definir tokens ou migrar de v3 para v4.",
+                      "origem":  "Wshobson",
+                      "upstream_url":  "https://github.com/wshobson/agents",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "references/advanced-patterns.md",
+                                       "references/details.md"
+                                   ],
+                      "linhas":  186
+                  },
+                  {
+                      "slug":  "tdd",
+                      "nome":  "TDD",
+                      "nome_original":  "tdd",
+                      "descricao_curta":  "TDD red-green como referência: seams, testes de comportamento e anti-padrões.",
+                      "descricao":  "Define o ciclo red → green do TDD como referência enxuta, com foco no que faz um teste valer a pena: comportamento via interface pública, seams acordados antes de escrever testes e vocabulário de domínio do projeto. Lista anti-padrões como testes acoplados à implementação, tautológicos e fatiamento horizontal. Aponta para arquivos de apoio com exemplos e diretrizes de mocking.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "tdd",
+                                   "testes",
+                                   "red-green",
+                                   "seams",
+                                   "qualidade"
+                               ],
+                      "quando_usar":  "Ao desenvolver features ou corrigir bugs test-first e precisa definir onde e como testar.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "tests.md",
+                                       "mocking.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  38
+                  },
+                  {
+                      "slug":  "tdd-workflow",
+                      "nome":  "TDD Workflow",
+                      "nome_original":  "tdd-workflow",
+                      "descricao_curta":  "Workflow TDD completo: RED, GREEN, refactor, cobertura 80%+ e relatório de evidências.",
+                      "descricao":  "Workflow de TDD em oito passos, do RED validado ao GREEN mínimo, refactor e cobertura de 80% em testes unitários, de integração e E2E. Inclui detecção do runner (npm, pnpm, yarn, Bun), checkpoints Git por estágio e tratamento de planos *.plan.md como entrada não confiável. Termina com um relatório de evidências RED/GREEN e padrões de teste para Jest/Vitest, APIs e Playwright.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "tdd",
+                                   "testes",
+                                   "cobertura",
+                                   "playwright",
+                                   "workflow"
+                               ],
+                      "quando_usar":  "Ao implementar feature, corrigir bug ou refatorar seguindo TDD com cobertura mínima e evidências.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  594
+                  },
+                  {
+                      "slug":  "teach",
+                      "nome":  "Teach",
+                      "nome_original":  "teach",
+                      "descricao_curta":  "Tutor com workspace stateful: missão, lições HTML, registros de aprendizado e referências.",
+                      "descricao":  "Transforma o diretório atual em um workspace de ensino persistente, com MISSION.md para ancorar o motivo do aprendizado, lições HTML autocontidas, registros de aprendizado, documentos de referência e um glossário. Estrutura o ensino em conhecimento, habilidade e sabedoria, com prática de recuperação, espaçamento e intercalação. Cada sessão produz uma lição curta ligada à zona de desenvolvimento proximal e recomenda fontes primárias.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "ensino",
+                                   "aprendizado",
+                                   "tutor",
+                                   "lições",
+                                   "produtividade"
+                               ],
+                      "quando_usar":  "Quando o usuário quer aprender um tópico ao longo de várias sessões com lições e progresso persistente.",
+                      "origem":  "Matt Pocock",
+                      "upstream_url":  "https://github.com/mattpocock/skills",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "MISSION-FORMAT.md",
+                                       "RESOURCES-FORMAT.md",
+                                       "LEARNING-RECORD-FORMAT.md",
+                                       "GLOSSARY-FORMAT.md",
+                                       "agents/openai.yaml"
+                                   ],
+                      "linhas":  140
+                  }
+              ]
+}

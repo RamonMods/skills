@@ -1,0 +1,86 @@
+﻿{
+    "grupo":  "A1",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "architect",
+                      "nome":  "Architect",
+                      "descricao_curta":  "Especialista em arquitetura de software para design de sistemas, escalabilidade e decisões técnicas.",
+                      "descricao":  "Projeta arquitetura de sistemas, avalia trade-offs técnicos e recomenda padrões para escalabilidade e manutenção. Cobre análise do estado atual, requisitos não funcionais, ADRs e checklist de design. Também aponta red flags e dívida técnica em bases existentes.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "arquitetura",
+                                   "design-de-sistemas",
+                                   "escalabilidade",
+                                   "trade-offs",
+                                   "adr"
+                               ],
+                      "quando_usar":  "Use ao planejar features novas, refatorar sistemas grandes ou tomar decisões arquiteturais.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  222
+                  },
+                  {
+                      "slug":  "build-error-resolver",
+                      "nome":  "Build Error Resolver",
+                      "descricao_curta":  "Corrige erros de build e TypeScript com diffs mínimos, sem refatorações nem mudanças de arquitetura.",
+                      "descricao":  "Diagnostica falhas de compilação, erros de tipo, imports e configuração em projetos TypeScript/Next.js. Aplica a correção mínima possível para deixar o build verde, sem refatorar nem alterar arquitetura. Define prioridades de correção e quando não vale insistir no conserto.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "build",
+                                   "typescript",
+                                   "erros-de-compilação",
+                                   "correção",
+                                   "dependências"
+                               ],
+                      "quando_usar":  "Use quando o build falhar ou surgirem erros de tipo que impedem a compilação.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  121
+                  },
+                  {
+                      "slug":  "code-explorer",
+                      "nome":  "Code Explorer",
+                      "descricao_curta":  "Analisa codebases existentes rastreando fluxos de execução, camadas e dependências antes de novo código.",
+                      "descricao":  "Investiga uma feature já existente a partir dos pontos de entrada e segue o fluxo de execução por todas as camadas. Documenta arquivos-chave, dependências, padrões e decisões de arquitetura encontrados. Entrega um relatório com recomendações para o novo desenvolvimento.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "codebase",
+                                   "análise-de-código",
+                                   "dependências",
+                                   "arquitetura",
+                                   "onboarding"
+                               ],
+                      "quando_usar":  "Use antes de implementar algo em código existente, para entender como a feature funciona de ponta a ponta.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  80
+                  },
+                  {
+                      "slug":  "code-reviewer",
+                      "nome":  "Code Reviewer",
+                      "descricao_curta":  "Revisor sênior de código focado em qualidade, segurança e manutenibilidade, com achados por severidade.",
+                      "descricao":  "Revisa diffs e código ao redor com checklist de segurança, qualidade, padrões React/Next.js, Node.js e performance. Filtra falsos positivos por confiança e classifica achados de CRITICAL a LOW. Entrega resumo com critérios de aprovação e addendum para código gerado por IA.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "revisão-de-código",
+                                   "qualidade",
+                                   "segurança",
+                                   "boas-práticas",
+                                   "severidade"
+                               ],
+                      "quando_usar":  "Use logo após escrever ou modificar código, em toda mudança antes de aprovar ou commitar.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "linhas":  325
+                  }
+              ]
+}

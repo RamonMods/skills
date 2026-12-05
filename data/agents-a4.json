@@ -1,0 +1,84 @@
+﻿{
+    "grupo":  "A4",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "react-reviewer",
+                      "nome":  "React Reviewer",
+                      "descricao_curta":  "Revisor sênior de React/JSX focado em hooks, performance, RSC, acessibilidade e segurança.",
+                      "descricao":  "Revisa código React em .tsx/.jsx cobrindo regras de hooks, performance de render, fronteira server/client (Next.js App Router/RSC) e padrões de segurança específicos de React. Audita acessibilidade, uso de dangerouslySetInnerHTML, validação de Server Actions e vazamento de secrets no bundle. Reporta achados por severidade, sem refatorar código.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "react",
+                                   "hooks",
+                                   "acessibilidade",
+                                   "performance",
+                                   "revisão"
+                               ],
+                      "quando_usar":  "Use em qualquer alteração que toque arquivos .tsx/.jsx ou lógica de componentes React.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "local",
+                      "upstream_url":  null,
+                      "linhas":  169
+                  },
+                  {
+                      "slug":  "refactor-cleaner",
+                      "nome":  "Refactor Cleaner",
+                      "descricao_curta":  "Especialista em remover código morto, duplicatas e dependências não usadas com segurança.",
+                      "descricao":  "Identifica e remove código morto, exports não usados, dependências sobrando e duplicatas usando knip, depcheck e ts-prune. Classifica os itens por risco, verifica referências antes de remover e valida com testes a cada lote de mudanças. Prioriza remoções seguras e conservadoras.",
+                      "categoria":  "meta",
+                      "tags":  [
+                                   "código-morto",
+                                   "duplicatas",
+                                   "dependências",
+                                   "limpeza"
+                               ],
+                      "quando_usar":  "Use para limpar código morto e consolidar duplicatas fora de desenvolvimento ativo ou pré-deploy.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "local",
+                      "upstream_url":  null,
+                      "linhas":  92
+                  },
+                  {
+                      "slug":  "security-reviewer",
+                      "nome":  "Security Reviewer",
+                      "descricao_curta":  "Especialista em detectar e remediar vulnerabilidades, secrets e falhas do OWASP Top 10.",
+                      "descricao":  "Audita código que lida com input de usuário, autenticação, endpoints de API e dados sensíveis em busca de vulnerabilidades do OWASP Top 10. Detecta secrets hardcoded, SSRF, injeção, criptografia insegura e dependências vulneráveis. Segue fluxo de resposta de emergência para achados críticos.",
+                      "categoria":  "seguranca",
+                      "tags":  [
+                                   "segurança",
+                                   "owasp",
+                                   "vulnerabilidades",
+                                   "secrets",
+                                   "autenticação"
+                               ],
+                      "quando_usar":  "Use após escrever código que manipula input, autenticação, endpoints, uploads ou dados sensíveis.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "local",
+                      "upstream_url":  null,
+                      "linhas":  119
+                  },
+                  {
+                      "slug":  "tdd-guide",
+                      "nome":  "TDD Guide",
+                      "descricao_curta":  "Especialista que impõe desenvolvimento test-first com ciclo Red-Green-Refactor e cobertura 80%+.",
+                      "descricao":  "Guia o ciclo Red-Green-Refactor exigindo testes antes do código e cobertura mínima de 80% em branches, funções, linhas e statements. Define os tipos de teste (unit, integração, E2E) e uma lista obrigatória de edge cases. Inclui addendum de TDD guiado por evals com métricas pass@1, pass@3 e pass^3.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "tdd",
+                                   "testes",
+                                   "cobertura",
+                                   "red-green-refactor"
+                               ],
+                      "quando_usar":  "Use ao escrever novas features, corrigir bugs ou refatorar código com abordagem test-first.",
+                      "modelo":  null,
+                      "ferramentas":  null,
+                      "origem":  "local",
+                      "upstream_url":  null,
+                      "linhas":  98
+                  }
+              ]
+}

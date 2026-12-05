@@ -1,0 +1,105 @@
+﻿{
+    "grupo":  "G01",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "accessibility",
+                      "nome":  "Acessibilidade (WCAG 2.2)",
+                      "nome_original":  "accessibility",
+                      "descricao_curta":  "Auditoria e implementação de UI acessível no nível WCAG 2.2 AA para web, iOS e Android.",
+                      "descricao":  "Cobre os critérios WCAG 2.2 AA e o mapeamento para ARIA, SwiftUI e Compose. Inclui foco, contraste, tamanho de alvo, leitores de tela e checklist de auditoria.",
+                      "categoria":  "frontend",
+                      "tags":  [
+                                   "acessibilidade",
+                                   "wcag",
+                                   "aria",
+                                   "leitor-de-tela",
+                                   "teclado",
+                                   "ios-android"
+                               ],
+                      "quando_usar":  "Use ao construir ou auditar interfaces para conformidade WCAG, navegação por teclado ou leitores de tela.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  146
+                  },
+                  {
+                      "slug":  "agent-architecture-audit",
+                      "nome":  "Auditoria de Arquitetura de Agentes",
+                      "nome_original":  "agent-architecture-audit",
+                      "descricao_curta":  "Diagnóstico em 12 camadas de apps de agentes e LLM, com achados por severidade e plano de correção.",
+                      "descricao":  "Audita a pilha de 12 camadas de um agente, de prompt e memória a ferramentas e renderização. Entrega achados classificados por severidade e um plano de correção code-first.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "agentes",
+                                   "llm",
+                                   "diagnóstico",
+                                   "auditoria",
+                                   "memória",
+                                   "ferramentas"
+                               ],
+                      "quando_usar":  "Use quando um agente ou recurso LLM falha e a camada culpada é desconhecida, ou antes de publicar a pilha de agentes.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  257
+                  },
+                  {
+                      "slug":  "agent-browser",
+                      "nome":  "Agent Browser",
+                      "nome_original":  "agent-browser",
+                      "descricao_curta":  "CLI de automação de navegador para agentes de IA, com snapshots da árvore de acessibilidade.",
+                      "descricao":  "Automatiza Chrome/Chromium via CDP com snapshots da árvore de acessibilidade e referências @eN. Cobre formulários, screenshots, sessões, apps Electron, Slack e testes exploratórios.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "navegador",
+                                   "automação",
+                                   "agente",
+                                   "testes",
+                                   "screenshots",
+                                   "electron"
+                               ],
+                      "quando_usar":  "Use para abrir sites, preencher formulários, testar web apps, capturar telas ou automatizar qualquer tarefa no navegador.",
+                      "origem":  "Vercel Labs",
+                      "upstream_url":  "https://github.com/vercel-labs/agent-browser",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  51
+                  },
+                  {
+                      "slug":  "agent-harness-construction",
+                      "nome":  "Construção de Harness de Agentes",
+                      "nome_original":  "agent-harness-construction",
+                      "descricao_curta":  "Projeta espaço de ações, ferramentas e observações de agentes para elevar a taxa de conclusão.",
+                      "descricao":  "Define nomes, schemas e granularidade de ferramentas, além do formato de observação e recuperação de erros. Também trata orçamento de contexto, padrões ReAct/function-calling e métricas de conclusão.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "agentes",
+                                   "ferramentas",
+                                   "prompt",
+                                   "contexto",
+                                   "avaliação"
+                               ],
+                      "quando_usar":  "Use ao definir ou revisar o conjunto de ferramentas, o espaço de ações ou o formato de observação de um agente.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  74
+                  }
+              ]
+}

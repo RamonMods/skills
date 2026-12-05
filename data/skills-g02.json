@@ -1,0 +1,108 @@
+﻿{
+    "grupo":  "G02",
+    "gerado_em":  "2026-12-05",
+    "itens":  [
+                  {
+                      "slug":  "agentic-engineering",
+                      "nome":  "Engenharia agêntica",
+                      "nome_original":  "Agentic Engineering",
+                      "descricao_curta":  "Executa engenharia com agentes: evals primeiro, decomposição de tarefas e roteamento de modelo por custo.",
+                      "descricao":  "Define critérios de conclusão e divide o trabalho em unidades verificáveis antes de delegar a agentes. Usa loop de evals, revisão focada em invariantes e disciplina de custo por tarefa. Roteia tiers de modelo conforme a complexidade.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "agentes",
+                                   "engenharia",
+                                   "evals",
+                                   "decomposicao",
+                                   "custo"
+                               ],
+                      "quando_usar":  "Use ao planejar ou executar trabalho de engenharia que agentes farão de ponta a ponta.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  64
+                  },
+                  {
+                      "slug":  "agent-introspection-debugging",
+                      "nome":  "Depuração introspectiva de agente",
+                      "nome_original":  "Agent Introspection Debugging",
+                      "descricao_curta":  "Diagnostica falhas de agente com captura, causa raiz, recuperação contida e relatório de introspecção.",
+                      "descricao":  "Workflow de quatro fases para agente que falha em loop, estoura contexto ou repete ferramenta. Captura o estado, classifica o padrão de falha, aplica a menor recuperação segura e registra relatório legível. Evita retry cego e escalada sem evidência.",
+                      "categoria":  "ia",
+                      "tags":  [
+                                   "agentes",
+                                   "depuracao",
+                                   "falhas",
+                                   "recuperacao",
+                                   "contexto"
+                               ],
+                      "quando_usar":  "Use quando uma execução de agente falhar repetidamente e você precisar de diagnóstico reproduzível em vez de retry.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  154
+                  },
+                  {
+                      "slug":  "agent-security-hardening",
+                      "nome":  "Endurecimento de segurança de agente",
+                      "nome_original":  "Agent Security Hardening",
+                      "descricao_curta":  "Endurece fronteiras onde agentes convertem conteúdo não confiável em arquivos, rede, memória e ferramentas.",
+                      "descricao":  "Mapeia fronteiras de confiança e aplica validação no ponto de ação, contenção de filesystem, proteção de credenciais e limite de saída de ferramentas. Exige evidência de teste no entry point real antes de declarar o framework endurecido. Cobre agentes autônomos, gateways de ferramentas e isolamento multi-tenant.",
+                      "categoria":  "seguranca",
+                      "tags":  [
+                                   "agentes",
+                                   "seguranca",
+                                   "credenciais",
+                                   "sandbox",
+                                   "multi-tenant"
+                               ],
+                      "quando_usar":  "Use ao construir ou revisar runtime de agente, worker autônomo, gateway de ferramentas ou serviço de memória.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  true,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md"
+                                   ],
+                      "linhas":  177
+                  },
+                  {
+                      "slug":  "agent-self-evaluation",
+                      "nome":  "Autoavaliação de agente",
+                      "nome_original":  "Agent Self-Evaluation",
+                      "descricao_curta":  "Avalia a própria entrega em 5 eixos com nota de 1 a 5 e evidência concreta por critério.",
+                      "descricao":  "Após tarefa não trivial, o agente pontua acurácia, completude, clareza, acionabilidade e concisão. Cada nota abaixo de 5 exige evidência específica do gap. Gera relatório estruturado com melhorias priorizadas.",
+                      "categoria":  "qualidade",
+                      "tags":  [
+                                   "agentes",
+                                   "avaliacao",
+                                   "qualidade",
+                                   "rubrica",
+                                   "evidencia"
+                               ],
+                      "quando_usar":  "Use ao concluir tarefa não trivial para revisar a própria saída antes de o usuário apontar falhas.",
+                      "origem":  "ECC",
+                      "upstream_url":  "https://github.com/affaan-m/ECC",
+                      "destaque":  false,
+                      "tem_mcp":  false,
+                      "arquivos":  [
+                                       "SKILL.md",
+                                       "examples/high-score-example.md",
+                                       "examples/low-score-example.md",
+                                       "references/evaluation-criteria.md",
+                                       "references/hook-integration.md",
+                                       "scripts/evaluate.py",
+                                       "templates/evaluation-report.md"
+                                   ],
+                      "linhas":  191
+                  }
+              ]
+}
