@@ -72,7 +72,14 @@
 
   function aplicarTema(t, persistir = true) {
     site.dataset.theme = t;
-    if (persistir) salvarTema(t);
+    if (persistir) {
+      salvarTema(t);
+      const url = new URL(location.href);
+      if (url.searchParams.has("tema")) {
+        url.searchParams.delete("tema");
+        history.replaceState(null, "", url.pathname + url.search);
+      }
+    }
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
       const escuro = t === "dark" || (t !== "light" && m.media.includes("dark"));
       m.content = escuro ? "#0c0c0c" : "#fbfbfb";
@@ -107,37 +114,59 @@
 
     const frame = $("main");
     const footer = $("footer");
+    const skip = $("[data-component='skip-link']");
+    const topbarLogo = $("[data-component='topbar'] [data-slot='logo']");
+    const topbarGithub = $("[data-component='topbar'] [data-component='github-link']");
+    const foraDoPainel = [frame, footer, skip, topbarLogo, topbarGithub].filter(Boolean);
 
-    function abrir(aberto) {
+    function abrir(aberto, devolverFoco = false) {
       botao.setAttribute("aria-expanded", String(aberto));
       botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
       if (aberto) {
         sheet.setAttribute("data-open", "");
         document.documentElement.style.overflow = "hidden";
-        if (frame) frame.setAttribute("inert", "");
-        if (footer) footer.setAttribute("inert", "");
+        foraDoPainel.forEach((el) => el.setAttribute("inert", ""));
         const primeiro = sheet.querySelector("a");
         if (primeiro) primeiro.focus();
       } else {
         sheet.removeAttribute("data-open");
         document.documentElement.style.overflow = "";
-        if (frame) frame.removeAttribute("inert");
-        if (footer) footer.removeAttribute("inert");
+        foraDoPainel.forEach((el) => el.removeAttribute("inert"));
+        if (devolverFoco) botao.focus();
       }
     }
 
     botao.addEventListener("click", () => abrir(botao.getAttribute("aria-expanded") !== "true"));
     sheet.addEventListener("click", (e) => {
-      if (e.target.closest("a") || !e.target.closest('[data-slot="panel"]')) abrir(false);
+      if (e.target.closest("a")) {
+        abrir(false);
+        return;
+      }
+      if (!e.target.closest('[data-slot="panel"]')) abrir(false, true);
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && botao.getAttribute("aria-expanded") === "true") {
-        abrir(false);
-        botao.focus();
+        abrir(false, true);
+        return;
+      }
+      if (e.key !== "Tab" || botao.getAttribute("aria-expanded") !== "true") return;
+      const focaveis = $$(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        sheet
+      ).filter((el) => el.offsetParent !== null);
+      if (!focaveis.length) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primeiro.focus();
       }
     });
-    window.matchMedia("(min-width: 60.0625rem)").addEventListener("change", (e) => {
-      if (e.matches) abrir(false);
+    window.matchMedia("(min-width: 60rem)").addEventListener("change", (e) => {
+      if (e.matches) abrir(false, true);
     });
   }
 
@@ -167,6 +196,9 @@
     }
   }
 
+  const movimento = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
   function navegarPara(hash) {
     const raw = String(hash || "").replace(/^#/, "");
     if (!raw) return false;
@@ -187,7 +219,12 @@
       render();
     }
     const destino = document.getElementById(rota);
-    if (destino) destino.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (destino) {
+      destino.scrollIntoView({ behavior: movimento(), block: "start" });
+      const alvo = destino.querySelector("h1, h2, h3") || destino;
+      if (!alvo.hasAttribute("tabindex")) alvo.setAttribute("tabindex", "-1");
+      alvo.focus({ preventScroll: true });
+    }
     escreverURL();
     return Boolean(destino);
   }
@@ -243,7 +280,9 @@
       }
     };
     for (const [tipo, itens] of grupos) {
+      if (!Array.isArray(itens)) continue;
       for (const item of itens) {
+        if (!item || typeof item !== "object") continue;
         lista.push({
           tipo,
           slug: item.slug || "",
@@ -305,9 +344,9 @@
   }
 
   function cardHTML(item) {
-    const tags = item.tags.slice(0, 4).map((t) => `<span>${escapar(t)}</span>`).join("");
+    const tags = item.tags.slice(0, 4).map((t) => `<span title="${escapar(t)}">${escapar(t)}</span>`).join("");
     return `<li class="catalog-card" data-tipo="${item.tipo}" data-categoria="${item.categoria}">
-<a href="${escapar(item.url)}" target="_blank" rel="noopener noreferrer">
+<a href="${escapar(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapar(item.nome)} (${TIPOS[item.tipo] || item.tipo})">
 <div class="catalog-card-head"><span class="catalog-card-tipo">${TIPOS[item.tipo] || item.tipo}</span><span class="catalog-card-origem">${escapar(item.origem)}</span></div>
 <h3>${escapar(item.nome)}</h3>
 <p>${escapar(item.descricao)}</p>
@@ -321,6 +360,7 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     const status = $("#catalog-status");
     const more = $("#catalog-more");
     if (!grid) return;
+    grid.removeAttribute("aria-busy");
 
     const resultado = filtrar();
     const mostrados = resultado.slice(0, estado.visiveis);
@@ -347,8 +387,13 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     });
 
     if (more) {
+      const focado = document.activeElement === more;
       more.hidden = resultado.length <= estado.visiveis;
       more.textContent = `Mostrar mais (${Math.max(0, resultado.length - estado.visiveis)})`;
+      if (more.hidden && focado) {
+        const ultimo = grid.querySelector(".catalog-card:last-child a");
+        if (ultimo) ultimo.focus();
+      }
     }
 
     $$("#filtro-tipo button").forEach((b) => {
@@ -380,7 +425,6 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
           estado.visiveis = PAGINA;
           render();
           escreverURL();
-          input.blur();
         }
       });
     }
@@ -421,13 +465,14 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
         const busca = $("#catalog-search");
         if (busca) {
           e.preventDefault();
-          document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById("catalogo")?.scrollIntoView({ behavior: movimento(), block: "start" });
           busca.focus({ preventScroll: true });
         }
       }
     });
 
     window.addEventListener("hashchange", () => {
+      if (!location.hash.startsWith("#catalogo")) return;
       estado.tipo = "all";
       estado.categoria = "all";
       estado.q = "";
@@ -436,7 +481,7 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
       lerURL();
       render();
       if (location.hash.startsWith("#catalogo")) {
-        document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById("catalogo")?.scrollIntoView({ behavior: movimento(), block: "start" });
       }
       escreverURL();
     });
@@ -453,8 +498,8 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
       const card = track.querySelector("[data-component='product-card']");
       return card ? card.getBoundingClientRect().width + 16 : 320;
     };
-    prev.addEventListener("click", () => track.scrollBy({ left: -passo(), behavior: "smooth" }));
-    next.addEventListener("click", () => track.scrollBy({ left: passo(), behavior: "smooth" }));
+    prev.addEventListener("click", () => track.scrollBy({ left: -passo(), behavior: movimento() }));
+    next.addEventListener("click", () => track.scrollBy({ left: passo(), behavior: movimento() }));
 
     const atualizar = () => {
       const max = track.scrollWidth - track.clientWidth - 2;
@@ -490,18 +535,30 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     ligarNavegacao();
     ligarControles();
 
+    const grid = $("#catalog-grid");
+    const status = $("#catalog-status");
+    if (grid) {
+      grid.setAttribute("aria-busy", "true");
+      if (!grid.querySelector(".catalog-card")) {
+        grid.innerHTML = `<li class="catalog-empty">Carregando catálogo…</li>`;
+      }
+    }
+    if (status) status.textContent = "Carregando catálogo…";
+
     try {
       const resposta = await fetch("data/catalog.json");
       if (!resposta.ok) throw new Error("HTTP " + resposta.status);
       const catalogo = await resposta.json();
+      if (!catalogo || typeof catalogo !== "object" || Array.isArray(catalogo)) {
+        throw new Error("formato inesperado");
+      }
       estado.itens = normalizar(catalogo);
       render();
     } catch (erro) {
-      const grid = $("#catalog-grid");
       if (grid) {
+        grid.removeAttribute("aria-busy");
         grid.innerHTML = `<li class="catalog-empty">Não foi possível carregar o catálogo (${escapar(erro.message)}). Abra o site por um servidor HTTP, não por file://.</li>`;
       }
-      const status = $("#catalog-status");
       if (status) status.textContent = "Falha ao carregar";
       console.error("Catálogo:", erro);
     }

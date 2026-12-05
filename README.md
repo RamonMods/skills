@@ -61,6 +61,12 @@ O catálogo navegável é uma página estática em [`site/index.html`](site/inde
 
 O repositório é público. Os links para `github.com/RamonMods/skills` (skills locais e CTAs) abrem para qualquer pessoa. O site publicado fica em `https://skillscode.pages.dev/`.
 
+### Requisitos
+
+- Node.js 22.12+ (para `npx wrangler`)
+- PowerShell 5.1+
+- Conta no Cloudflare com o projeto `skillscode` e um API token com permissão `Cloudflare Pages:Edit`
+
 Para rodar localmente:
 
 ```powershell
@@ -75,13 +81,15 @@ O site está publicado em `https://skillscode.pages.dev/`. Esse domínio aparece
 
 ### Publicar
 
-O projeto **skills** já existe no Cloudflare Pages. O deploy atual foi feito por Direct Upload:
+O projeto **skillscode** já existe no Cloudflare Pages. O deploy atual foi feito por Direct Upload:
 
 ```powershell
-npx wrangler pages deploy site --project-name=skills --branch=main
+npx wrangler pages deploy site --project-name=skillscode --branch=main
 ```
 
-Para deploy automático a cada push, conecte `RamonMods/skills` no dashboard: branch `main`, framework `None`, build command vazio, output `site`.
+O comando usa `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no ambiente. O token expira; gere outro no dashboard em **My Profile → API Tokens**.
+
+Direct Upload e Git integration são caminhos separados: conectar o repositório no dashboard cria outro projeto. Para deploy automático a cada push, conecte `RamonMods/skills` no dashboard com branch `main`, framework `None`, build command vazio e output `site`.
 
 Alternativas:
 
@@ -92,15 +100,18 @@ Alternativas:
 
 A coluna **Itens** da tabela de origens conta todos os tipos (skills, agentes, comandos, MCPs e plugins). O `data/origens.md` mapeia apenas as 133 skills.
 
-Headers de segurança (Cloudflare Pages e Netlify leem `_headers`; no Vercel, use a mesma CSP em `vercel.json`):
+Headers de segurança e cache ficam em [`site/_headers`](site/_headers). O Cloudflare Pages lê o arquivo no deploy; em outro host estático, replique os mesmos valores no painel.
 
 ```http
-Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-BswM+Jo8sy8SCCrHam2bRU+4cZiPfCodZEIvceGzK3s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-yEz2ols4FybGQUQux0zG2xTuXtSxsJ4jFe3VuQ0WpRg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
 X-Frame-Options: DENY
 Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Strict-Transport-Security: max-age=31536000
+Vary: Accept-Encoding
 ```
 
 O hash da CSP é do único `<script>` executável inline (bootstrap de tema). O JSON-LD não conta. Se o bootstrap mudar, o hash muda.
@@ -129,9 +140,9 @@ data/                 fontes do catálogo
   qa/                 relatórios internos de QA (fora do publish e do git)
   replica/            material bruto de pesquisa (fora do publish e do git)
 skills-local/         skills sem upstream público, mantidas neste repositório
-build-catalog.ps1     consolida os JSONs em data/catalog.json
-normalize.ps1         normaliza categorias e origens; limita descrições curtas a 140 caracteres
-apply-origens.ps1     aplica origem e upstream_url
+build-catalog.ps1     consolida os JSONs em data/catalog.json (caminho reproduzível)
+normalize.ps1         legado: normaliza categorias/origens e pode reduzir o catálogo; não use no consolidado
+apply-origens.ps1     legado: reaplica origem/upstream_url; use apenas em lote novo
 serve.ps1             servidor HTTP local
 # publish.ps1, cdp.ps1, shot.ps1 e debug-origens.ps1 sao ferramentas locais, fora do publish
 ```
