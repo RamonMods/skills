@@ -1,4 +1,4 @@
-/* Catálogo de skills — comportamento em JS puro.
+﻿/* Catálogo de skills — comportamento em JS puro.
    Depende de data/catalog.json servido por HTTP. */
 (() => {
   "use strict";
@@ -683,7 +683,7 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     render();
 
     try {
-      const resposta = await fetch("data/catalog.json");
+      const resposta = await fetch("/data/catalog.json");
       if (!resposta.ok) throw new Error("HTTP " + resposta.status);
       const catalogo = await resposta.json();
       if (!catalogo || typeof catalogo !== "object" || Array.isArray(catalogo)) {
