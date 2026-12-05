@@ -47,16 +47,32 @@
     dark: "Tema escuro"
   };
 
+  function lerTemaSalvo() {
+    try {
+      return localStorage.getItem("opencode-theme");
+    } catch {
+      return null;
+    }
+  }
+
+  function salvarTema(t) {
+    try {
+      localStorage.setItem("opencode-theme", t);
+    } catch {
+      /* armazenamento bloqueado: segue sem persistir */
+    }
+  }
+
   function temaAtual() {
     const q = new URLSearchParams(location.search).get("tema");
     if (THEMES.includes(q)) return q;
-    const t = localStorage.getItem("opencode-theme");
+    const t = lerTemaSalvo();
     return THEMES.includes(t) ? t : "system";
   }
 
   function aplicarTema(t, persistir = true) {
     site.dataset.theme = t;
-    if (persistir) localStorage.setItem("opencode-theme", t);
+    if (persistir) salvarTema(t);
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
       const escuro = t === "dark" || (t !== "light" && m.media.includes("dark"));
       m.content = escuro ? "#0c0c0c" : "#fbfbfb";
@@ -76,7 +92,7 @@
     const toggle = $("[data-component='theme-toggle'] [data-slot='cycle']");
     if (toggle) {
       toggle.addEventListener("click", () => {
-        const atual = temaAtual();
+        const atual = THEMES.includes(site.dataset.theme) ? site.dataset.theme : temaAtual();
         aplicarTema(THEMES[(THEMES.indexOf(atual) + 1) % THEMES.length]);
       });
     }
@@ -100,6 +116,8 @@
         document.documentElement.style.overflow = "hidden";
         if (frame) frame.setAttribute("inert", "");
         if (footer) footer.setAttribute("inert", "");
+        const primeiro = sheet.querySelector("a");
+        if (primeiro) primeiro.focus();
       } else {
         sheet.removeAttribute("data-open");
         document.documentElement.style.overflow = "";
@@ -110,7 +128,7 @@
 
     botao.addEventListener("click", () => abrir(botao.getAttribute("aria-expanded") !== "true"));
     sheet.addEventListener("click", (e) => {
-      if (e.target.closest("a")) abrir(false);
+      if (e.target.closest("a") || !e.target.closest('[data-slot="panel"]')) abrir(false);
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && botao.getAttribute("aria-expanded") === "true") {
@@ -470,13 +488,13 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     ligarPlaceholder();
     lerURL();
     ligarNavegacao();
+    ligarControles();
 
     try {
       const resposta = await fetch("data/catalog.json");
       if (!resposta.ok) throw new Error("HTTP " + resposta.status);
       const catalogo = await resposta.json();
       estado.itens = normalizar(catalogo);
-      ligarControles();
       render();
     } catch (erro) {
       const grid = $("#catalog-grid");

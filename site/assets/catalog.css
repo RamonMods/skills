@@ -11,6 +11,8 @@
   --logo-height: 1.75rem;
   --logo-gap: calc(var(--top) + 8px);
   --content-top: calc(var(--top) + var(--logo-height) + var(--logo-gap));
+  --border-control: light-dark(#8f8f8f, #6b6b6b);
+  --nav-marker: var(--text-weak);
 }
 
 /* catalogo ocupa a largura toda do bloco */
@@ -198,7 +200,7 @@ main [id] {
   position: relative;
   display: flex;
   align-items: center;
-  border: 1px solid light-dark(#8f8f8f, #6b6b6b);
+  border: 1px solid var(--border-control);
   background: var(--bg);
   height: 2.75rem;
   transition: border-color .15s ease;
@@ -272,7 +274,7 @@ fieldset.catalog-filters {
   line-height: 1;
   color: var(--text-weak);
   background: transparent;
-  border: 1px solid light-dark(#8f8f8f, #6b6b6b);
+  border: 1px solid var(--border-control);
   padding: .5rem .625rem;
   cursor: pointer;
   display: inline-flex;
@@ -463,10 +465,13 @@ fieldset.catalog-filters {
   font-size: var(--fs-micro, .6875rem);
   color: var(--text-strong);
   background: transparent;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   padding: .75rem 1.25rem;
   cursor: pointer;
   transition: border-color .15s ease, background-color .15s ease;
+}
+[data-site] .catalog-more {
+  border: 1px solid var(--border-control);
 }
 .catalog-more:hover {
   border-color: var(--border-strong);
