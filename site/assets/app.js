@@ -396,11 +396,26 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     atualizar();
   }
 
+  /* placeholder curto quando o campo nao cabe no mobile */
+  function ligarPlaceholder() {
+    const campo = $("#catalog-search");
+    if (!campo) return;
+    const curto = "Buscar no catálogo…";
+    const completo = campo.getAttribute("placeholder") || "";
+    const mq = window.matchMedia("(max-width: 40rem)");
+    const aplicar = () => {
+      campo.setAttribute("placeholder", mq.matches ? curto : completo);
+    };
+    mq.addEventListener("change", aplicar);
+    aplicar();
+  }
+
   /* ---------------- boot ---------------- */
   async function iniciar() {
     ligarTema();
     ligarMenu();
     ligarCarrossel();
+    ligarPlaceholder();
     lerURL();
 
     try {

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skills-3zs.pages.dev/sitemap.xml
+Sitemap: https://skillscode.pages.dev/sitemap.xml

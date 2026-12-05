@@ -326,7 +326,7 @@ fieldset.catalog-filters {
 @media (min-width: 60.0625rem) {
   .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 80rem) {
+@media (min-width: 90rem) {
   .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .catalog-card {

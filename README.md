@@ -42,7 +42,7 @@ Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto orig
 | Superpowers | 3 | https://github.com/obra/superpowers |
 | Anthropic | 3 | https://github.com/anthropics/skills |
 | Caveman | 3 | https://github.com/JuliusBrussee/caveman |
-| local (Ramon) | 3 | `skills-local/` neste repositório (privado; o link exige acesso) |
+| local (Ramon) | 3 | `skills-local/` neste repositório |
 | REA | 2 | https://github.com/morluto/rea |
 | thedotmack | 2 | https://github.com/thedotmack/claude-mem |
 | Addy Osmani | 1 | https://github.com/addyosmani/agent-skills |
@@ -59,7 +59,7 @@ Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto orig
 
 O catálogo navegável é uma página estática em [`site/index.html`](site/index.html), com busca, filtros por tipo e categoria, tema claro/escuro e links diretos.
 
-O repositório é privado. Os links para `github.com/RamonMods/skills` (skills locais e CTAs) só abrem para quem tem acesso. Para o público, use a URL publicada `https://skills-3zs.pages.dev/` ou torne o repositório público.
+O repositório é público. Os links para `github.com/RamonMods/skills` (skills locais e CTAs) abrem para qualquer pessoa. O site publicado fica em `https://skillscode.pages.dev/`.
 
 Para rodar localmente:
 
@@ -71,7 +71,7 @@ Abrir `http://127.0.0.1:8765/`. O site precisa de um servidor HTTP porque carreg
 
 ### Domínio
 
-O site está publicado em `https://skills-3zs.pages.dev/`. Esse domínio aparece no `canonical`, no `og:url`, nas tags de imagem, no JSON-LD, no `robots.txt` e no `sitemap.xml`. Se trocar de domínio, atualize esses arquivos e rode o deploy de novo.
+O site está publicado em `https://skillscode.pages.dev/`. Esse domínio aparece no `canonical`, no `og:url`, nas tags de imagem, no JSON-LD, no `robots.txt` e no `sitemap.xml`. Se trocar de domínio, atualize esses arquivos e rode o deploy de novo.
 
 ### Publicar
 
@@ -88,7 +88,7 @@ Alternativas:
 - **Netlify** — conectar o repositório e publicar a pasta `site` (sem build).
 - **Vercel** — importar o repositório e definir `site` como output directory.
 - **Qualquer host estático** — subir o conteúdo de `site/` mantendo a estrutura de pastas.
-- **GitHub Pages** — não use neste repositório: ele é privado e o plano atual não publica Pages em repositório privado.
+- **GitHub Pages** — funciona agora que o repositório é público, mas o site oficial é o Cloudflare Pages em `https://skillscode.pages.dev/`.
 
 A coluna **Itens** da tabela de origens conta todos os tipos (skills, agentes, comandos, MCPs e plugins). O `data/origens.md` mapeia apenas as 133 skills.
 
