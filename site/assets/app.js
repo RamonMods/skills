@@ -36,7 +36,9 @@
     tipo: "all",
     categoria: "all",
     q: "",
-    visiveis: PAGINA
+    visiveis: PAGINA,
+    carregando: true,
+    erro: null
   };
 
   /* ---------------- tema ---------------- */
@@ -180,8 +182,8 @@
     const tipo = params.get("tipo");
     const categoria = params.get("categoria");
     const q = params.get("q");
-    if (tipo && (tipo === "all" || TIPOS[tipo])) estado.tipo = tipo;
-    if (categoria && (categoria === "all" || CATEGORIAS[categoria])) estado.categoria = categoria;
+    if (tipo && (tipo === "all" || Object.hasOwn(TIPOS, tipo))) estado.tipo = tipo;
+    if (categoria && (categoria === "all" || Object.hasOwn(CATEGORIAS, categoria))) estado.categoria = categoria;
     if (q) {
       estado.q = q;
       const input = $("#catalog-search");
@@ -203,17 +205,23 @@
     const raw = String(hash || "").replace(/^#/, "");
     if (!raw) return false;
     const [rota, query] = raw.split("?");
-    if (rota === "catalogo" && query) {
-      const params = new URLSearchParams(query);
-      const tipo = params.get("tipo");
-      const categoria = params.get("categoria");
-      const termo = params.get("q");
-      if (tipo && (tipo === "all" || TIPOS[tipo])) estado.tipo = tipo;
-      if (categoria && (categoria === "all" || CATEGORIAS[categoria])) estado.categoria = categoria;
-      if (termo !== null) {
-        estado.q = termo;
-        const input = $("#catalog-search");
-        if (input) input.value = termo;
+    if (rota === "catalogo") {
+      estado.tipo = "all";
+      estado.categoria = "all";
+      estado.q = "";
+      const inputBusca = $("#catalog-search");
+      if (inputBusca) inputBusca.value = "";
+      if (query) {
+        const params = new URLSearchParams(query);
+        const tipo = params.get("tipo");
+        const categoria = params.get("categoria");
+        const termo = params.get("q");
+        if (tipo && (tipo === "all" || Object.hasOwn(TIPOS, tipo))) estado.tipo = tipo;
+        if (categoria && (categoria === "all" || Object.hasOwn(CATEGORIAS, categoria))) estado.categoria = categoria;
+        if (termo !== null) {
+          estado.q = termo;
+          if (inputBusca) inputBusca.value = termo;
+        }
       }
       estado.visiveis = PAGINA;
       render();
@@ -360,6 +368,18 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     const status = $("#catalog-status");
     const more = $("#catalog-more");
     if (!grid) return;
+    if (estado.carregando) {
+      grid.innerHTML = `<li class="catalog-empty">Carregando catálogo…</li>`;
+      if (status) status.textContent = "Carregando catálogo…";
+      if (more) more.hidden = true;
+      return;
+    }
+    if (estado.erro) {
+      grid.innerHTML = `<li class="catalog-empty">Não foi possível carregar o catálogo (${escapar(estado.erro.message)}). Abra o site por um servidor HTTP, não por file://.</li>`;
+      if (status) status.textContent = "Falha ao carregar";
+      if (more) more.hidden = true;
+      return;
+    }
     grid.removeAttribute("aria-busy");
 
     const resultado = filtrar();
@@ -461,6 +481,8 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
         alvo instanceof HTMLElement &&
         (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || alvo.isContentEditable);
       if (digitando) return;
+      const menu = $("[data-component='menu-toggle']");
+      if (menu && menu.getAttribute("aria-expanded") === "true") return;
       if (e.key === "/" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) {
         const busca = $("#catalog-search");
         if (busca) {
@@ -545,6 +567,8 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     }
     if (status) status.textContent = "Carregando catálogo…";
 
+    estado.carregando = true;
+    estado.erro = null;
     try {
       const resposta = await fetch("data/catalog.json");
       if (!resposta.ok) throw new Error("HTTP " + resposta.status);
@@ -552,9 +576,13 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
       if (!catalogo || typeof catalogo !== "object" || Array.isArray(catalogo)) {
         throw new Error("formato inesperado");
       }
+      estado.carregando = false;
+      estado.erro = null;
       estado.itens = normalizar(catalogo);
       render();
     } catch (erro) {
+      estado.carregando = false;
+      estado.erro = erro;
       if (grid) {
         grid.removeAttribute("aria-busy");
         grid.innerHTML = `<li class="catalog-empty">Não foi possível carregar o catálogo (${escapar(erro.message)}). Abra o site por um servidor HTTP, não por file://.</li>`;
