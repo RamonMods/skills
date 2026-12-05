@@ -62,26 +62,23 @@ $catalog.totais = [ordered]@{
     total    = $catalog.skills.Count + $catalog.agents.Count + $catalog.commands.Count + $catalog.mcps.Count + $catalog.plugins.Count
 }
 
+$todas = @($catalog.skills) + @($catalog.agents) + @($catalog.commands) + @($catalog.mcps) + @($catalog.plugins)
 $catalog.categorias = @(
-    $catalog.skills | Group-Object categoria | Sort-Object Count -Descending |
+    $todas | Group-Object categoria | Sort-Object Count -Descending |
         ForEach-Object { [ordered]@{ nome = $_.Name; total = $_.Count } }
 )
 
 $out = Join-Path $data "catalog.json"
-$catalog | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $out -Encoding UTF8
+$json = $catalog | ConvertTo-Json -Depth 12
+[System.IO.File]::WriteAllText($out, $json, (New-Object System.Text.UTF8Encoding($false)))
 
-# Copia para o site (fetch relativo funciona em qualquer host estático)
+# Copia para o site (fetch relativo funciona em qualquer host estatico)
 $siteData = Join-Path $root "site\data"
 New-Item -ItemType Directory -Force -Path $siteData | Out-Null
 Copy-Item -LiteralPath $out -Destination (Join-Path $siteData "catalog.json") -Force
 
-# Substitui o total no HTML
-$indexPath = Join-Path $root "site\index.html"
-if (Test-Path $indexPath) {
-    $html = Get-Content -LiteralPath $indexPath -Raw -Encoding UTF8
-    $html = $html -replace '<\?= ITENS \?>', $catalog.totais.total
-    Set-Content -LiteralPath $indexPath -Value $html -Encoding UTF8 -NoNewline
-}
+# Os totais de site/index.html sao hardcoded; atualize-os manualmente apos o build.
+Write-Host "Atualize os totais de site/index.html manualmente."
 
 "catalog.json gerado: {0}" -f $out
 $catalog.totais | Format-List

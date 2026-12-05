@@ -3,5 +3,7 @@ node_modules/
 *.token
 .env
 .env.*
+data/replica/
+data/qa/
 Thumbs.db
 .DS_Store

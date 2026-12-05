@@ -56,7 +56,8 @@ foreach ($bloco in $blocos) {
         if ($l -match '^\s*[a-z0-9][a-z0-9-]*(, [a-z0-9][a-z0-9-]*){2,}\s*$') { $lista = $l.Trim(); break }
         if ($l -match '^\s*([a-z0-9][a-z0-9-]*)\s*$') {
             $cand = $Matches[1]
-            if (Test-Path (Join-Path "C:\Users\ramon\.config\opencode\skills" $cand)) { $lista = $cand; break }
+            $skillsRoot = Join-Path $env:USERPROFILE ".config\opencode\skills"
+            if (Test-Path (Join-Path $skillsRoot $cand)) { $lista = $cand; break }
         }
     }
     if (-not $lista) { continue }

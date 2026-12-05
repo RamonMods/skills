@@ -165,6 +165,14 @@
       ["mcps", catalogo.mcps || []],
       ["plugins", catalogo.plugins || []]
     ];
+    const urlSegura = (valor) => {
+      try {
+        const u = new URL(String(valor));
+        return u.protocol === "https:" ? u.href : "https://github.com/RamonMods/skills";
+      } catch {
+        return "https://github.com/RamonMods/skills";
+      }
+    };
     for (const [tipo, itens] of grupos) {
       for (const item of itens) {
         lista.push({
@@ -175,7 +183,7 @@
           categoria: CATEGORIAS[item.categoria] ? item.categoria : "meta",
           tags: Array.isArray(item.tags) ? item.tags : [],
           origem: item.origem || "local",
-          url: item.upstream_url || "https://github.com/RamonMods/skills",
+          url: urlSegura(item.upstream_url || "https://github.com/RamonMods/skills"),
           destaque: Boolean(item.destaque)
         });
       }
@@ -185,27 +193,27 @@
 
   function buscar(item, termo) {
     if (!termo) return true;
-    const alvo = [
-      item.nome,
-      item.slug,
-      item.descricao,
-      item.categoria,
-      item.origem,
-      TIPOS[item.tipo],
-      ...item.tags
-    ].join(" ").toLowerCase();
-    return termo
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
+    const normal = (s) =>
+      String(s)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[-_]+/g, " ");
+    const alvo = normal(
+      [
+        item.nome,
+        item.slug,
+        item.descricao,
+        item.categoria,
+        item.origem,
+        TIPOS[item.tipo],
+        ...item.tags
+      ].join(" ")
+    );
+    return normal(termo)
       .split(/\s+/)
       .filter(Boolean)
-      .every((parte) =>
-        alvo
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .includes(parte)
-      );
+      .every((parte) => alvo.includes(parte));
   }
 
   function filtrar() {
@@ -223,13 +231,14 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function cardHTML(item) {
     const tags = item.tags.slice(0, 4).map((t) => `<span>${escapar(t)}</span>`).join("");
     return `<li class="catalog-card" data-tipo="${item.tipo}" data-categoria="${item.categoria}">
-<a href="${escapar(item.url)}" target="_blank" rel="noopener">
+<a href="${escapar(item.url)}" target="_blank" rel="noopener noreferrer">
 <div class="catalog-card-head"><span class="catalog-card-tipo">${TIPOS[item.tipo] || item.tipo}</span><span class="catalog-card-origem">${escapar(item.origem)}</span></div>
 <h3>${escapar(item.nome)}</h3>
 <p>${escapar(item.descricao)}</p>
@@ -260,6 +269,13 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
           ? `<strong>${total}</strong> itens`
           : `<strong>${resultado.length}</strong> de ${total} itens`;
     }
+
+    $$("[data-count]").forEach((el) => {
+      const chave = el.dataset.count;
+      el.textContent = String(
+        chave === "all" ? estado.itens.length : estado.itens.filter((i) => i.tipo === chave).length
+      );
+    });
 
     if (more) {
       more.hidden = resultado.length <= estado.visiveis;
@@ -388,7 +404,7 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     lerURL();
 
     try {
-      const resposta = await fetch("data/catalog.json", { cache: "no-cache" });
+      const resposta = await fetch("data/catalog.json");
       if (!resposta.ok) throw new Error("HTTP " + resposta.status);
       const catalogo = await resposta.json();
       estado.itens = normalizar(catalogo);

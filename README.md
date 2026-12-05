@@ -2,7 +2,7 @@
 
 Catálogo em português de **skills**, **agentes**, **comandos**, **MCPs** e **plugins** para agentes de código.
 
-Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto original de cada item. O link leva sempre à versão mais recente.
+Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto original de cada item. O link leva ao projeto original de cada item.
 
 **175 itens · 18 origens · 10 categorias**
 
@@ -21,16 +21,16 @@ Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto orig
 
 | Categoria | Itens |
 |---|---:|
-| meta | 56 |
-| qualidade | 39 |
-| frontend | 28 |
-| ia | 12 |
-| devops | 8 |
-| mobile | 8 |
+| meta | 55 |
+| qualidade | 41 |
+| frontend | 26 |
+| ia | 11 |
+| mobile | 10 |
 | backend | 8 |
+| devops | 7 |
 | segurança | 7 |
+| produto | 5 |
 | dados | 5 |
-| produto | 4 |
 
 ### Origens
 
@@ -38,11 +38,11 @@ Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto orig
 |---|---:|---|
 | ECC | 116 | https://github.com/affaan-m/ECC |
 | Matt Pocock | 28 | https://github.com/mattpocock/skills |
-| Vercel Labs | 6 | https://github.com/vercel-labs |
+| Vercel Labs | 6 | 3 repositórios: [agent-skills](https://github.com/vercel-labs/agent-skills) (4), [agent-browser](https://github.com/vercel-labs/agent-browser) (1), [skills](https://github.com/vercel-labs/skills) (1) |
 | Superpowers | 3 | https://github.com/obra/superpowers |
 | Anthropic | 3 | https://github.com/anthropics/skills |
 | Caveman | 3 | https://github.com/JuliusBrussee/caveman |
-| local (Ramon) | 3 | `skills-local/` neste repo |
+| local (Ramon) | 3 | `skills-local/` neste repositório |
 | REA | 2 | https://github.com/morluto/rea |
 | thedotmack | 2 | https://github.com/thedotmack/claude-mem |
 | Addy Osmani | 1 | https://github.com/addyosmani/agent-skills |
@@ -67,18 +67,38 @@ powershell -ExecutionPolicy Bypass -File serve.ps1
 
 Abrir `http://127.0.0.1:8765/`. O site precisa de um servidor HTTP porque carrega `site/data/catalog.json`; abrir por `file://` não funciona.
 
+### Antes de publicar
+
+O `site/index.html` tem o domínio como `https://SEU-DOMINIO/` no `canonical`, no `og:url`, nas duas tags de imagem e no JSON-LD. Troque pelo domínio real em `site/index.html`, `site/robots.txt` e `site/sitemap.xml`. Sem isso, o canonical e o preview de compartilhamento apontam para um domínio inexistente.
+
 ### Publicar
 
-- **GitHub Pages** — Settings → Pages → branch `main`, pasta `/site`. Em repositório privado, o Pages exige um plano que o inclua.
-- **Cloudflare Pages** ou **Netlify** — conectar o repositório e publicar a pasta `site`.
+- **Cloudflare Pages** ou **Netlify** — conectar o repositório e publicar a pasta `site` (sem build).
+- **Vercel** — importar o repositório e definir `site` como output directory.
 - **Qualquer host estático** — subir o conteúdo de `site/` mantendo a estrutura de pastas.
+- **GitHub Pages** — funciona em repositório público; em repositório privado, o Pages exige um plano que o inclua.
+
+Headers de segurança recomendados em produção (Cloudflare Pages: `_headers`; Netlify: `_headers`; Vercel: `vercel.json`):
+
+```http
+Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-BswM+Jo8sy8SCCrHam2bRU+4cZiPfCodZEIvceGzK3s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+X-Frame-Options: DENY
+Cross-Origin-Opener-Policy: same-origin
+```
+
+O hash da CSP é do único `<script>` inline (bootstrap de tema). Se esse script mudar, o hash muda.
 
 ## Estrutura
 
 ```
 site/                 página estática
   index.html
-  assets/             CSS e JS do catálogo
+  robots.txt
+  sitemap.xml
+  assets/             CSS, JS, fontes e imagens de compartilhamento
     opencode/         CSS do site do opencode (MIT)
     fonts/            Inter e OpenMono (SIL OFL)
   data/catalog.json   catálogo consolidado usado pela página
@@ -91,9 +111,11 @@ data/                 fontes do catálogo
   plugin-*.json
   origens.md          mapa de origem das 133 skills
   design-study.md     tokens e medidas extraídos do site do opencode
-skills-local/         skills sem upstream público, mantidas neste repo
+  qa/                 relatórios internos de QA (fora do publish e do git)
+  replica/            material bruto de pesquisa (fora do publish e do git)
+skills-local/         skills sem upstream público, mantidas neste repositório
 build-catalog.ps1     consolida os JSONs em data/catalog.json
-normalize.ps1         normaliza categorias e tags
+normalize.ps1         normaliza categorias e origens; limita descrições curtas a 140 caracteres
 apply-origens.ps1     aplica origem e upstream_url
 serve.ps1             servidor HTTP local
 ```
@@ -110,10 +132,10 @@ O catálogo não instala nada e não executa código dos repositórios de origem
 
 ## Regras do catálogo
 
-- Metadados apenas: nome, descrição, categoria, tags, origem e URL.
-- Nenhum token, chave ou credencial é versionado.
+- Metadados apenas: nome, descrição, quando usar, categoria, tags, origem e URL.
+- Nenhum token, chave ou credencial é publicado. O material bruto de pesquisa em `data/replica/` fica fora do publish e do git.
 - Item sem upstream público fica em `skills-local/`.
-- Cada item aponta para o repositório de origem; o catálogo não duplica o conteúdo.
+- Cada item com upstream aponta para o repositório de origem; as 3 skills locais ficam em `skills-local/`. O catálogo não duplica o conteúdo das skills.
 
 ## Contribuir
 
@@ -131,4 +153,4 @@ Abra uma issue ou pull request com:
 - **Fontes:** Inter e OpenMono, SIL Open Font License 1.1.
 - **Skills, agentes, comandos, MCPs e plugins:** cada item pertence ao projeto de origem e segue a licença dele.
 
-O material bruto usado no estudo visual (HTML, CSS e capturas do site do opencode) não é versionado.
+O material bruto usado no estudo visual (HTML, CSS, capturas e perfis de navegador) fica em `data/replica/`, fora do publish e do git.

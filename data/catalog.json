@@ -158,7 +158,7 @@
                        "categoria":  "seguranca",
                        "tags":  [
                                     "agentes",
-                                    "seguranca",
+                                    "segurança",
                                     "credenciais",
                                     "sandbox",
                                     "multi-tenant"
@@ -182,10 +182,10 @@
                        "categoria":  "qualidade",
                        "tags":  [
                                     "agentes",
-                                    "avaliacao",
+                                    "avaliação",
                                     "qualidade",
                                     "rubrica",
-                                    "evidencia"
+                                    "evidência"
                                 ],
                        "quando_usar":  "Use ao concluir tarefa não trivial para revisar a própria saída antes de o usuário apontar falhas.",
                        "origem":  "ECC",
@@ -235,7 +235,7 @@
                        "descricao":  "Foca testes em bugs que já aconteceram, especialmente paridade entre caminho sandbox e produção em rotas de API. Usa Vitest sem banco, contrato de campos obrigatórios e testes de rollback para estado otimista. Parte do princípio de que o mesmo modelo que escreve também revisa e carrega os mesmos pontos cegos.",
                        "categoria":  "qualidade",
                        "tags":  [
-                                    "regressao",
+                                    "regressão",
                                     "testes",
                                     "vitest",
                                     "sandbox",
@@ -263,7 +263,7 @@
                                     "kotlin",
                                     "kmp",
                                     "arquitetura",
-                                    "modulos"
+                                    "módulos"
                                 ],
                        "quando_usar":  "Use ao estruturar módulos, camadas ou fluxo de dados em projeto Android ou KMP.",
                        "origem":  "ECC",
@@ -333,9 +333,9 @@
                        "tags":  [
                                     "adr",
                                     "arquitetura",
-                                    "documentacao",
-                                    "decisoes",
-                                    "tradeoffs"
+                                    "documentação",
+                                    "decisões",
+                                    "trade-offs"
                                 ],
                        "quando_usar":  "Quando uma decisão arquitetural precisa ser registrada, explicada ou consultada depois.",
                        "origem":  "ECC",
@@ -383,7 +383,7 @@
                        "tags":  [
                                     "backend",
                                     "nodejs",
-                                    "nextjs",
+                                    "next.js",
                                     "banco-de-dados",
                                     "cache",
                                     "middleware"
@@ -407,7 +407,7 @@
                        "categoria":  "qualidade",
                        "tags":  [
                                     "performance",
-                                    "web vitals",
+                                    "web-vitals",
                                     "regressão",
                                     "latência",
                                     "build"
@@ -474,7 +474,7 @@
                        "slug":  "bun-runtime",
                        "nome":  "Runtime Bun",
                        "nome_original":  "bun-runtime",
-                       "descricao_curta":  "Guia adoção do Bun como runtime, gerenciador de pacotes, bundler e runner de testes.",
+                       "descricao_curta":  "Guia de adoção do Bun como runtime, gerenciador de pacotes, bundler e runner de testes.",
                        "descricao":  "Explica quando escolher Bun em vez de Node e como migrar comandos, lockfile e workspaces. Cobre APIs nativas, testes com bun test e configuração do runtime na Vercel.",
                        "categoria":  "devops",
                        "tags":  [
@@ -502,7 +502,7 @@
                        "descricao":  "Define um estilo de resposta terso inspirado em fala de caverna, mantendo todo o conteúdo técnico e cortando apenas cerimônia. Persiste durante a sessão até o usuário pedir \u0027normal mode\u0027 ou \u0027stop caveman\u0027. Também cobre status do modo e regras de clareza para avisos de segurança e ações irreversíveis.",
                        "categoria":  "meta",
                        "tags":  [
-                                    "estilo de resposta",
+                                    "estilo-de-resposta",
                                     "economia de tokens",
                                     "concisão",
                                     "comunicação",
@@ -549,7 +549,7 @@
                        "nome_original":  "codebase-design",
                        "descricao_curta":  "Vocabulário para projetar módulos profundos com interface pequena e seam limpo.",
                        "descricao":  "Estabelece a linguagem compartilhada de módulo, interface, profundidade, seam, adapter, leverage e locality. Defende módulos profundos: muita capacidade atrás de uma interface pequena, testável pelo mesmo seam que o chamador usa. Inclui guias complementares para aprofundar clusters e desenhar interfaces alternativas em paralelo.",
-                       "categoria":  "frontend",
+                       "categoria":  "meta",
                        "tags":  [
                                     "arquitetura",
                                     "módulos profundos",
@@ -605,7 +605,7 @@
                                     "qualidade-de-codigo",
                                     "codescene",
                                     "mcp",
-                                    "refatoracao",
+                                    "refatoração",
                                     "manutenibilidade"
                                 ],
                        "quando_usar":  "Use ao revisar qualidade, refatorar hotspot ou garantir que mudanças de IA não degradaram a manutenibilidade antes de commit ou PR.",
@@ -626,9 +626,9 @@
                        "descricao":  "Revisa o diff desde um ponto fixo com dois subagentes paralelos: um valida os padrões documentados do repositório e smells de Fowler; outro confere a aderência à issue ou spec. Agrega os relatórios lado a lado, sem mesclar ou reranquear achados, porque um eixo pode passar enquanto o outro falha.",
                        "categoria":  "qualidade",
                        "tags":  [
-                                    "revisao-de-codigo",
+                                    "revisão-de-código",
                                     "diff",
-                                    "padroes",
+                                    "padrões",
                                     "spec",
                                     "subagentes"
                                 ],
@@ -654,7 +654,7 @@
                                     "code-tour",
                                     "onboarding",
                                     "arquitetura",
-                                    "documentacao",
+                                    "documentação",
                                     "walkthrough"
                                 ],
                        "quando_usar":  "Use quando o pedido for tour de código, walkthrough de onboarding, tour de PR ou explicação guiada de um subsistema.",
@@ -680,7 +680,7 @@
                                     "imutabilidade",
                                     "code-smells",
                                     "typescript",
-                                    "revisao"
+                                    "revisão"
                                 ],
                        "quando_usar":  "Use ao revisar qualidade e nomenclatura sem skill de framework específica, iniciar projeto ou padronizar convenções.",
                        "origem":  "ECC",
@@ -813,7 +813,7 @@
                                     "openapi",
                                     "frontend",
                                     "backend",
-                                    "integracao"
+                                    "integração"
                                 ],
                        "quando_usar":  "Quando frontend e backend ou serviços evoluem a mesma API em paralelo e não podem divergir de forma.",
                        "origem":  "ECC",
@@ -836,7 +836,7 @@
                                     "git",
                                     "commit",
                                     "conventional-commits",
-                                    "revisao",
+                                    "revisão",
                                     "mensagem"
                                 ],
                        "quando_usar":  "Antes de commitar ou quando for preciso escrever, corrigir ou revisar uma mensagem de commit.",
@@ -853,15 +853,15 @@
                        "slug":  "council",
                        "nome":  "Conselho de quatro vozes",
                        "nome_original":  "council",
-                       "descricao_curta":  "Quatro perspectivas independentes para decisões ambíguas e tradeoffs.",
-                       "descricao":  "Convoca Arquiteto, Cético, Pragmático e Crítico para expor tradeoffs antes de decidir. O Arquiteto registra a posição inicial e três subagentes independentes recebem só a pergunta e o contexto essencial, evitando ancoragem. A síntese mantém visível a dissidência mais forte e termina em veredito compacto.",
-                       "categoria":  "devops",
+                       "descricao_curta":  "Quatro perspectivas independentes para decisões ambíguas e trade-offs.",
+                       "descricao":  "Convoca Arquiteto, Cético, Pragmático e Crítico para expor trade-offs antes de decidir. O Arquiteto registra a posição inicial e três subagentes independentes recebem só a pergunta e o contexto essencial, evitando ancoragem. A síntese mantém visível a dissidência mais forte e termina em veredito compacto.",
+                       "categoria":  "meta",
                        "tags":  [
-                                    "decisao",
+                                    "decisão",
                                     "tradeoff",
                                     "subagentes",
                                     "conselho",
-                                    "estrategia",
+                                    "estratégia",
                                     "dissenso"
                                 ],
                        "quando_usar":  "Quando há vários caminhos plausíveis, nenhum óbvio, e a decisão ganha com discordância estruturada.",
@@ -883,7 +883,7 @@
                        "categoria":  "dados",
                        "tags":  [
                                     "banco-de-dados",
-                                    "migracao",
+                                    "migração",
                                     "postgresql",
                                     "prisma",
                                     "drizzle",
@@ -910,7 +910,7 @@
                                     "qualidade",
                                     "hook",
                                     "aprendizado",
-                                    "verificacao",
+                                    "verificação",
                                     "disco"
                                 ],
                        "quando_usar":  "Use quando quiser impedir mecanicamente que a sessão termine antes das checagens de qualidade e captura de aprendizado.",
@@ -1001,7 +1001,7 @@
                        "nome":  "Equipe de Desenvolvimento",
                        "nome_original":  "dev-team",
                        "descricao_curta":  "Quatro personas (PM, arquiteto, dev, QA) analisam o mesmo tópico em paralelo.",
-                       "descricao":  "Simula uma sessão de equipe com quatro papéis fixos que respondem ao mesmo problema, cada um pela sua lente. Roda as personas em paralelo como subagentes somente-leitura e fecha com uma síntese que nomeia tensões e consensos. Serve para amadurecer uma proposta antes de escrever código.",
+                       "descricao":  "Simula uma sessão de equipe com quatro papéis fixos que respondem ao mesmo problema, cada um pela sua lente. Roda as personas em paralelo como subagentes somente leitura e fecha com uma síntese que nomeia tensões e consensos. Serve para amadurecer uma proposta antes de escrever código.",
                        "categoria":  "qualidade",
                        "tags":  [
                                     "personas",
@@ -1025,7 +1025,7 @@
                        "nome":  "Diagnóstico de Bugs",
                        "nome_original":  "diagnosing-bugs",
                        "descricao_curta":  "Loop disciplinado para diagnosticar bugs difíceis e regressões de performance.",
-                       "descricao":  "Impõe uma sequência de fases: construir um loop de feedback que falhe no bug, reproduzir e minimizar, levantar hipóteses falsificáveis, instrumentar, corrigir com teste de regressão e limpar. Proíbe formular teoria antes de existir um comando vermelho-capaz e determinístico. Inclui template de loop com humano no circuito como último recurso.",
+                       "descricao":  "Impõe uma sequência de fases: construir um loop de feedback que falhe no bug, reproduzir e minimizar, levantar hipóteses falsificáveis, instrumentar, corrigir com teste de regressão e limpar. Proíbe formular teoria antes de existir um comando que falhe de forma determinística. Inclui template de loop com humano no circuito como último recurso.",
                        "categoria":  "qualidade",
                        "tags":  [
                                     "debug",
@@ -1100,13 +1100,13 @@
                        "nome_original":  "domain-modeling",
                        "descricao_curta":  "Constrói e afina o modelo de domínio com glossário e ADRs.",
                        "descricao":  "Disciplina ativa para construir e afinar o modelo de domínio de um projeto. Desafia termos vagos, testa cenários de borda e registra o que cristaliza em GLOSSARY.md e docs/adr/. Mantém o glossário livre de detalhes de implementação e só propõe ADR quando a decisão é difícil de reverter, surpreendente e fruto de um trade-off real.",
-                       "categoria":  "frontend",
+                       "categoria":  "meta",
                        "tags":  [
-                                    "dominio",
-                                    "glossario",
+                                    "domínio",
+                                    "glossário",
                                     "adr",
                                     "arquitetura",
-                                    "documentacao"
+                                    "documentação"
                                 ],
                        "quando_usar":  "Ao discutir terminologia do código, escrever ou editar GLOSSARY.md ou registrar um ADR.",
                        "origem":  "Matt Pocock",
@@ -1151,7 +1151,7 @@
                        "nome_original":  "error-handling",
                        "descricao_curta":  "Padrões de erro robustos em TypeScript, Python e Go, com retries.",
                        "descricao":  "Padrões consistentes de tratamento de erros para aplicações em produção em TypeScript, Python e Go. Cobre hierarquias de erro tipadas, Result pattern, error boundaries no React, retries com backoff exponencial e mensagens amigáveis ao usuário. Termina com um checklist de revisão para evitar erros engolidos e vazamento de detalhes internos.",
-                       "categoria":  "meta",
+                       "categoria":  "qualidade",
                        "tags":  [
                                     "tratamento-de-erros",
                                     "retry",
@@ -1181,7 +1181,7 @@
                                     "agentes",
                                     "llm",
                                     "pass-at-k",
-                                    "regressao"
+                                    "regressão"
                                 ],
                        "quando_usar":  "Ao definir critérios de sucesso para tarefas de agente, medir confiabilidade ou criar suítes de regressão para prompts.",
                        "origem":  "ECC",
@@ -1205,7 +1205,7 @@
                                     "catalogo",
                                     "comparacao",
                                     "precos",
-                                    "comunicacao"
+                                    "comunicação"
                                 ],
                        "quando_usar":  "Quando for explicar algo, comparar serviços, ferramentas ou preços, ou quando o texto precisar ser resumido e estruturado.",
                        "origem":  "local",
@@ -1276,7 +1276,7 @@
                        "tags":  [
                                     "acessibilidade",
                                     "react",
-                                    "nextjs",
+                                    "next.js",
                                     "aria",
                                     "teclado",
                                     "leitor-de-tela"
@@ -1406,7 +1406,7 @@
                                     "github",
                                     "gh-cli",
                                     "triagem",
-                                    "pull-requests",
+                                    "pull-request",
                                     "ci-cd",
                                     "releases"
                                 ],
@@ -1426,13 +1426,13 @@
                        "nome":  "GitNexus",
                        "nome_original":  "gitnexus",
                        "descricao_curta":  "Grafo de código via MCP para achar chamadas, impacto e fluxos.",
-                       "descricao":  "Documenta o uso do GitNexus indexado localmente para consultar símbolos, chamadas, impacto de mudanças e rotas de API por MCP. Explica como indexar com gitnexus analyze e lista as ferramentas query, context, impact, api_impact e check. Avisa sobre índice desatualizado, embeddings opcionais e licença PolyForm Noncommercial.",
+                       "descricao":  "Documenta o uso do GitNexus indexado localmente para consultar símbolos, chamadas, impacto de mudanças e rotas de API por MCP. Explica como indexar com gitnexus analyze e lista as ferramentas principais, como query, context, impact, trace, detect_changes, rename e cypher. Avisa sobre índice desatualizado, embeddings opcionais e licença PolyForm Noncommercial.",
                        "categoria":  "meta",
                        "tags":  [
-                                    "grafo-de-codigo",
+                                    "grafo-de-código",
                                     "mcp",
                                     "impacto",
-                                    "refatoracao",
+                                    "refatoração",
                                     "gitnexus"
                                 ],
                        "quando_usar":  "Ao precisar saber quem chama um símbolo, o que quebra ao mudá-lo ou mapear fluxos e rotas de API em um repositório indexado.",
@@ -1480,7 +1480,7 @@
                        "tags":  [
                                     "planejamento",
                                     "stress-test",
-                                    "decisoes",
+                                    "decisões",
                                     "entrevista",
                                     "design-tree"
                                 ],
@@ -1677,7 +1677,7 @@
                        "nome":  "Recuperação iterativa",
                        "nome_original":  "Iterative Retrieval",
                        "descricao_curta":  "Refina buscas de contexto em até 3 ciclos até achar os arquivos certos para o subagente.",
-                       "descricao":  "Padrão de quatro fases (dispatch, evaluate, refine, loop) para montar contexto sob demanda em fluxos multiagente. Pontua a relevância dos arquivos, identifica lacunas e ajusta termos e exclusões a cada ciclo. Para no máximo de três ciclos ou quando houver contexto suficiente.",
+                       "descricao":  "Padrão de quatro fases (dispatch, evaluate, refine, loop) para montar contexto sob demanda em fluxos multiagente. Pontua a relevância dos arquivos, identifica lacunas e ajusta termos e exclusões a cada ciclo. Para em no máximo três ciclos ou quando houver contexto suficiente.",
                        "categoria":  "ia",
                        "tags":  [
                                     "contexto",
@@ -1709,7 +1709,7 @@
                                     "flow",
                                     "android",
                                     "kmp",
-                                    "concorrencia"
+                                    "concorrência"
                                 ],
                        "quando_usar":  "Use ao escrever código de corrotinas ou Flow em Android/KMP ou ao depurar cancelamento e concorrência.",
                        "origem":  "ECC",
@@ -1733,7 +1733,7 @@
                                     "exposed",
                                     "orm",
                                     "postgresql",
-                                    "migracoes",
+                                    "migrações",
                                     "transacoes"
                                 ],
                        "quando_usar":  "Use ao configurar acesso a banco com Exposed ou ao escrever consultas, transações e migrações.",
@@ -1757,7 +1757,7 @@
                                     "kotlin",
                                     "ktor",
                                     "api-rest",
-                                    "autenticacao",
+                                    "autenticação",
                                     "websockets",
                                     "koin"
                                 ],
@@ -1777,7 +1777,7 @@
                        "nome_original":  "Kotlin Development Patterns",
                        "descricao_curta":  "Kotlin idiomático: null safety, imutabilidade, sealed types, DSL e Gradle Kotlin DSL.",
                        "descricao":  "Reúne convenções de Kotlin idiomático em sete áreas: null safety, imutabilidade, data e value classes, sealed types e scope functions. Cobre extensions, delegação, DSL builders com @DslMarker, sequences e configuração de build com Gradle Kotlin DSL. Inclui coleção de anti-padrões e referência rápida de idiomas.",
-                       "categoria":  "meta",
+                       "categoria":  "mobile",
                        "tags":  [
                                     "kotlin",
                                     "idiomatico",
@@ -1947,8 +1947,8 @@
                        "slug":  "motion-foundations",
                        "nome":  "Motion Foundations",
                        "nome_original":  "motion-foundations",
-                       "descricao_curta":  "Tokens de movimento, presets de mola, acessibilidade e SSR seguro para React/Next.js com motion/react.",
-                       "descricao":  "Camada base do sistema de animação: define motionTokens (durações, easings, distâncias, escalas) e cinco presets de mola reutilizáveis. Impõe regras não negociáveis como usar somente motion/react, initial igual à saída do servidor, transform/opacity apenas e nada de propriedades de layout. Inclui gate de shouldAnimate com prefers-reduced-motion, detecção de hardware fraco e hook useSafeMotion.",
+                       "descricao_curta":  "Tokens de movimento, presets de mola (spring), acessibilidade e SSR seguro para React/Next.js com motion/react.",
+                       "descricao":  "Camada base do sistema de animação: define motionTokens (durações, easings, distâncias, escalas) e cinco presets de mola (spring) reutilizáveis. Impõe regras não negociáveis como usar somente motion/react, initial igual à saída do servidor, transform/opacity apenas e nada de propriedades de layout. Inclui gate de shouldAnimate com prefers-reduced-motion, detecção de hardware fraco e hook useSafeMotion.",
                        "categoria":  "frontend",
                        "tags":  [
                                     "animação",
@@ -1999,7 +1999,7 @@
                        "descricao":  "Referência para desenvolvimento e diagnóstico de apps Next.js 16+, cobrindo o bundler Turbopack, cache em disco e HMR. Explica quando recorrer ao webpack, análise de bundle e a mudança de middleware.ts para proxy.ts. Evita erros de configuração e lentidão no dev server.",
                        "categoria":  "frontend",
                        "tags":  [
-                                    "nextjs",
+                                    "next.js",
                                     "turbopack",
                                     "bundler",
                                     "performance",
@@ -2049,7 +2049,7 @@
                        "tags":  [
                                     "playwright",
                                     "testes-e2e",
-                                    "automacao",
+                                    "automação",
                                     "ci-cd",
                                     "flaky-tests"
                                 ],
@@ -2131,7 +2131,7 @@
                        "tags":  [
                                     "postgresql",
                                     "sql",
-                                    "indices",
+                                    "índices",
                                     "rls",
                                     "performance"
                                 ],
@@ -2153,8 +2153,8 @@
                        "descricao":  "Define o formato fixo do corpo de pull request com três seções: Summary, Evidence e Merge Danger. Ensina a escolher o menor diagrama que explica a mudança, com exemplos de diff, árvore de chamadas e Mermaid. Exige prova concreta de funcionamento e classificação de porta de mão única ou dupla.",
                        "categoria":  "meta",
                        "tags":  [
-                                    "pull request",
-                                    "code review",
+                                    "pull-request",
+                                    "code-review",
                                     "documentação",
                                     "git"
                                 ],
@@ -2183,7 +2183,7 @@
                                     "typescript",
                                     "migração",
                                     "serverless",
-                                    "banco de dados"
+                                    "banco-de-dados"
                                 ],
                        "quando_usar":  "Use ao escrever schema, query, transação ou migração Prisma, ou ao depurar conexão em serverless.",
                        "origem":  "ECC",
@@ -2225,7 +2225,7 @@
                        "nome_original":  "product-lens",
                        "descricao_curta":  "Diagnóstico de produto em quatro modos: brief, founder review, jornada e ICE.",
                        "descricao":  "Valida o porquê antes de construir usando quatro modos de diagnóstico. O primeiro gera um PRODUCT-BRIEF.md com recomendação de seguir ou parar; os outros avaliam sinais de product-market fit, medem tempo até o primeiro valor e priorizam features por ICE. Todas as saídas são documentos acionáveis com próximo passo concreto.",
-                       "categoria":  "ia",
+                       "categoria":  "produto",
                        "tags":  [
                                     "produto",
                                     "estratégia",
@@ -2375,10 +2375,10 @@
                        "categoria":  "frontend",
                        "tags":  [
                                     "react",
-                                    "nextjs",
+                                    "next.js",
                                     "performance",
                                     "otimização",
-                                    "web vitals"
+                                    "web-vitals"
                                 ],
                        "quando_usar":  "Ao escrever, revisar ou refatorar código React/Next.js com foco em performance, bundle ou Core Web Vitals.",
                        "origem":  "ECC",
@@ -2442,13 +2442,13 @@
                        "slug":  "repo-scan",
                        "nome":  "Repo Scan",
                        "nome_original":  "repo-scan",
-                       "descricao_curta":  "Ponteiro que instala a skill externa de auditoria de código por todo o repositório.",
-                       "descricao":  "Skill-ponteiro que clona e instala, num commit fixado e revisável, a skill externa repo-scan. Depois da instalação, ela audita repositórios grandes classificando código próprio, código de terceiros embutido e artefatos de build, com veredito por módulo. Não executa a varredura por conta própria: só faz o bootstrap da instalação.",
+                       "descricao_curta":  "Atalho que instala a skill externa de auditoria de código por todo o repositório.",
+                       "descricao":  "Skill de instalação que clona e instala, num commit fixado e revisável, a skill externa repo-scan. Depois da instalação, ela audita repositórios grandes classificando código próprio, código de terceiros embutido e artefatos de build, com veredito por módulo. Não executa a varredura por conta própria: só faz o bootstrap da instalação.",
                        "categoria":  "qualidade",
                        "tags":  [
                                     "auditoria",
                                     "legado",
-                                    "dependencias",
+                                    "dependências",
                                     "monorepo",
                                     "terceiros"
                                 ],
@@ -2472,7 +2472,7 @@
                        "tags":  [
                                     "pesquisa",
                                     "fontes-primarias",
-                                    "documentacao",
+                                    "documentação",
                                     "markdown",
                                     "subagente"
                                 ],
@@ -2491,15 +2491,15 @@
                        "slug":  "retro",
                        "nome":  "Retro",
                        "nome_original":  "retro",
-                       "descricao_curta":  "Faz retrospectiva da sessão e propõe melhorias no ambiente do agente para as próximas.",
+                       "descricao_curta":  "Faz retrospectiva da sessão e propõe melhorias no ambiente do agente para as próximas sessões.",
                        "descricao":  "Conduz uma retrospectiva de sessão de código focada em melhorar o ambiente do agente, não o código entregue. Lê as fontes primárias da sessão e levanta candidatos de melhoria em navegação, checagens automatizadas, padrões de código, AGENTS.md global, economia de ferramentas, no-ops e acesso à informação. Os candidatos são apresentados ao usuário em ordem de severidade.",
                        "categoria":  "meta",
                        "tags":  [
                                     "retrospectiva",
                                     "agentes",
                                     "melhoria-continua",
-                                    "automacao",
-                                    "padroes"
+                                    "automação",
+                                    "padrões"
                                 ],
                        "quando_usar":  "Quando o usuário pedir uma retrospectiva de uma sessão ou quiser melhorias no ambiente e nas instruções do agente.",
                        "origem":  "Matt Pocock",
@@ -2550,12 +2550,12 @@
                        "nome":  "Santa Method",
                        "nome_original":  "santa-method",
                        "descricao_curta":  "Verificação adversarial com dois revisores independentes: só publica se ambos passarem.",
-                       "descricao":  "Framework de verificação pós-geração que roda dois revisores independentes com o mesmo rubrica, sem contexto compartilhado. O gate exige PASS dos dois; qualquer falha vira ciclo de correção e nova revisão com agentes frescos, até um teto de iterações e escalada humana. Serve para barrar alucinação, erro factual e violação de compliance antes de publicar ou fazer deploy.",
+                       "descricao":  "Framework de verificação pós-geração que roda dois revisores independentes com a mesma rubrica, sem contexto compartilhado. O gate exige PASS dos dois; qualquer falha vira ciclo de correção e nova revisão com agentes frescos, até um teto de iterações e escalada humana. Serve para barrar alucinação, erro factual e violação de compliance antes de publicar ou fazer deploy.",
                        "categoria":  "qualidade",
                        "tags":  [
-                                    "verificacao",
-                                    "revisao",
-                                    "multi-agente",
+                                    "verificação",
+                                    "revisão",
+                                    "multiagente",
                                     "alucinacao",
                                     "qualidade",
                                     "publicacao"
@@ -2578,9 +2578,9 @@
                        "descricao":  "Checklist de segurança aplicável a código com autenticação, entrada de usuário, segredos, uploads, pagamentos e endpoints. Cobre secrets management, validação de input, SQL injection, JWT e autorização, XSS, CSRF, rate limiting, exposição de dados, Solana e dependências. Inclui testes automatizados de segurança e checklist pré-deploy.",
                        "categoria":  "seguranca",
                        "tags":  [
-                                    "seguranca",
+                                    "segurança",
                                     "owasp",
-                                    "autenticacao",
+                                    "autenticação",
                                     "xss",
                                     "sql-injection",
                                     "secrets"
@@ -2604,10 +2604,10 @@
                        "descricao":  "Auditoria da configuração do Claude Code na pasta .claude/ usando o AgentShield. Verifica CLAUDE.md, settings.json, MCP servers, hooks e agentes contra secrets hardcoded, permissões amplas demais, injeção de comando e padrões de prompt injection. Gera relatório terminal, JSON, Markdown ou HTML, com auto-fix seguro e nota de A a F.",
                        "categoria":  "seguranca",
                        "tags":  [
-                                    "seguranca",
+                                    "segurança",
                                     "agentshield",
                                     "auditoria",
-                                    "configuracao",
+                                    "configuração",
                                     "prompt-injection",
                                     "hooks"
                                 ],
@@ -2634,7 +2634,7 @@
                                     "dados-estruturados",
                                     "palavras-chave",
                                     "sitemap",
-                                    "indexacao"
+                                    "indexação"
                                 ],
                        "quando_usar":  "Quando precisar de mais visibilidade no Google, corrigir indexação, schema ou mapear keywords.",
                        "origem":  "ECC",
@@ -2776,7 +2776,7 @@
                        "categoria":  "frontend",
                        "tags":  [
                                     "tailwind",
-                                    "design system",
+                                    "design-system",
                                     "css",
                                     "tokens",
                                     "frontend"
@@ -2901,7 +2901,7 @@
                        "slug":  "to-questionnaire",
                        "nome":  "Gerar Questionário",
                        "nome_original":  "to-questionnaire",
-                       "descricao_curta":  "Transforma uma decisão que você não consegue responder sozinho em questionário para outra pessoa preencher.",
+                       "descricao_curta":  "Transforma uma decisão que o usuário não consegue responder sozinho em um questionário para outra pessoa preencher.",
                        "descricao":  "Entrevista o usuário apenas sobre o envio: destinatário, relação e o que precisa voltar. Depois escreve um questionário em Markdown com contexto, perguntas ordenadas por importância e espaço para resposta. Serve para destravar decisões cujo conhecimento está com outra pessoa, de forma assíncrona ou em reunião.",
                        "categoria":  "produto",
                        "tags":  [
@@ -2977,12 +2977,12 @@
                        "nome":  "Triage",
                        "nome_original":  "triage",
                        "descricao_curta":  "Move issues e PRs externos por estados de triagem e escreve briefs para agentes.",
-                       "descricao":  "Máquina de estados de triagem para issues e pull requests externos, com papéis de categoria (bug, enhancement) e de estado (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix). Verifica a procedência do pedido no código antes de recomendar, grelha quando falta contexto e publica briefs duráveis para agentes. Também mantém a base de pedidos rejeitados em .out-of-scope/.",
+                       "descricao":  "Máquina de estados de triagem para issues e pull requests externos, com papéis de categoria (bug, enhancement) e de estado (needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix). Verifica a procedência do pedido no código antes de recomendar, examina quando falta contexto e publica briefs duráveis para agentes. Também mantém a base de pedidos rejeitados em .out-of-scope/.",
                        "categoria":  "meta",
                        "tags":  [
                                     "triagem",
                                     "issues",
-                                    "pull-requests",
+                                    "pull-request",
                                     "brief-de-agente",
                                     "manutencao"
                                 ],
@@ -3005,7 +3005,7 @@
                        "nome_original":  "typescript-patterns",
                        "descricao_curta":  "Padrões TypeScript estrito: tipos, narrowing, unions, async e testes de tipo.",
                        "descricao":  "Guia de padrões para TypeScript moderno com modo estrito como base, uso de unknown no lugar de any e validação nas fronteiras de I/O. Cobre design de tipos, uniões discriminadas, generics, tratamento de erros, concorrência limitada, limites de módulo e testes de tipo com expectTypeOf. Inclui anti-padrões e baseline de ferramentas como tsc, Vitest e typescript-eslint.",
-                       "categoria":  "meta",
+                       "categoria":  "qualidade",
                        "tags":  [
                                     "typescript",
                                     "tipagem-estrita",
@@ -3136,10 +3136,10 @@
                        "categoria":  "meta",
                        "tags":  [
                                     "caveman",
-                                    "concisao",
+                                    "concisão",
                                     "estilo-de-resposta",
                                     "tokens",
-                                    "portugues"
+                                    "português"
                                 ],
                        "quando_usar":  "Quando quiser respostas no nível máximo de compressão, sem perder substância técnica.",
                        "origem":  "Caveman",
@@ -3197,7 +3197,7 @@
                        "categoria":  "frontend",
                        "tags":  [
                                     "react",
-                                    "nextjs",
+                                    "next.js",
                                     "performance",
                                     "otimização",
                                     "bundle"
@@ -3362,7 +3362,7 @@
                        "slug":  "wait-what",
                        "nome":  "Wait What",
                        "nome_original":  "wait-what",
-                       "descricao_curta":  "Reexplica a última mensagem com contexto e inglês técnico simplificado.",
+                       "descricao_curta":  "Reexplica a última mensagem com contexto e inglês técnico simplificado (ASD-STE100).",
                        "descricao":  "Skill de correção de comunicação: quando a última resposta não fez sentido, o agente re-apresenta a ideia com mais contexto. Usa ASD-STE100 Simplified Technical English e o vocabulário ubíquo do GLOSSARY.md do repositório, seguindo GLOSSARY-MAP.md quando há mais de um glossário.",
                        "categoria":  "meta",
                        "tags":  [
@@ -3411,7 +3411,7 @@
                        "slug":  "webapp-testing",
                        "nome":  "Web App Testing",
                        "nome_original":  "webapp-testing",
-                       "descricao_curta":  "Testa web apps locais com Playwright, screenshots, logs e gestão de servidor.",
+                       "descricao_curta":  "Testa aplicações web locais com Playwright, screenshots, logs e gestão de servidor.",
                        "descricao":  "Kit para interagir e testar aplicações web locais com scripts Python de Playwright. Inclui o helper with_server.py para subir e derrubar servidores, árvore de decisão para HTML estático ou app dinâmico, padrão de reconhecimento antes da ação, captura de screenshots e logs do console.",
                        "categoria":  "qualidade",
                        "tags":  [
@@ -3421,7 +3421,7 @@
                                     "screenshots",
                                     "automação"
                                 ],
-                       "quando_usar":  "Ao verificar funcionalidades, depurar comportamento de UI ou automatizar um web app local com Playwright.",
+                       "quando_usar":  "Ao verificar funcionalidades, depurar comportamento de UI ou automatizar uma aplicação web local com Playwright.",
                        "origem":  "Anthropic",
                        "upstream_url":  "https://github.com/anthropics/skills",
                        "destaque":  true,
@@ -3447,7 +3447,7 @@
                                     "frontend",
                                     "ui",
                                     "acessibilidade",
-                                    "revisao",
+                                    "revisão",
                                     "guidelines"
                                 ],
                        "quando_usar":  "Use ao revisar uma UI, checar acessibilidade ou auditar uma página contra boas práticas web.",
@@ -3473,7 +3473,7 @@
                                     "windows",
                                     "desktop",
                                     "pywinauto",
-                                    "automacao"
+                                    "automação"
                                 ],
                        "quando_usar":  "Use ao escrever ou diagnosticar testes E2E de um app desktop nativo do Windows.",
                        "origem":  "ECC",
@@ -3497,7 +3497,7 @@
                                     "credenciais",
                                     "ci",
                                     "bash",
-                                    "automacao"
+                                    "automação"
                                 ],
                        "quando_usar":  "Use ao preparar provisionamento, secrets de CI, painel de terceiros ou migração que exige ação humana.",
                        "origem":  "Matt Pocock",
@@ -3521,7 +3521,7 @@
                        "tags":  [
                                     "skills",
                                     "agentes",
-                                    "documentacao",
+                                    "documentação",
                                     "contexto",
                                     "prompt"
                                 ],
@@ -3710,7 +3710,7 @@
                        "nome":  "Resolvedor de Build Kotlin",
                        "descricao_curta":  "Diagnostica e corrige erros de compilação Kotlin, configuração Gradle e conflitos de dependência.",
                        "descricao":  "Resolve erros do compilador Kotlin, falhas de configuração Gradle e conflitos de versão com mudanças mínimas. Cobre também violações de detekt e ktlint e verifica cada correção com ./gradlew build e test. Interrompe após três tentativas sem sucesso para não acumular dano.",
-                       "categoria":  "frontend",
+                       "categoria":  "mobile",
                        "tags":  [
                                     "kotlin",
                                     "gradle",
@@ -3799,7 +3799,7 @@
                                     "react",
                                     "build",
                                     "vite",
-                                    "nextjs",
+                                    "next.js",
                                     "webpack",
                                     "hidratação"
                                 ],
@@ -3815,7 +3815,7 @@
                        "nome":  "React Reviewer",
                        "descricao_curta":  "Revisor sênior de React/JSX focado em hooks, performance, RSC, acessibilidade e segurança.",
                        "descricao":  "Revisa código React em .tsx/.jsx cobrindo regras de hooks, performance de render, fronteira server/client (Next.js App Router/RSC) e padrões de segurança específicos de React. Audita acessibilidade, uso de dangerouslySetInnerHTML, validação de Server Actions e vazamento de secrets no bundle. Reporta achados por severidade, sem refatorar código.",
-                       "categoria":  "meta",
+                       "categoria":  "frontend",
                        "tags":  [
                                     "react",
                                     "hooks",
@@ -3898,9 +3898,9 @@
                          "categoria":  "qualidade",
                          "tags":  [
                                       "build",
-                                      "erros-de-compilacao",
+                                      "erros-de-compilação",
                                       "correcao-incremental",
-                                      "diagnostico",
+                                      "diagnóstico",
                                       "typescript"
                                   ],
                          "quando_usar":  "Use quando o build ou a checagem de tipos falha e é preciso corrigir os erros de forma incremental.",
@@ -3913,14 +3913,14 @@
                          "slug":  "checkpoint",
                          "nome":  "/checkpoint",
                          "descricao_curta":  "Cria, verifica e lista checkpoints de workflow com log em git e comparação de estado.",
-                         "descricao":  "Registra checkpoints nomeados em commit ou stash e grava um histórico em `.claude/checkpoints.log`. Na verificação, compara arquivos alterados, testes e cobertura contra o ponto salvo. Também lista checkpoints com timestamp, SHA e status.",
+                         "descricao":  "Registra checkpoints nomeados em commit ou stash e grava um histórico em .claude/checkpoints.log. Na verificação, compara arquivos alterados, testes e cobertura contra o ponto salvo. Também lista checkpoints com timestamp, SHA e status.",
                          "categoria":  "meta",
                          "tags":  [
                                       "checkpoint",
                                       "git",
-                                      "verificacao",
+                                      "verificação",
                                       "workflow",
-                                      "regressao"
+                                      "regressão"
                                   ],
                          "quando_usar":  "Use para salvar um ponto seguro do trabalho, comparar o estado atual com ele ou listar checkpoints do fluxo.",
                          "argumentos":  "[create|verify|list|clear] [name]",
@@ -3932,12 +3932,12 @@
                          "slug":  "code-review",
                          "nome":  "/code-review",
                          "descricao_curta":  "Revisão de código local ou de pull request no GitHub com achados classificados por severidade.",
-                         "descricao":  "Revisa mudanças não commitadas ou um PR do GitHub, lendo os arquivos completos e aplicando checklist de segurança, tipos, performance e padrões. Classifica achados em CRITICAL, HIGH, MEDIUM e LOW e roda as validações do projeto. No modo PR, publica a revisão com `gh pr review` e gera artefato em `.claude/reviews/`.",
+                         "descricao":  "Revisa mudanças não commitadas ou um PR do GitHub, lendo os arquivos completos e aplicando checklist de segurança, tipos, performance e padrões. Classifica achados em CRITICAL, HIGH, MEDIUM e LOW e roda as validações do projeto. No modo PR, publica a revisão com gh pr review e gera artefato em .claude/reviews/.",
                          "categoria":  "qualidade",
                          "tags":  [
-                                      "revisao-de-codigo",
+                                      "revisão-de-código",
                                       "pull-request",
-                                      "seguranca",
+                                      "segurança",
                                       "severidade",
                                       "github",
                                       "qualidade"
@@ -3952,7 +3952,7 @@
                          "slug":  "feature-dev",
                          "nome":  "/feature-dev",
                          "descricao_curta":  "Fluxo guiado de desenvolvimento de feature com exploração do código e foco em arquitetura.",
-                         "descricao":  "Conduz a feature por descoberta, exploração do codebase, perguntas de clarificação e desenho de arquitetura antes de implementar. Usa os agentes `code-explorer`, `code-architect` e `code-reviewer` em cada etapa. Fecha com revisão de qualidade e resumo com instruções de teste.",
+                         "descricao":  "Conduz a feature por descoberta, exploração do codebase, perguntas de clarificação e desenho de arquitetura antes de implementar. Usa os agentes code-explorer e code-reviewer em cada etapa; o desenho de arquitetura é feito pelo próprio comando. Fecha com revisão de qualidade e resumo com instruções de teste.",
                          "categoria":  "meta",
                          "tags":  [
                                       "desenvolvimento-de-features",
@@ -3977,8 +3977,8 @@
                                       "gradle",
                                       "android",
                                       "kotlin-multiplatform",
-                                      "compilacao",
-                                      "correcao-de-erros"
+                                      "compilação",
+                                      "correção-de-erros"
                                   ],
                          "quando_usar":  "Use quando o build Gradle de um projeto Android ou KMP falha e precisa de correção incremental.",
                          "argumentos":  null,
@@ -3996,7 +3996,7 @@
                                       "kotlin",
                                       "gradle",
                                       "build",
-                                      "correção de erros",
+                                      "correção-de-erros",
                                       "detekt"
                                   ],
                          "quando_usar":  "Quando ./gradlew build, detekt ou ktlintCheck falham ou dependências Gradle não resolvem.",
@@ -4013,8 +4013,8 @@
                          "categoria":  "mobile",
                          "tags":  [
                                       "kotlin",
-                                      "revisão de código",
-                                      "null safety",
+                                      "revisão-de-código",
+                                      "null-safety",
                                       "corrotinas",
                                       "segurança"
                                   ],
@@ -4066,11 +4066,11 @@
                          "slug":  "pr",
                          "nome":  "/pr",
                          "descricao_curta":  "Cria pull request no GitHub a partir da branch atual, com template e análise das mudanças.",
-                         "descricao":  "Valida branch, working tree limpo, commits à frente da base e ausência de PR existente. Descobre templates, analisa commits e arquivos, faz push e cria o PR com gh. Depois verifica número, URL e checks de CI.",
+                         "descricao":  "Valida branch, árvore de trabalho limpa, commits à frente da base e ausência de PR existente. Descobre templates, analisa commits e arquivos, faz push e cria o PR com gh. Depois verifica número, URL e checks de CI.",
                          "categoria":  "meta",
                          "tags":  [
                                       "github",
-                                      "pull request",
+                                      "pull-request",
                                       "git",
                                       "template",
                                       "ci"
@@ -4129,8 +4129,8 @@
                                       "react",
                                       "build",
                                       "vite",
-                                      "nextjs",
-                                      "hidratacao"
+                                      "next.js",
+                                      "hidratação"
                                   ],
                          "quando_usar":  "Use quando o build React quebra por erro de JSX, tipos, fronteira server/client ou hidratação.",
                          "argumentos":  null,
@@ -4146,7 +4146,7 @@
                          "categoria":  "frontend",
                          "tags":  [
                                       "react",
-                                      "revisao-de-codigo",
+                                      "revisão-de-código",
                                       "hooks",
                                       "acessibilidade",
                                       "rsc"
@@ -4183,7 +4183,7 @@
                          "descricao":  "Detecta código morto com knip, depcheck, ts-prune, vulture, deadcode e cargo-udeps conforme a stack. Classifica os achados em tiers SAFE, CAUTION e DANGER e apaga um item por vez, rodando a suíte de testes antes e depois de cada exclusão. Ao final consolida duplicatas e reverte automaticamente qualquer remoção que quebre testes.",
                          "categoria":  "meta",
                          "tags":  [
-                                      "código morto",
+                                      "código-morto",
                                       "refatoração",
                                       "testes",
                                       "dependências",
@@ -4199,11 +4199,11 @@
                          "slug":  "review-pr",
                          "nome":  "/review-pr",
                          "descricao_curta":  "Revisão de PR multiagente com análise de código, testes, erros e tipos.",
-                         "descricao":  "Executa revisão completa de pull request com seis agentes especializados: code-reviewer, comment-analyzer, pr-test-analyzer, silent-failure-hunter, type-design-analyzer e code-simplifier. Deduplica achados, ordena por severidade e só reporta questões com confiança maior ou igual a 80. Sem PR informado, revisa o PR da branch atual.",
+                         "descricao":  "Executa revisão completa de pull request com seis agentes especializados: code-reviewer, comment-analyzer, pr-test-analyzer, silent-failure-hunter, type-design-analyzer e code-simplifier. Deduplica achados, ordena por severidade e só reporta questões com confiança maior ou igual a 80%. Sem PR informado, revisa o PR da branch atual.",
                          "categoria":  "qualidade",
                          "tags":  [
-                                      "pull request",
-                                      "code review",
+                                      "pull-request",
+                                      "code-review",
                                       "multiagente",
                                       "qualidade",
                                       "testes",
@@ -4292,7 +4292,7 @@
                      "nome":  "claude-mem",
                      "tipo":  "local (stdio)",
                      "descricao_curta":  "Memória persistente entre sessões do agente, com busca em três passos no histórico do projeto.",
-                     "descricao":  "Servidor MCP do claude-mem, plugin que grava observações das sessões de codificação e injeta um índice resumido na sessão seguinte. Expõe busca em três passos (search, timeline, get_observations), smart_search, save_memory e ferramentas de estado de trabalho. A memória fica em SQLite em ~/.claude-mem e é servida por um worker local em Bun.",
+                     "descricao":  "Servidor MCP do claude-mem, plugin que grava observações das sessões de codificação e injeta um índice resumido na sessão seguinte. Expõe busca em três passos (claude_mem_search, claude_mem_timeline, claude_mem_get_observations) e ferramentas de estado de trabalho. A memória fica em SQLite em ~/.claude-mem e é servida por um worker HTTP local em Bun.",
                      "categoria":  "ia",
                      "tags":  [
                                   "memória de agente",
@@ -4301,7 +4301,7 @@
                                   "SQLite",
                                   "OpenCode"
                               ],
-                     "quando_usar":  "Use para recuperar decisões, correções e bugs de sessões anteriores, buscar no histórico do projeto em três passos ou salvar uma nota deliberada com save_memory.",
+                     "quando_usar":  "Use para recuperar decisões, correções e bugs de sessões anteriores, buscar no histórico do projeto em três passos ou salvar uma nota deliberada com a ferramenta de memória.",
                      "comando":  "node C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\.claude\\plugins\\marketplaces\\thedotmack\\plugin\\scripts\\mcp-server.cjs",
                      "ferramentas_principais":  [
                                                     "search",
@@ -4331,7 +4331,7 @@
                      "categoria":  "meta",
                      "tags":  [
                                   "github",
-                                  "pull request",
+                                  "pull-request",
                                   "código",
                                   "issues",
                                   "repositório",
@@ -4362,16 +4362,16 @@
                      "nome":  "GitNexus",
                      "tipo":  "local (stdio)",
                      "descricao_curta":  "Indexa o repositório em grafo de símbolos, chamadas e dependências e responde consultas de impacto.",
-                     "descricao":  "Servidor MCP do GitNexus, CLI que indexa um repositório em grafo de conhecimento de símbolos, chamadas, dependências e fluxos de execução. Expõe 17 ferramentas (query, context, impact, trace, detect_changes, rename, cypher) mais recursos e prompts MCP. O índice fica local e é criado por `gitnexus analyze`; sem índice o servidor encerra com código 255.",
+                     "descricao":  "Servidor MCP do GitNexus, CLI que indexa um repositório em grafo de conhecimento de símbolos, chamadas, dependências e fluxos de execução. Expõe 17 ferramentas, entre elas query, context, impact, trace, detect_changes, rename e cypher mais recursos e prompts MCP. O índice fica local e é criado por gitnexus analyze; sem índice o servidor encerra com código 255.",
                      "categoria":  "meta",
                      "tags":  [
-                                  "grafo de código",
+                                  "grafo-de-código",
                                   "análise de impacto",
                                   "indexação",
                                   "chamadas",
                                   "MCP"
                               ],
-                     "quando_usar":  "Use para saber quem chama um símbolo, medir o raio de impacto de uma mudança, rastrear fluxo entre funções, revisar o diff de um commit ou consultar o grafo em Cypher — depois de rodar `gitnexus analyze` no repositório.",
+                     "quando_usar":  "Use para saber quem chama um símbolo, medir o raio de impacto de uma mudança, rastrear fluxo entre funções, revisar o diff de um commit ou consultar o grafo em Cypher — depois de rodar gitnexus analyze no repositório.",
                      "comando":  "node C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node.exe C:\\Users\\ramon\\Downloads\\node-v24.22.3-win-x64\\node_modules\\gitnexus\\dist\\cli\\index.js mcp",
                      "ferramentas_principais":  [
                                                     "list_repos",
@@ -4435,7 +4435,7 @@
                      "descricao":  "Expõe ao agente ferramentas para inspecionar binários nativos, apps JavaScript/Electron, assemblies .NET, APKs Android e WebAssembly sem código-fonte. Usa motores como Ghidra, Hopper, IDA, Kuna e JADX para abrir o artefato, decompilar e devolver a evidência de cada conclusão. A análise roda na máquina local e serve para entender uma funcionalidade e reconstruí-la em outro projeto.",
                      "categoria":  "seguranca",
                      "tags":  [
-                                  "engenharia reversa",
+                                  "engenharia-reversa",
                                   "binário",
                                   "apk",
                                   "electron",
@@ -4465,7 +4465,7 @@
                         "slug":  "claude-mem",
                         "nome":  "claude-mem",
                         "descricao_curta":  "Memória persistente entre sessões do OpenCode, com captura de observações e busca.",
-                        "descricao":  "Captura prompts, chamadas de ferramenta e resumos de cada sessão e grava tudo em um banco SQLite local por meio de um worker HTTP. Injeta memórias relevantes no system prompt e expõe ferramentas de busca, timeline e leitura de observações. Funciona como plugin nativo do OpenCode e também como servidor MCP separado.",
+                        "descricao":  "Captura prompts, chamadas de ferramenta e resumos de cada sessão e grava tudo em um banco SQLite local por meio de um worker HTTP local em Bun. Injeta memórias relevantes no system prompt e expõe ferramentas de busca, timeline e leitura de observações. Funciona como plugin nativo do OpenCode e também como servidor MCP separado.",
                         "categoria":  "ia",
                         "tags":  [
                                      "memória",
@@ -4527,43 +4527,43 @@
     "categorias":  [
                        {
                            "nome":  "meta",
-                           "total":  56
+                           "total":  55
                        },
                        {
                            "nome":  "qualidade",
-                           "total":  39
+                           "total":  41
                        },
                        {
                            "nome":  "frontend",
-                           "total":  28
+                           "total":  26
                        },
                        {
                            "nome":  "ia",
-                           "total":  12
-                       },
-                       {
-                           "nome":  "devops",
-                           "total":  8
+                           "total":  11
                        },
                        {
                            "nome":  "mobile",
-                           "total":  8
+                           "total":  10
                        },
                        {
                            "nome":  "backend",
                            "total":  8
                        },
                        {
+                           "nome":  "devops",
+                           "total":  7
+                       },
+                       {
                            "nome":  "seguranca",
                            "total":  7
                        },
                        {
-                           "nome":  "dados",
+                           "nome":  "produto",
                            "total":  5
                        },
                        {
-                           "nome":  "produto",
-                           "total":  4
+                           "nome":  "dados",
+                           "total":  5
                        }
                    ]
 }

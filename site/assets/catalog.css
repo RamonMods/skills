@@ -248,6 +248,23 @@ main [id] {
   flex-wrap: wrap;
   gap: .375rem;
 }
+fieldset.catalog-filters {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.catalog-legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .catalog-filters button {
   appearance: none;
   font-family: var(--font-mono);
