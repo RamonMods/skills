@@ -40,6 +40,8 @@
     carregando: true,
     erro: null
   };
+  let observadorSecoes = null;
+  let ultimoRender = { chave: null, quantidade: 0 };
 
   /* ---------------- tema ---------------- */
   const THEMES = ["system", "light", "dark"];
@@ -201,6 +203,33 @@
   const movimento = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
+  function definirAtivo(id) {
+    $$('[data-component="nav"] a[href^="#"], [data-component="site-menu-sheet"] a[href^="#"]').forEach((link) => {
+      if (link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function ligarScrollspy() {
+    const secoes = ["catalogo", "origens", "como-usar"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    if (!secoes.length || typeof IntersectionObserver !== "function") return;
+    const ativas = new Set();
+    observadorSecoes = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) ativas.add(entrada.target.id);
+          else ativas.delete(entrada.target.id);
+        });
+        const secao = secoes.find((s) => ativas.has(s.id));
+        if (secao) definirAtivo(secao.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+    );
+    secoes.forEach((secao) => observadorSecoes.observe(secao));
+  }
+
   function navegarPara(hash) {
     const raw = String(hash || "").replace(/^#/, "");
     if (!raw) return false;
@@ -225,6 +254,9 @@
       }
       estado.visiveis = PAGINA;
       render();
+      definirAtivo("catalogo");
+    } else if (rota === "origens" || rota === "como-usar") {
+      definirAtivo(rota);
     }
     const destino = document.getElementById(rota);
     if (destino) {
@@ -259,6 +291,7 @@
       return;
     }
     const ir = () => {
+      if (rota === "catalogo" || rota === "origens" || rota === "como-usar") definirAtivo(rota);
       destino.scrollIntoView({ block: "start" });
       escreverURL();
     };
@@ -307,6 +340,21 @@
     return lista;
   }
 
+  function lerFiltroFixo() {
+    const secao = $('[data-section="catalog"][data-filtro-fixo]');
+    if (!secao) return false;
+    const valor = secao.getAttribute("data-filtro-fixo") || "";
+    valor.split("&").forEach((par) => {
+      const [chave, ...resto] = par.split("=");
+      const v = resto.join("=");
+      if (!chave || !v) return;
+      if (chave === "tipo" && (v === "all" || Object.hasOwn(TIPOS, v))) estado.tipo = v;
+      else if (chave === "categoria" && (v === "all" || Object.hasOwn(CATEGORIAS, v))) estado.categoria = v;
+    });
+    estado.visiveis = PAGINA;
+    return true;
+  }
+
   function buscar(item, termo) {
     if (!termo) return true;
     const normal = (s) =>
@@ -352,10 +400,12 @@
   }
 
   function cardHTML(item) {
-    const tags = item.tags.slice(0, 4).map((t) => `<span title="${escapar(t)}">${escapar(t)}</span>`).join("");
-    return `<li class="catalog-card" data-tipo="${item.tipo}" data-categoria="${item.categoria}">
-<a href="${escapar(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapar(item.nome)} (${TIPOS[item.tipo] || item.tipo})">
-<div class="catalog-card-head"><span class="catalog-card-tipo">${TIPOS[item.tipo] || item.tipo}</span><span class="catalog-card-origem">${escapar(item.origem)}</span></div>
+    const tipoLabel = TIPOS[item.tipo] || item.tipo;
+    const tags = item.tags.slice(0, 5).map((t) => `<span title="${escapar(t)}">${escapar(t)}</span>`).join("");
+    const rotulo = `${item.nome} (${tipoLabel}) — ${item.origem}. Abre em nova aba.`;
+    return `<li class="catalog-card" data-tipo="${escapar(item.tipo)}" data-categoria="${escapar(item.categoria)}">
+<a href="${escapar(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapar(rotulo)}">
+<div class="catalog-card-head"><span class="catalog-card-tipo">${escapar(tipoLabel)}</span><span class="catalog-card-origem">${escapar(item.origem)}</span></div>
 <h3>${escapar(item.nome)}</h3>
 <p>${escapar(item.descricao)}</p>
 ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
@@ -363,32 +413,63 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
 </a></li>`;
   }
 
+  const skeletonHTML = Array.from({ length: 8 }, () => '<li class="catalog-skeleton" aria-hidden="true"></li>').join("");
+
+  function chaveFiltro() {
+    return JSON.stringify([estado.tipo, estado.categoria, estado.q]);
+  }
+
   function render() {
     const grid = $("#catalog-grid");
     const status = $("#catalog-status");
     const more = $("#catalog-more");
-    if (!grid) return;
+    if (!grid) return false;
     if (estado.carregando) {
-      grid.innerHTML = `<li class="catalog-empty">Carregando catálogo…</li>`;
+      grid.setAttribute("aria-busy", "true");
+      grid.innerHTML = skeletonHTML;
       if (status) status.textContent = "Carregando catálogo…";
       if (more) more.hidden = true;
-      return;
+      ultimoRender = { chave: null, quantidade: 0 };
+      return false;
     }
     if (estado.erro) {
-      grid.innerHTML = `<li class="catalog-empty">Não foi possível carregar o catálogo (${escapar(estado.erro.message)}). Abra o site por um servidor HTTP, não por file://.</li>`;
+      grid.removeAttribute("aria-busy");
+      const dica =
+        location.protocol === "file:"
+          ? " Abra o site por um servidor HTTP, não por file://."
+          : " Verifique sua conexão e tente de novo.";
+      grid.innerHTML = `<li class="catalog-empty" role="alert">Não foi possível carregar o catálogo.${dica} <button type="button" class="catalog-retry">Tentar de novo</button></li>`;
       if (status) status.textContent = "Falha ao carregar";
       if (more) more.hidden = true;
-      return;
+      ultimoRender = { chave: null, quantidade: 0 };
+      return false;
     }
     grid.removeAttribute("aria-busy");
 
     const resultado = filtrar();
-    const mostrados = resultado.slice(0, estado.visiveis);
+    const limite = Math.min(estado.visiveis, resultado.length);
+    const chave = chaveFiltro();
+    const cardsNoGrid = grid.querySelectorAll(".catalog-card").length;
+    const podeAnexar =
+      ultimoRender.chave === chave &&
+      ultimoRender.quantidade > 0 &&
+      ultimoRender.quantidade === cardsNoGrid &&
+      ultimoRender.quantidade <= limite;
 
-    if (!mostrados.length) {
+    let anexou = false;
+    if (!limite) {
       grid.innerHTML = `<li class="catalog-empty">Nenhum item encontrado. Tente outro termo ou limpe os filtros.</li>`;
-    } else {
-      grid.innerHTML = mostrados.map(cardHTML).join("");
+      ultimoRender = { chave, quantidade: 0 };
+    } else if (podeAnexar && limite > ultimoRender.quantidade) {
+      grid.insertAdjacentHTML(
+        "beforeend",
+        resultado.slice(ultimoRender.quantidade, limite).map(cardHTML).join("")
+      );
+      ultimoRender = { chave, quantidade: limite };
+      anexou = true;
+    } else if (!podeAnexar) {
+      grid.innerHTML = resultado.slice(0, limite).map(cardHTML).join("");
+      ultimoRender = { chave, quantidade: limite };
     }
 
     if (status) {
@@ -400,9 +481,9 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     }
 
     $$("[data-count]").forEach((el) => {
-      const chave = el.dataset.count;
+      const chaveCount = el.dataset.count;
       el.textContent = String(
-        chave === "all" ? estado.itens.length : estado.itens.filter((i) => i.tipo === chave).length
+        chaveCount === "all" ? estado.itens.length : estado.itens.filter((i) => i.tipo === chaveCount).length
       );
     });
 
@@ -422,6 +503,7 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     $$("#filtro-categoria button").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.categoria === estado.categoria));
     });
+    return anexou;
   }
 
   /* ---------------- eventos ---------------- */
@@ -492,13 +574,28 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     if (more) {
       more.addEventListener("click", () => {
         clearTimeout(timer);
+        const grid = $("#catalog-grid");
+        const antes = grid ? grid.querySelectorAll(".catalog-card").length : 0;
         if (input && input.value !== estado.q) {
           estado.q = input.value;
           estado.visiveis = PAGINA;
         }
         estado.visiveis += PAGINA;
-        render();
+        const anexou = render();
         escreverURL();
+        if (anexou && !more.hidden && grid) {
+          const novo = grid.querySelectorAll(".catalog-card a")[antes];
+          if (novo) novo.focus();
+        }
+      });
+    }
+
+    const grid = $("#catalog-grid");
+    if (grid) {
+      grid.addEventListener("click", (e) => {
+        if (!(e.target instanceof Element) || !e.target.closest(".catalog-retry")) return;
+        e.preventDefault();
+        carregarCatalogo();
       });
     }
 
@@ -529,6 +626,7 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
       if (inputBusca) inputBusca.value = "";
       lerURL();
       render();
+      definirAtivo("catalogo");
       if (location.hash.startsWith("#catalogo")) {
         document.getElementById("catalogo")?.scrollIntoView({ behavior: movimento(), block: "start" });
       }
@@ -575,27 +673,15 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
   }
 
   /* ---------------- boot ---------------- */
-  async function iniciar() {
-    ligarTema();
-    ligarMenu();
-    ligarCarrossel();
-    ligarPlaceholder();
-    lerURL();
-    ligarNavegacao();
-    ligarControles();
-
+  async function carregarCatalogo() {
     const grid = $("#catalog-grid");
-    const status = $("#catalog-status");
-    if (grid) {
-      grid.setAttribute("aria-busy", "true");
-      if (!grid.querySelector(".catalog-card")) {
-        grid.innerHTML = `<li class="catalog-empty">Carregando catálogo…</li>`;
-      }
-    }
-    if (status) status.textContent = "Carregando catálogo…";
+    const preRenderizados = grid ? grid.querySelectorAll(".catalog-card").length : 0;
 
     estado.carregando = true;
     estado.erro = null;
+    estado.visiveis = PAGINA;
+    render();
+
     try {
       const resposta = await fetch("data/catalog.json");
       if (!resposta.ok) throw new Error("HTTP " + resposta.status);
@@ -606,23 +692,31 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
       estado.carregando = false;
       estado.erro = null;
       estado.itens = normalizar(catalogo);
+      const filtroFixo = lerFiltroFixo();
       const hashInicial = String(window.location.hash || "");
-      if (!hashInicial.startsWith("#catalogo") && grid) {
-        const preRenderizados = grid.querySelectorAll(".catalog-card").length;
+      if (!filtroFixo && !hashInicial.startsWith("#catalogo") && grid) {
         if (preRenderizados === estado.itens.length) estado.visiveis = estado.itens.length;
       }
       render();
     } catch (erro) {
       estado.carregando = false;
       estado.erro = erro;
-      if (grid) {
-        grid.removeAttribute("aria-busy");
-        grid.innerHTML = `<li class="catalog-empty">Não foi possível carregar o catálogo (${escapar(erro.message)}). Abra o site por um servidor HTTP, não por file://.</li>`;
-      }
-      if (status) status.textContent = "Falha ao carregar";
+      render();
       console.error("Catálogo:", erro);
     }
+  }
 
+  async function iniciar() {
+    ligarTema();
+    ligarMenu();
+    ligarScrollspy();
+    ligarCarrossel();
+    ligarPlaceholder();
+    lerURL();
+    ligarNavegacao();
+    ligarControles();
+
+    await carregarCatalogo();
     aplicarHashInicial();
   }
 

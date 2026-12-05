@@ -10,11 +10,24 @@
   --border-control: #8f8f8f;
   --border-control: light-dark(#8f8f8f, #6b6b6b);
   --nav-marker: var(--text-weak);
+  --fs-micro: .8125rem;
 }
 
-/* catalogo ocupa a largura toda do bloco */
-[data-site] [data-component="block"][data-section="catalog"] [data-slot="body"] {
-  max-width: none !important;
+/* catalogo ocupa a largura toda do bloco; #catalogo vence o
+   [data-columns][data-columns] do bundle em >=80rem */
+[data-site] [data-component="block"][data-section="catalog"]#catalogo [data-slot="body"] {
+  max-width: none;
+}
+
+/* dark manual: o body fica fora do [data-site] e o :root so troca
+   --color-* em prefers-color-scheme, entao fixa fundo e texto aqui */
+html:has([data-site][data-theme="dark"]) {
+  background-color: #0c0c0c;
+  color: #fafafa;
+}
+html:has([data-site][data-theme="dark"]) body {
+  background-color: #0c0c0c;
+  color: #fafafa;
 }
 
 /* ancoras nao ficam sob a topbar */
@@ -306,6 +319,7 @@ fieldset.catalog-filters {
   background: transparent;
   border: 1px solid var(--border-control);
   padding: .5rem .625rem;
+  min-height: 1.75rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -424,9 +438,9 @@ fieldset.catalog-filters {
 }
 .catalog-card h3 {
   font-family: var(--font-mono);
-  font-size: .9375rem;
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.4;
   letter-spacing: -.01em;
   color: var(--text-strong);
   margin: 0;
@@ -438,10 +452,6 @@ fieldset.catalog-filters {
   line-height: 1.45;
   color: var(--text);
   margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   text-wrap: pretty;
 }
 .catalog-card-tags {
@@ -454,14 +464,13 @@ fieldset.catalog-filters {
 .catalog-card-tags span {
   font-family: var(--font-mono);
   font-size: var(--fs-micro, .6875rem);
-  line-height: 1;
+  line-height: 1.25;
   color: var(--text-weak);
   border: 1px solid var(--border);
   padding: .1875rem .3125rem;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .catalog-card-meta {
   display: flex;
@@ -497,6 +506,17 @@ fieldset.catalog-filters {
   color: var(--text-weak);
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+}
+.catalog-skeleton {
+  grid-column: auto;
+  height: 180px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-weak, light-dark(#f5f5f5, #1a1a1a));
+  animation: catalog-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes catalog-pulse {
+  to { opacity: .45; }
 }
 .catalog-more-wrap:has(> .catalog-more[hidden]) {
   display: none;
@@ -552,6 +572,44 @@ fieldset.catalog-filters {
   border: 0;
 }
 
+/* ---------- sidebar, navegacao e alvos de toque ---------- */
+[data-site] [data-component="nav"] a:hover,
+[data-site] [data-component="site-menu-sheet"] a:hover {
+  color: var(--text-strong);
+}
+[data-site] [data-component="nav"] a:focus-visible,
+[data-site] [data-component="site-menu-sheet"] a:focus-visible,
+[data-site] [data-component="skip-link"]:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+[data-site] [data-component="sidebar"] {
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 1rem;
+}
+[data-slot="count"] {
+  margin-inline-start: auto;
+  color: var(--text-weak);
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="features"] a {
+  min-height: 1.5rem;
+  min-width: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (pointer: coarse) {
+  [data-site] [data-component="products"] > [data-slot="carousel-nav"] {
+    display: flex;
+  }
+  [data-component="carousel-arrows"] {
+    display: flex;
+  }
+}
+
 /* ---------- tablet ---------- */
 @media (max-width: 60rem) {
   [data-site][data-page="home"] [data-component="logo-wall"] [data-slot="label"][data-size="card"] {
@@ -562,6 +620,7 @@ fieldset.catalog-filters {
 
 /* ---------- mobile ---------- */
 @media (max-width: 40rem) {
+  [data-site][data-page="home"] [data-component="hero"] h1 { line-height: 1.1; }
   [data-site] .catalog-search input { font-size: max(var(--fs-small, .875rem), 1rem); }
   .catalog-filters button { padding: .5rem; }
   [data-site] [data-component="tools"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -581,5 +640,8 @@ fieldset.catalog-filters {
   .cat-media,
   .catalog-card-arrow {
     transform: none !important;
+  }
+  .catalog-skeleton {
+    animation: none;
   }
 }

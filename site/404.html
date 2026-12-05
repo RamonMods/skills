@@ -13,9 +13,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 300'%3E%3Cpath d='M120 30 210 82v136l-90 52-90-52V82l90-52Z' fill='none' stroke='%230c0c0c' stroke-width='18'/%3E%3Cpath d='M120 100 165 126v56l-45 26-45-26v-56l45-26Z' fill='%230c0c0c'/%3E%3C/svg%3E" type="image/svg+xml" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 300'%3E%3Cpath d='M120 30 210 82v136l-90 52-90-52V82l90-52Z' fill='none' stroke='%23fbfbfb' stroke-width='18'/%3E%3Cpath d='M120 100 165 126v56l-45 26-45-26v-56l45-26Z' fill='%23fbfbfb'/%3E%3C/svg%3E" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/assets/opencode/shell.css">
-<link rel="stylesheet" href="/assets/opencode/home.css">
-<link rel="stylesheet" href="/assets/catalog.css">
 <style>
+html { background-color: light-dark(#fbfbfb, #0c0c0c); }
 .erro {
   min-height: 60vh;
   display: flex;
@@ -62,6 +61,7 @@
   border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
+  color: light-dark(#3b5cf6, #6b8fff);
 }
 .erro .acoes a:hover { background: rgba(128, 128, 128, 0.12); }
 .erro .acoes a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -71,7 +71,7 @@
 <main class="erro">
   <span class="codigo">Erro 404</span>
   <h1>Esta página não existe.</h1>
-  <p>O endereço foi digitado errado, mudou de lugar ou nunca existiu. O catálogo tem 175 itens em 10 categorias.</p>
+  <p>O endereço foi digitado errado, mudou de lugar ou nunca existiu. Volte ao catálogo para buscar o que você procura.</p>
   <div class="acoes">
     <a href="/">Voltar ao catálogo</a>
     <a href="/#catalogo">Ver os itens</a>

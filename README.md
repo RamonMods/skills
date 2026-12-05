@@ -123,7 +123,9 @@ site/                 página estática
   index.html
   _headers            headers e cache do Cloudflare Pages
   robots.txt
-  sitemap.xml
+  sitemap.xml         16 URLs: home, 10 categorias e 5 tipos
+  categorias/         10 páginas estáticas, uma por categoria
+  tipos/              5 páginas estáticas, uma por tipo
   assets/             CSS, JS, fontes e imagens de compartilhamento
     opencode/         CSS do site do opencode (MIT)
     fonts/            Inter e OpenMono (SIL OFL)
