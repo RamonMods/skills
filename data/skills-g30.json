@@ -162,7 +162,7 @@
                       "nome":  "Ultracave",
                       "nome_original":  "ultracave",
                       "descricao_curta":  "Modo caveman máximo: fragmentos, uma palavra quando basta, cada fato uma vez.",
-                      "descricao":  "Criação local do Ramon: caveman levado ao limite, com gramática reduzida a fragmentos e apenas o payload. Mantém intactos código, comandos, caminhos, erros, números e negações, e volta a prosa normal em avisos de segurança, ações irreversíveis ou ambiguidade. Fica ativo a sessão toda até o pedido de desligar.",
+                      "descricao":  "Criação local: caveman levado ao limite, com gramática reduzida a fragmentos e apenas o payload. Mantém intactos código, comandos, caminhos, erros, números e negações, e volta a prosa normal em avisos de segurança, ações irreversíveis ou ambiguidade. Fica ativo a sessão toda até o pedido de desligar.",
                       "categoria":  "meta",
                       "tags":  [
                                    "caveman",

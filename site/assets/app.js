@@ -144,14 +144,65 @@
   }
 
   function escreverURL() {
-    const params = new URLSearchParams();
-    if (estado.tipo !== "all") params.set("tipo", estado.tipo);
-    if (estado.categoria !== "all") params.set("categoria", estado.categoria);
-    if (estado.q.trim()) params.set("q", estado.q.trim());
-    const query = params.toString();
-    const hash = "#catalogo" + (query ? "?" + query : "");
-    if (location.hash !== hash) {
-      history.replaceState(null, "", hash);
+    if (location.hash) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+
+  function navegarPara(hash) {
+    const raw = String(hash || "").replace(/^#/, "");
+    if (!raw) return false;
+    const [rota, query] = raw.split("?");
+    if (rota === "catalogo" && query) {
+      const params = new URLSearchParams(query);
+      const tipo = params.get("tipo");
+      const categoria = params.get("categoria");
+      const termo = params.get("q");
+      if (tipo && (tipo === "all" || TIPOS[tipo])) estado.tipo = tipo;
+      if (categoria && (categoria === "all" || CATEGORIAS[categoria])) estado.categoria = categoria;
+      if (termo !== null) {
+        estado.q = termo;
+        const input = $("#catalog-search");
+        if (input) input.value = termo;
+      }
+      estado.visiveis = PAGINA;
+      render();
+    }
+    const destino = document.getElementById(rota);
+    if (destino) destino.scrollIntoView({ behavior: "smooth", block: "start" });
+    escreverURL();
+    return Boolean(destino);
+  }
+
+  function ligarNavegacao() {
+    document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      if (link.getAttribute("data-component") === "skip-link") return;
+      const href = link.getAttribute("href");
+      if (!href || href === "#") return;
+      e.preventDefault();
+      navegarPara(href);
+    });
+  }
+
+  function aplicarHashInicial() {
+    if (!location.hash) return;
+    const rota = location.hash.replace(/^#/, "").split("?")[0];
+    const destino = document.getElementById(rota);
+    if (!destino) {
+      escreverURL();
+      return;
+    }
+    const ir = () => {
+      destino.scrollIntoView({ block: "start" });
+      escreverURL();
+    };
+    if (document.readyState === "complete") {
+      setTimeout(ir, 0);
+    } else {
+      window.addEventListener("load", () => setTimeout(ir, 0), { once: true });
     }
   }
 
@@ -369,6 +420,7 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
       if (location.hash.startsWith("#catalogo")) {
         document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+      escreverURL();
     });
   }
 
@@ -400,7 +452,7 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
   function ligarPlaceholder() {
     const campo = $("#catalog-search");
     if (!campo) return;
-    const curto = "Buscar no catálogo…";
+    const curto = "Buscar…";
     const completo = campo.getAttribute("placeholder") || "";
     const mq = window.matchMedia("(max-width: 40rem)");
     const aplicar = () => {
@@ -417,6 +469,7 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
     ligarCarrossel();
     ligarPlaceholder();
     lerURL();
+    ligarNavegacao();
 
     try {
       const resposta = await fetch("data/catalog.json");
@@ -434,6 +487,8 @@ ${tags ? `<div class="catalog-card-tags">${tags}</div>` : ""}
       if (status) status.textContent = "Falha ao carregar";
       console.error("Catálogo:", erro);
     }
+
+    aplicarHashInicial();
   }
 
   if (document.readyState === "loading") {

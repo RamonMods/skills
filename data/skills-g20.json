@@ -40,7 +40,7 @@
                                    "文言文",
                                    "comunicação"
                                ],
-                      "quando_usar":  "Use quando o Ramon pedir /megacave ou /caveman wenyan para respostas ultraconcisas em chinês clássico.",
+                      "quando_usar":  "Use quando o usuário pedir /megacave ou /caveman wenyan para respostas ultraconcisas em chinês clássico.",
                       "origem":  "Caveman",
                       "upstream_url":  "https://github.com/JuliusBrussee/caveman",
                       "destaque":  true,

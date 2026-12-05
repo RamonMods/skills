@@ -32,7 +32,7 @@
                       "nome":  "Loop Noturno",
                       "nome_original":  "loop-noturno",
                       "descricao_curta":  "Trabalho autônomo em loop com fila de tarefas e subagentes em background durante a madrugada.",
-                      "descricao":  "Mantém o agente produzindo por horas sem o usuário presente, usando uma corrente de jobs em background: nunca encerrar o turno sem trabalho rodando. Organiza a fila em FILA-NOITE.md, dispara de 2 a 6 subagentes independentes, sobrevive a estouro de cota com até 20 retentativas e retoma após restart relendo fila e git log. Entrega commits pequenos, verificação por tarefa e relatório final com falhas e pendências que precisam do Ramon.",
+                      "descricao":  "Mantém o agente produzindo por horas sem o usuário presente, usando uma corrente de jobs em background: nunca encerrar o turno sem trabalho rodando. Organiza a fila em FILA-NOITE.md, dispara de 2 a 6 subagentes independentes, sobrevive a estouro de cota com até 20 retentativas e retoma após restart relendo fila e git log. Entrega commits pequenos, verificação por tarefa e relatório final com falhas e pendências que precisam de intervenção.",
                       "categoria":  "ia",
                       "tags":  [
                                    "loop",

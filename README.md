@@ -42,7 +42,7 @@ Em vez de copiar arquivos que envelhecem, o catálogo aponta para o projeto orig
 | Superpowers | 3 | https://github.com/obra/superpowers |
 | Anthropic | 3 | https://github.com/anthropics/skills |
 | Caveman | 3 | https://github.com/JuliusBrussee/caveman |
-| local (Ramon) | 3 | `skills-local/` neste repositório |
+| local | 3 | `skills-local/` neste repositório |
 | REA | 2 | https://github.com/morluto/rea |
 | thedotmack | 2 | https://github.com/thedotmack/claude-mem |
 | Addy Osmani | 1 | https://github.com/addyosmani/agent-skills |

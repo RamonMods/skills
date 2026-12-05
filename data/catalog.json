@@ -1826,7 +1826,7 @@
                        "nome":  "Loop Noturno",
                        "nome_original":  "loop-noturno",
                        "descricao_curta":  "Trabalho autônomo em loop com fila de tarefas e subagentes em background durante a madrugada.",
-                       "descricao":  "Mantém o agente produzindo por horas sem o usuário presente, usando uma corrente de jobs em background: nunca encerrar o turno sem trabalho rodando. Organiza a fila em FILA-NOITE.md, dispara de 2 a 6 subagentes independentes, sobrevive a estouro de cota com até 20 retentativas e retoma após restart relendo fila e git log. Entrega commits pequenos, verificação por tarefa e relatório final com falhas e pendências que precisam do Ramon.",
+                       "descricao":  "Mantém o agente produzindo por horas sem o usuário presente, usando uma corrente de jobs em background: nunca encerrar o turno sem trabalho rodando. Organiza a fila em FILA-NOITE.md, dispara de 2 a 6 subagentes independentes, sobrevive a estouro de cota com até 20 retentativas e retoma após restart relendo fila e git log. Entrega commits pequenos, verificação por tarefa e relatório final com falhas e pendências que precisam de intervenção.",
                        "categoria":  "ia",
                        "tags":  [
                                     "loop",
@@ -1932,7 +1932,7 @@
                                     "文言文",
                                     "comunicação"
                                 ],
-                       "quando_usar":  "Use quando o Ramon pedir /megacave ou /caveman wenyan para respostas ultraconcisas em chinês clássico.",
+                       "quando_usar":  "Use quando o usuário pedir /megacave ou /caveman wenyan para respostas ultraconcisas em chinês clássico.",
                        "origem":  "Caveman",
                        "upstream_url":  "https://github.com/JuliusBrussee/caveman",
                        "destaque":  true,
@@ -3132,7 +3132,7 @@
                        "nome":  "Ultracave",
                        "nome_original":  "ultracave",
                        "descricao_curta":  "Modo caveman máximo: fragmentos, uma palavra quando basta, cada fato uma vez.",
-                       "descricao":  "Criação local do Ramon: caveman levado ao limite, com gramática reduzida a fragmentos e apenas o payload. Mantém intactos código, comandos, caminhos, erros, números e negações, e volta a prosa normal em avisos de segurança, ações irreversíveis ou ambiguidade. Fica ativo a sessão toda até o pedido de desligar.",
+                       "descricao":  "Criação local: caveman levado ao limite, com gramática reduzida a fragmentos e apenas o payload. Mantém intactos código, comandos, caminhos, erros, números e negações, e volta a prosa normal em avisos de segurança, ações irreversíveis ou ambiguidade. Fica ativo a sessão toda até o pedido de desligar.",
                        "categoria":  "meta",
                        "tags":  [
                                     "caveman",
