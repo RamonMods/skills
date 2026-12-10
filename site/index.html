@@ -1815,7 +1815,7 @@ winget install Microsoft.VCRedist.2015+.x64</code></pre><p>Referência: Node v26
       </li>
       <li>
         <span data-slot="number" aria-hidden="true">05</span>
-        <div data-slot="text"><h3>Automatize no Windows</h3><p>O <code>install-mcps.ps1</code> faz os passos acima: instala o que falta, faz backup do <code>opencode.json</code>, aponta os caminhos e testa o handshake. Rodar de novo não duplica nada.</p><pre><code>powershell -ExecutionPolicy Bypass -File .\install-mcps.ps1</code></pre></div>
+        <div data-slot="text"><h3>Automatize no Windows</h3><p>O <code>install-mcps.ps1</code> faz os passos acima: instala o que falta, faz backup temporário do <code>opencode.json</code>, aponta os caminhos e testa o handshake. Rodar de novo não duplica nada e o backup é apagado no final.</p><pre><code>powershell -ExecutionPolicy Bypass -File .\install-mcps.ps1</code></pre></div>
         <div data-slot="action"><a href="https://github.com/RamonMods/skills/blob/main/install-mcps.ps1" target="_blank" rel="noopener noreferrer" data-slot="more">Script de instalação<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a></div>
       </li>
     </ol>
