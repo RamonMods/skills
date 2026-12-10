@@ -99,6 +99,23 @@ npm install -g rea-agents chrome-devtools-mcp mythos-router gitnexus claude-mem
 
 O Node.js LTS pode ser instalado pelo zip oficial, sem admin. A referência usou Node v26.15.0 em `C:\Users\ramon\tools\node`, com pacotes em `C:\Users\ramon\tools\node\global\node_modules`. Em `opencode.json`, o `command` de cada MCP aponta para o `node.exe` e o arquivo de entrada reais do pacote; caminhos de outra máquina precisam ser trocados.
 
+#### Instalação automática (Windows)
+
+O script [`install-mcps.ps1`](install-mcps.ps1) faz as etapas acima e é idempotente: verifica antes de instalar, faz backup do `opencode.json` e testa o handshake de cada MCP no final.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install-mcps.ps1
+```
+
+Opções:
+
+- `-NodeDir` — pasta do Node portátil (padrão: `%USERPROFILE%\tools\node`)
+- `-ConfigPath` — caminho do `opencode.json` (padrão: `%USERPROFILE%\.config\opencode\opencode.json`)
+- `-SkipSystemDeps` — não tenta instalar o Visual C++ via winget
+- `-SkipHandshake` — não testa os MCPs no final
+
+O script não instala JDK, Ghidra, adb, apktool, JADX nem WABT. Essas ferramentas do `rea` continuam manuais e não são necessárias para o servidor subir.
+
 ### Domínio
 
 O site está publicado em `https://skillscode.pages.dev/`. Esse domínio aparece no `canonical`, no `og:url`, nas tags de imagem, no JSON-LD, no `robots.txt` e no `sitemap.xml`. Se trocar de domínio, atualize esses arquivos e rode o deploy de novo.
