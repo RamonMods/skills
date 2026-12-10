@@ -183,7 +183,8 @@
       <li data-nav-id="mcps"><a href="#catalogo?tipo=mcps"><span data-slot="label">MCPs</span><span data-slot="count" data-count="mcps">6</span></a></li>
       <li data-nav-id="plugins"><a href="#catalogo?tipo=plugins"><span data-slot="label">Plugins</span><span data-slot="count" data-count="plugins">1</span></a></li>
       <li data-nav-id="como-usar"><a href="#como-usar"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="7"></span>]</span><span data-slot="label">Como usar</span></a></li>
-      <li data-nav-id="origens"><a href="#origens"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="8"></span>]</span><span data-slot="label">Origens</span></a></li>
+      <li data-nav-id="requisitos"><a href="#requisitos"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="8"></span>]</span><span data-slot="label">Requisitos</span></a></li>
+      <li data-nav-id="origens"><a href="#origens"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="9"></span>]</span><span data-slot="label">Origens</span></a></li>
       <li data-nav-id="github"><a href="https://github.com/RamonMods/skills" target="_blank" rel="noopener noreferrer"><span data-slot="index" aria-hidden="true">[<span data-slot="number" data-n="-"></span>]</span><span data-slot="label">GitHub</span><span data-slot="sr-only"> (abre em nova aba)</span></a></li>
     </ul>
   </nav>
@@ -202,7 +203,8 @@
       <li data-nav-id="mcps"><a href="#catalogo?tipo=mcps"><span data-slot="label">MCPs</span><span data-slot="count" data-count="mcps">6</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
       <li data-nav-id="plugins"><a href="#catalogo?tipo=plugins"><span data-slot="label">Plugins</span><span data-slot="count" data-count="plugins">1</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
       <li data-nav-id="como-usar"><a href="#como-usar"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="7"></span>]</span><span data-slot="label">Como usar</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
-      <li data-nav-id="origens"><a href="#origens"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="8"></span>]</span><span data-slot="label">Origens</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="requisitos"><a href="#requisitos"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="8"></span>]</span><span data-slot="label">Requisitos</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
+      <li data-nav-id="origens"><a href="#origens"><span data-slot="index" aria-hidden="true">[<span data-slot="pad">0</span><span data-slot="number" data-n="9"></span>]</span><span data-slot="label">Origens</span><span data-slot="label-preload" aria-hidden="true"></span></a></li>
       <li data-nav-id="github"><a href="https://github.com/RamonMods/skills" target="_blank" rel="noopener noreferrer"><span data-slot="index" aria-hidden="true">[<span data-slot="number" data-n="-"></span>]</span><span data-slot="label">GitHub</span><span data-slot="label-preload" aria-hidden="true"></span><span data-slot="sr-only"> (abre em nova aba)</span></a></li>
     </ul>
   </nav>
@@ -1781,6 +1783,35 @@
         <span data-slot="number" aria-hidden="true">03</span>
         <div data-slot="text"><h3>Use no agente</h3><p>Peça a tarefa. O agente carrega a skill pela descrição quando o assunto casar.</p></div>
         <div data-slot="action"><a href="https://opencode.ai/docs/" target="_blank" rel="noopener noreferrer" data-slot="more">Docs do OpenCode<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section data-component="block" data-section="getStarted" data-style="steps" data-columns="2" id="requisitos">
+  <h2 data-slot="label">Requisitos dos MCPs</h2>
+  <div data-slot="body">
+    <p data-slot="lead"><span>Skill é só Markdown: copiar a pasta basta.</span> <span>MCP é processo: precisa de runtime e, às vezes, de dependência do sistema.</span></p>
+    <ol data-slot="steps" role="list">
+      <li>
+        <span data-slot="number" aria-hidden="true">01</span>
+        <div data-slot="text"><h3>Copie as skills</h3><p>Não há build nem dependência. Copie a pasta da skill para <code>~/.config/opencode/skills/</code> no OpenCode ou <code>~/.claude/skills/</code> no Claude Code.</p></div>
+        <div data-slot="action"><a href="https://opencode.ai/docs/skills/" target="_blank" rel="noopener noreferrer" data-slot="more">Docs de skills<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a></div>
+      </li>
+      <li>
+        <span data-slot="number" aria-hidden="true">02</span>
+        <div data-slot="text"><h3>Instale os pacotes dos MCPs</h3><p>Todos rodam em Node.js, menos o GitHub, que usa só token OAuth. O <code>chrome-devtools</code> também precisa de Chrome ou Brave.</p><p><strong>chrome-devtools</strong> — <code>chrome-devtools-mcp</code></p><p><strong>claude-mem</strong> — <code>claude-mem</code></p><p><strong>mythos-router</strong> — <code>mythos-router</code></p><p><strong>gitnexus</strong> — <code>gitnexus</code></p><p><strong>rea</strong> — <code>rea-agents</code></p><p>O <code>rea</code> sobe sem as ferramentas externas, mas análise nativa e mobile só funciona com JDK, Ghidra, Android platform-tools, apktool, JADX headless MCP e WABT.</p></div>
+        <div data-slot="action"><a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer" data-slot="more">Node.js<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a></div>
+      </li>
+      <li>
+        <span data-slot="number" aria-hidden="true">03</span>
+        <div data-slot="text"><h3>Instale o runtime do gitnexus</h3><p>O binário nativo do LadybugDB (<code>lbugjs.node</code>) não carrega sem o Visual C++ Redistributable x64. Faltando <code>VCRUNTIME140.dll</code> e <code>MSVCP140.dll</code>, o MCP encerra com <code>failed to load</code>.</p></div>
+        <div data-slot="action"><a href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist" target="_blank" rel="noopener noreferrer" data-slot="more">VC++ x64<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg></a></div>
+      </li>
+      <li>
+        <span data-slot="number" aria-hidden="true">04</span>
+        <div data-slot="text"><h3>Aponte o opencode.json</h3><p>O <code>command</code> de cada MCP precisa do <code>node.exe</code> e do arquivo de entrada reais do pacote. Caminhos de outra máquina têm de ser trocados.</p><pre><code>npm install -g rea-agents chrome-devtools-mcp mythos-router gitnexus claude-mem
+winget install Microsoft.VCRedist.2015+.x64</code></pre><p>Referência: Node v26.15.0 portátil em <code>C:\Users\ramon\tools\node</code>, pacotes em <code>...\global\node_modules</code> e o Brave como navegador do <code>chrome-devtools</code>.</p></div>
       </li>
     </ol>
   </div>
