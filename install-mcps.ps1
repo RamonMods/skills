@@ -47,6 +47,7 @@ $NodeModules   = Join-Path $GlobalPrefix "node_modules"
 $NpmCli        = Join-Path $NodeDir "node_modules\npm\bin\npm-cli.js"
 $NodeExe       = $null
 $Problems      = 0
+$BackupPath    = $null
 
 function Write-Step($Message) {
     Write-Host ""
@@ -289,9 +290,10 @@ if (-not (Test-Path -LiteralPath $ConfigPath)) {
     Write-Fail ("config nao encontrada em " + $ConfigPath)
     Write-Host "  Crie o arquivo ou passe -ConfigPath. Nada foi alterado." -ForegroundColor DarkGray
 } else {
-    $backup = $ConfigPath + ".bak-" + (Get-Date -Format "yyyyMMdd-HHmmss")
+    $backup = Join-Path $env:TEMP ("opencode-json-backup-" + (Get-Date -Format "yyyyMMdd-HHmmss") + ".json")
     Copy-Item -LiteralPath $ConfigPath -Destination $backup -Force
-    Write-Skip ("backup em " + $backup)
+    $script:BackupPath = $backup
+    Write-Skip ("backup temporario em " + $backup)
 
     $config = Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
     if (-not $config.mcp) {
@@ -426,9 +428,15 @@ function probe(name, server) {
 
 Write-Step "Resumo"
 if ($Problems -eq 0) {
-    Write-Host "  Tudo certo." -ForegroundColor Green
+    if ($BackupPath -and (Test-Path -LiteralPath $BackupPath)) {
+        Remove-Item -LiteralPath $BackupPath -Force -ErrorAction SilentlyContinue
+    }
+    Write-Host "  Tudo certo. Nenhum backup ficou na maquina." -ForegroundColor Green
     exit 0
 } else {
     Write-Host ("  " + $Problems + " problema(s). Veja as linhas FALHA acima.") -ForegroundColor Red
+    if ($BackupPath -and (Test-Path -LiteralPath $BackupPath)) {
+        Write-Host ("  Backup mantido em " + $BackupPath) -ForegroundColor Yellow
+    }
     exit 1
 }
