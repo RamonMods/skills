@@ -122,13 +122,27 @@ O site está publicado em `https://skillscode.pages.dev/`. Esse domínio aparece
 
 ### Publicar
 
-O projeto **skillscode** já existe no Cloudflare Pages. O deploy atual foi feito por Direct Upload:
+O projeto **skillscode** já existe no Cloudflare Pages. O deploy atual foi feito por Direct Upload. O caminho mais rápido é o script da raiz, que lê as chaves salvas na máquina:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1
+```
+
+Para só validar as chaves e os caminhos, sem publicar:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1 -Check
+```
+
+O `deploy.ps1` lê `%USERPROFILE%\.config\opencode\cloudflare.env` (ou o caminho passado em `-EnvFile`), exporta `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` só para o processo do `wrangler` e publica `site/` no projeto `skillscode`, branch `main`. Nada é gravado no `opencode.json`; ele não tem campo para credencial de terceiros.
+
+Equivalente manual:
 
 ```powershell
 npx wrangler pages deploy site --project-name=skillscode --branch=main
 ```
 
-O comando usa `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no ambiente. O token expira; gere outro no dashboard em **My Profile → API Tokens**.
+O comando usa `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no ambiente. O token expira; gere outro no dashboard em **My Profile → API Tokens** e atualize o `cloudflare.env`.
 
 Direct Upload e Git integration são caminhos separados: conectar o repositório no dashboard cria outro projeto. Para deploy automático a cada push, conecte `RamonMods/skills` no dashboard com branch `main`, framework `None`, build command vazio e output `site`.
 
@@ -184,6 +198,8 @@ data/                 fontes do catálogo
   replica/            material bruto de pesquisa (fora do publish e do git)
 skills-local/         skills sem upstream público, mantidas neste repositório
 build-catalog.ps1     consolida os JSONs em data/catalog.json (caminho reproduzível)
+install-mcps.ps1      instala Node e os 6 MCPs, com handshake no final
+deploy.ps1            publica site/ no Cloudflare Pages lendo cloudflare.env
 normalize.ps1         legado: normaliza categorias/origens e pode reduzir o catálogo; não use no consolidado
 apply-origens.ps1     legado: reaplica origem/upstream_url; use apenas em lote novo
 serve.ps1             servidor HTTP local
