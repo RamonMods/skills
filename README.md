@@ -75,6 +75,30 @@ powershell -ExecutionPolicy Bypass -File serve.ps1
 
 Abrir `http://127.0.0.1:8765/`. O site precisa de um servidor HTTP porque carrega `site/data/catalog.json`; abrir por `file://` não funciona.
 
+### Requisitos dos MCPs
+
+Skills são apenas Markdown: copiar a pasta para `~/.config/opencode/skills/` (OpenCode) ou `~/.claude/skills/` (Claude Code) basta. MCPs são processos e precisam de runtime.
+
+| MCP | Precisa de | Instalação |
+|---|---|---|
+| GitHub | Token OAuth | Nada na máquina |
+| chrome-devtools | Node.js, `chrome-devtools-mcp` e Chrome ou Brave | `npm install -g chrome-devtools-mcp` |
+| claude-mem | Node.js e `claude-mem` | `npm install -g claude-mem` |
+| mythos-router | Node.js e `mythos-router` | `npm install -g mythos-router` |
+| gitnexus | Node.js, `gitnexus` e Visual C++ Redistributable x64 | `npm install -g gitnexus` + `winget install Microsoft.VCRedist.2015+.x64` |
+| rea | Node.js e `rea-agents`; análise nativa/mobile também usa JDK, Ghidra, platform-tools, apktool, JADX e WABT | `npm install -g rea-agents` |
+
+O Visual C++ Redistributable é obrigatório para o `gitnexus`: o binário nativo `lbugjs.node`, do LadybugDB, não carrega sem `VCRUNTIME140.dll` e `MSVCP140.dll`.
+
+No Windows x64, a instalação completa usada como referência:
+
+```powershell
+winget install Microsoft.VCRedist.2015+.x64
+npm install -g rea-agents chrome-devtools-mcp mythos-router gitnexus claude-mem
+```
+
+O Node.js LTS pode ser instalado pelo zip oficial, sem admin. A referência usou Node v26.15.0 em `C:\Users\ramon\tools\node`, com pacotes em `C:\Users\ramon\tools\node\global\node_modules`. Em `opencode.json`, o `command` de cada MCP aponta para o `node.exe` e o arquivo de entrada reais do pacote; caminhos de outra máquina precisam ser trocados.
+
 ### Domínio
 
 O site está publicado em `https://skillscode.pages.dev/`. Esse domínio aparece no `canonical`, no `og:url`, nas tags de imagem, no JSON-LD, no `robots.txt` e no `sitemap.xml`. Se trocar de domínio, atualize esses arquivos e rode o deploy de novo.
