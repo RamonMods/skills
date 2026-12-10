@@ -211,7 +211,7 @@
   }
 
   function ligarScrollspy() {
-    const secoes = ["catalogo", "origens", "como-usar"]
+    const secoes = ["catalogo", "origens", "como-usar", "requisitos"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     if (!secoes.length || typeof IntersectionObserver !== "function") return;
@@ -255,7 +255,7 @@
       estado.visiveis = PAGINA;
       render();
       definirAtivo("catalogo");
-    } else if (rota === "origens" || rota === "como-usar") {
+    } else if (rota === "origens" || rota === "como-usar" || rota === "requisitos") {
       definirAtivo(rota);
     }
     const destino = document.getElementById(rota);
@@ -291,7 +291,7 @@
       return;
     }
     const ir = () => {
-      if (rota === "catalogo" || rota === "origens" || rota === "como-usar") definirAtivo(rota);
+      if (rota === "catalogo" || rota === "origens" || rota === "como-usar" || rota === "requisitos") definirAtivo(rota);
       destino.scrollIntoView({ block: "start" });
       escreverURL();
     };
