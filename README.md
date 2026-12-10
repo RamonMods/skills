@@ -101,7 +101,7 @@ O Node.js LTS pode ser instalado pelo zip oficial, sem admin. A referência usou
 
 #### Instalação automática (Windows)
 
-O script [`install-mcps.ps1`](install-mcps.ps1) faz as etapas acima e é idempotente: verifica antes de instalar, faz backup do `opencode.json` e testa o handshake de cada MCP no final.
+O script [`install-mcps.ps1`](install-mcps.ps1) faz as etapas acima e é idempotente: verifica antes de instalar, faz backup temporário do `opencode.json` e apaga o backup se tudo passar. No final, testa o handshake de cada MCP.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-mcps.ps1
